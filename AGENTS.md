@@ -203,6 +203,33 @@ LLM 用于生成候选内容、解释与辅助出题，不是教学正确性的�
 - 浏览器实际走通核心路径：选学习目标 → 查看材料 → 完成练习 → 刷新后确认进度仍正确。
 - 实现 AI/PDF 功能时额外验证：超时、模型返回非法 JSON、无可用句子、文件解析失败和用户删除。
 
+## Git 提交规范
+
+提交信息使用精简 Conventional Commits：
+
+```text
+<type>: <简短说明>
+```
+
+允许的 `type`：
+
+- `feat`：新增产品或工程能力；
+- `fix`：修复错误；
+- `content`：新增或修订教学内容；
+- `docs`：只修改文档；
+- `test`：只修改测试；
+- `refactor`：不改变外部行为的重构；
+- `chore`：依赖、配置和仓库维护。
+
+要求：
+
+- 一个提交只处理一个主要目的；
+- 提交说明保持一行，使用英文祈使表达；
+- 代码或内容变更提交前运行 `pnpm check`，纯文档变更至少运行 `git diff --check`；
+- 生成脚本与对应生成文件放在同一提交；
+- 不提交 `.env`、密钥、认证令牌或模型原始敏感响应；
+- 已推送的提交不随意改写；修复使用新提交，避免强制推送。
+
 ## 文档要求
 
 - 开始实现前先阅读 `README.md` 及其文档导航，尤其是 `docs/PRODUCT.md`、`docs/MVP-CONTENT.md`、`docs/LEARNING-RULES.md`、`docs/UX.md`、`docs/ARCH.md`、`docs/DECISIONS.md`、`docs/QUALITY.md` 和 `docs/ROADMAP.md`；产品或架构决定发生变化时同步更新它们。
