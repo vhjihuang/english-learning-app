@@ -5,6 +5,7 @@ export const BLANK_MARKER = "___";
 const idSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const nonEmptyTextSchema = z.string().trim().min(1);
 const wordIdSchema = z.string().regex(/^[a-z]+$/);
+const fingerprintSchema = z.string().regex(/^[a-f0-9]{64}$/);
 
 function uniqueWordIdsSchema(minimum: number, maximum?: number) {
   let schema = z.array(wordIdSchema).min(minimum);
@@ -104,6 +105,7 @@ export const expressionSchema = z
 
 const exerciseBaseShape = {
   id: idSchema,
+  fingerprint: fingerprintSchema,
   prompt: nonEmptyTextSchema,
   promptZh: nonEmptyTextSchema,
   targetWords: uniqueWordIdsSchema(1),
@@ -173,6 +175,9 @@ export const dialogueTurnSchema = z.object({
 export const scenarioSchema = z
   .object({
     schemaVersion: z.literal(1),
+    contentVersion: idSchema,
+    generatedAt: z.string().datetime({ offset: true }),
+    changeNote: nonEmptyTextSchema,
     id: idSchema,
     title: nonEmptyTextSchema,
     titleZh: nonEmptyTextSchema,
@@ -206,6 +211,18 @@ export const scenarioSchema = z
       }
       seenIds.add(item.id);
     }
+
+    const seenFingerprints = new Set<string>();
+    scenario.exercises.forEach((exercise, index) => {
+      if (seenFingerprints.has(exercise.fingerprint)) {
+        context.addIssue({
+          code: "custom",
+          message: `Exercise fingerprints must be unique: ${exercise.fingerprint}`,
+          path: ["exercises", index, "fingerprint"],
+        });
+      }
+      seenFingerprints.add(exercise.fingerprint);
+    });
 
     const expressionIds = new Set(scenario.expressions.map(({ id }) => id));
     scenario.dialogue.forEach((turn, index) => {

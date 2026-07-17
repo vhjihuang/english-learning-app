@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "greeting-v1",
+  "generatedAt": "2026-07-17T07:28:45.330Z",
+  "changeNote": "Initial AI-generated candidate for Alpha review.",
+  "id": "greeting",
+  "title": "Greetings and introductions",
+  "titleZh": "问候与自我介绍",
+  "realTask": "Greet a new person on their first day, exchange names, and say where you are from.",
+  "realTaskZh": "在初次见面时打招呼、互相介绍姓名，并说明自己来自哪里。",
+  "targetWords": [
+    "good",
+    "morning",
+    "be",
+    "first",
+    "day",
+    "i",
+    "you",
+    "where",
+    "from"
+  ],
+  "corePattern": {
+    "pattern": "I'm + name / I'm from + place",
+    "explanationZh": "用 I'm 加姓名介绍自己；用 I'm from 加地点说明自己来自哪里。"
+  },
+  "reviewStatus": "draft",
+  "expressions": [
+    {
+      "id": "greeting-001",
+      "text": "Good morning.",
+      "textZh": "早上好。",
+      "level": "L0",
+      "targetWords": ["good", "morning"],
+      "grammarPoints": ["Good morning."],
+      "levelReason": "A two-word fixed greeting with no clause.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "greeting-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-greeting-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "greeting-002",
+      "text": "Hi.",
+      "textZh": "你好。",
+      "level": "L0",
+      "targetWords": [],
+      "grammarPoints": ["Hi."],
+      "levelReason": "A one-word informal greeting used as a direct response.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "greeting-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-greeting-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "greeting-003",
+      "text": "Is this your first day here?",
+      "textZh": "今天是你第一天来这里吗？",
+      "level": "L1",
+      "targetWords": ["be", "first", "day"],
+      "grammarPoints": ["Is this your first day ...?"],
+      "levelReason": "A short yes-or-no question using be and the first-day phrase.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "greeting-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-greeting-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "greeting-004",
+      "text": "Yes, it is. I'm Mei.",
+      "textZh": "是的，我叫 Mei。",
+      "level": "L1",
+      "targetWords": ["be", "i"],
+      "grammarPoints": ["Yes, it is.", "I'm + name"],
+      "levelReason": "Two linked short sentences: a yes-answer followed by a name introduction.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "greeting-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-greeting-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "greeting-005",
+      "text": "I'm Daniel. Nice to meet you, Mei.",
+      "textZh": "我叫 Daniel。很高兴认识你，Mei。",
+      "level": "L1",
+      "targetWords": ["i", "be", "you"],
+      "grammarPoints": ["I'm + name", "Nice to meet you."],
+      "levelReason": "Two linked sentences with a name introduction and a common meeting formula.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "greeting-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-greeting-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "greeting-006",
+      "text": "Nice to meet you too.",
+      "textZh": "我也很高兴认识你。",
+      "level": "L0",
+      "targetWords": ["you"],
+      "grammarPoints": ["Nice to meet you too."],
+      "levelReason": "A short fixed response that mirrors the previous greeting.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "greeting-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-greeting-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "greeting-007",
+      "text": "Where are you from?",
+      "textZh": "你来自哪里？",
+      "level": "L0",
+      "targetWords": ["where", "be", "you", "from"],
+      "grammarPoints": ["Where are you from?"],
+      "levelReason": "A direct five-word question using a common be pattern.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "greeting-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-greeting-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "greeting-008",
+      "text": "I'm from China.",
+      "textZh": "我来自中国。",
+      "level": "L0",
+      "targetWords": ["i", "be", "from"],
+      "grammarPoints": ["I'm from + place"],
+      "levelReason": "A four-word present-tense statement with one place name.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "greeting-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-greeting-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    }
+  ],
+  "dialogue": [
+    {
+      "id": "greeting-turn-001",
+      "speaker": "partner",
+      "expressionId": "greeting-001"
+    },
+    {
+      "id": "greeting-turn-002",
+      "speaker": "learner",
+      "expressionId": "greeting-002"
+    },
+    {
+      "id": "greeting-turn-003",
+      "speaker": "partner",
+      "expressionId": "greeting-003"
+    },
+    {
+      "id": "greeting-turn-004",
+      "speaker": "learner",
+      "expressionId": "greeting-004"
+    },
+    {
+      "id": "greeting-turn-005",
+      "speaker": "partner",
+      "expressionId": "greeting-005"
+    },
+    {
+      "id": "greeting-turn-006",
+      "speaker": "learner",
+      "expressionId": "greeting-006"
+    },
+    {
+      "id": "greeting-turn-007",
+      "speaker": "partner",
+      "expressionId": "greeting-007"
+    },
+    {
+      "id": "greeting-turn-008",
+      "speaker": "learner",
+      "expressionId": "greeting-008"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "greeting-comprehension-first-day",
+      "fingerprint": "87c1861a835bccc506acfe21e9e5abfb9420821a1b21f46ddcd9f914f693f14f",
+      "type": "multiple_choice",
+      "prompt": "Is this Mei's first day here?",
+      "promptZh": "今天是 Mei 第一天来这里吗？",
+      "targetWords": ["first", "day"],
+      "options": ["Yes.", "No.", "The dialogue does not say."],
+      "correctAnswer": "Yes."
+    },
+    {
+      "id": "greeting-fill-from",
+      "fingerprint": "b774aa3b8b79f42be4c8c5e0fb15c7e26562862d144d653033016ea72c32d16b",
+      "type": "fill_blank",
+      "prompt": "Complete the question.",
+      "promptZh": "补全这个问题。",
+      "targetWords": ["from"],
+      "text": "Where are you ___?",
+      "correctAnswer": "from"
+    },
+    {
+      "id": "greeting-read-introduction",
+      "fingerprint": "790565471aef2b0018ec08f21b943e8d68a7966564dbc3ed3fcee0aa8fc059d6",
+      "type": "output",
+      "mode": "read_aloud",
+      "prompt": "Read the introduction aloud.",
+      "promptZh": "大声朗读这段自我介绍。",
+      "targetWords": ["i", "be", "from"],
+      "sampleAnswer": "I'm Mei. I'm from China."
+    },
+    {
+      "id": "greeting-response-first-day",
+      "fingerprint": "ba047a0d73cb69b83678cbcae7ca2f5ef458657542c84ca46a53df6b4827877d",
+      "type": "output",
+      "mode": "situational_response",
+      "prompt": "It is your first day. Introduce yourself to Daniel.",
+      "promptZh": "今天是你第一天来这里，请向 Daniel 介绍自己。",
+      "targetWords": ["first", "day", "i", "be"],
+      "sampleAnswer": "Hi, I'm Mei."
+    }
+  ]
+}

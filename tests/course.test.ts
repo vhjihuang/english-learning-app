@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import { validateScenario } from "../src/content/course.ts";
@@ -36,6 +38,9 @@ function validScenario() {
 
   return {
     schemaVersion: 1,
+    contentVersion: "greeting-v1",
+    generatedAt: "2026-07-17T00:00:00+08:00",
+    changeNote: "Initial Alpha candidate.",
     id: "greeting",
     title: "Greetings and introductions",
     titleZh: "问候与自我介绍",
@@ -69,6 +74,7 @@ function validScenario() {
     exercises: [
       {
         id: "exercise-choice",
+        fingerprint: "0".repeat(64),
         type: "multiple_choice",
         prompt: "Which word introduces a person's identity?",
         promptZh: "哪个词用于介绍一个人的身份？",
@@ -78,6 +84,7 @@ function validScenario() {
       },
       {
         id: "exercise-blank",
+        fingerprint: "1".repeat(64),
         type: "fill_blank",
         prompt: "Complete the introduction.",
         promptZh: "补全自我介绍。",
@@ -87,6 +94,7 @@ function validScenario() {
       },
       {
         id: "exercise-read",
+        fingerprint: "2".repeat(64),
         type: "output",
         mode: "read_aloud",
         prompt: "Read the sentence aloud.",
@@ -96,6 +104,7 @@ function validScenario() {
       },
       {
         id: "exercise-response",
+        fingerprint: "3".repeat(64),
         type: "output",
         mode: "situational_response",
         prompt: "Tell a new friend your name.",
@@ -137,6 +146,15 @@ describe("Alpha course schemas", () => {
     duplicateId.exercises[0].id = duplicateId.dialogue[0].id;
     expect(() => validateScenario(duplicateId, knownWordIds)).toThrow(
       "Content IDs must be unique",
+    );
+  });
+
+  it("rejects duplicate exercise fingerprints", () => {
+    const scenario = validScenario();
+    scenario.exercises[1].fingerprint = scenario.exercises[0].fingerprint;
+
+    expect(() => validateScenario(scenario, knownWordIds)).toThrow(
+      "Exercise fingerprints must be unique",
     );
   });
 
@@ -188,4 +206,21 @@ describe("Alpha course schemas", () => {
       );
     },
   );
+
+  it("validates the greeting candidate against the normalized word library", () => {
+    const wordLibrary = JSON.parse(
+      readFileSync("data/words/basic-english-850.json", "utf8"),
+    ) as { words: Array<{ id: string }> };
+    const candidate = JSON.parse(
+      readFileSync("data/scenarios/greeting.json", "utf8"),
+    ) as unknown;
+
+    const scenario = validateScenario(
+      candidate,
+      new Set(wordLibrary.words.map(({ id }) => id)),
+    );
+
+    expect(scenario.reviewStatus).toBe("draft");
+    expect(scenario.review).toBeUndefined();
+  });
 });
