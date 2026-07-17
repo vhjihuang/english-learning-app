@@ -1,0 +1,191 @@
+import { describe, expect, it } from "vitest";
+
+import { validateScenario } from "../src/content/course.ts";
+
+const knownWordIds = new Set([
+  "be",
+  "from",
+  "good",
+  "hello",
+  "i",
+  "name",
+  "what",
+  "you",
+]);
+
+function validScenario() {
+  const words = [...knownWordIds];
+  const expressions = words.map((word, index) => ({
+    id: `expression-${index + 1}`,
+    text: `Example with ${word}.`,
+    textZh: `包含 ${word} 的示例。`,
+    level: "L0",
+    targetWords: [word],
+    grammarPoints: [],
+    levelReason: "One short sentence with a direct meaning.",
+    sourceType: "ai_candidate",
+    sourceRef: "alpha-generation-001",
+    generation: {
+      model: "generation-model",
+      promptVersion: "generation-v1",
+    },
+    rightsStatus: "verified",
+    reviewStatus: "published",
+    reviewMethod: "rules_and_ai",
+  }));
+
+  return {
+    schemaVersion: 1,
+    id: "greeting",
+    title: "Greetings and introductions",
+    titleZh: "问候与自我介绍",
+    realTask: "Greet someone and introduce yourself.",
+    realTaskZh: "打招呼并介绍自己。",
+    targetWords: words,
+    corePattern: {
+      pattern: "My name is ...",
+      explanationZh: "用来介绍自己的名字。",
+    },
+    reviewStatus: "published",
+    review: {
+      reviewModel: "independent-review-model",
+      promptVersion: "review-v1",
+      checks: {
+        grammar: "pass",
+        naturalness: "pass",
+        translation: "pass",
+        difficulty: "pass",
+        scenarioMatch: "pass",
+        answerUniqueness: "pass",
+      },
+      issues: [],
+    },
+    expressions,
+    dialogue: expressions.map((expression, index) => ({
+      id: `turn-${index + 1}`,
+      speaker: index % 2 === 0 ? "learner" : "partner",
+      expressionId: expression.id,
+    })),
+    exercises: [
+      {
+        id: "exercise-choice",
+        type: "multiple_choice",
+        prompt: "Which word introduces a person's identity?",
+        promptZh: "哪个词用于介绍一个人的身份？",
+        targetWords: ["name"],
+        options: ["name", "good", "from"],
+        correctAnswer: "name",
+      },
+      {
+        id: "exercise-blank",
+        type: "fill_blank",
+        prompt: "Complete the introduction.",
+        promptZh: "补全自我介绍。",
+        targetWords: ["name"],
+        text: "My ___ is Lin.",
+        correctAnswer: "name",
+      },
+      {
+        id: "exercise-read",
+        type: "output",
+        mode: "read_aloud",
+        prompt: "Read the sentence aloud.",
+        promptZh: "大声朗读这个句子。",
+        targetWords: ["hello"],
+        sampleAnswer: "Hello.",
+      },
+      {
+        id: "exercise-response",
+        type: "output",
+        mode: "situational_response",
+        prompt: "Tell a new friend your name.",
+        promptZh: "告诉新朋友你的名字。",
+        targetWords: ["i", "be"],
+        sampleAnswer: "I am Lin.",
+      },
+    ],
+  };
+}
+
+describe("Alpha course schemas", () => {
+  it("accepts a complete reviewed scenario", () => {
+    const scenario = validateScenario(validScenario(), knownWordIds);
+
+    expect(scenario.id).toBe("greeting");
+    expect(scenario.expressions).toHaveLength(8);
+    expect(scenario.dialogue).toHaveLength(8);
+  });
+
+  it("rejects target words outside the Basic English 850 set", () => {
+    const scenario = validScenario();
+    scenario.expressions[1].targetWords = ["mystery"];
+    scenario.targetWords[1] = "mystery";
+
+    expect(() => validateScenario(scenario, knownWordIds)).toThrow(
+      "Unknown Basic English 850 word IDs: mystery",
+    );
+  });
+
+  it("rejects duplicate target words and content IDs", () => {
+    const duplicateWord = validScenario();
+    duplicateWord.expressions[0].targetWords = ["be", "be"];
+    expect(() => validateScenario(duplicateWord, knownWordIds)).toThrow(
+      "Duplicate target word: be",
+    );
+
+    const duplicateId = validScenario();
+    duplicateId.exercises[0].id = duplicateId.dialogue[0].id;
+    expect(() => validateScenario(duplicateId, knownWordIds)).toThrow(
+      "Content IDs must be unique",
+    );
+  });
+
+  it("requires exactly one marker in every fill-blank exercise", () => {
+    const noBlank = validScenario();
+    noBlank.exercises[1].text = "My name is Lin.";
+    expect(() => validateScenario(noBlank, knownWordIds)).toThrow(
+      "must contain exactly one ___ marker",
+    );
+
+    const twoBlanks = validScenario();
+    twoBlanks.exercises[1].text = "___ name is ___.";
+    expect(() => validateScenario(twoBlanks, knownWordIds)).toThrow(
+      "must contain exactly one ___ marker",
+    );
+  });
+
+  it("requires unique choices and an answer contained in the choices", () => {
+    const duplicateOptions = validScenario();
+    duplicateOptions.exercises[0].options = ["name", "name"];
+    expect(() => validateScenario(duplicateOptions, knownWordIds)).toThrow(
+      "Multiple-choice options must be unique",
+    );
+
+    const missingAnswer = validScenario();
+    missingAnswer.exercises[0].correctAnswer = "you";
+    expect(() => validateScenario(missingAnswer, knownWordIds)).toThrow(
+      "The correct answer must be one of the options",
+    );
+  });
+
+  it("requires the complete Alpha exercise mix", () => {
+    const scenario = validScenario();
+    scenario.exercises[3].mode = "read_aloud";
+
+    expect(() => validateScenario(scenario, knownWordIds)).toThrow(
+      "An Alpha scenario needs multiple-choice, fill-blank, read-aloud, and situational-response exercises",
+    );
+  });
+
+  it.each(["uncertain", "fail"] as const)(
+    "does not publish content when a review is %s",
+    (verdict) => {
+      const scenario = validScenario();
+      scenario.review.checks.naturalness = verdict;
+
+      expect(() => validateScenario(scenario, knownWordIds)).toThrow(
+        "Published content requires a complete passing review",
+      );
+    },
+  );
+});
