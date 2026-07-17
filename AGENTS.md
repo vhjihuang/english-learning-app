@@ -230,6 +230,13 @@ LLM 用于生成候选内容、解释与辅助出题，不是教学正确性的�
 - 不提交 `.env`、密钥、认证令牌或模型原始敏感响应；
 - 已推送的提交不随意改写；修复使用新提交，避免强制推送。
 
+### 仓库写入方式
+
+- 本地提交和分支推送使用标准 Git，继续复用已经验证成功的提交与推送方式；
+- 推送优先使用 `git -c http.version=HTTP/1.1 push`，避免重复采用已知不稳定的连接方式；
+- 禁止使用 GitHub CLI（`gh`）执行提交、推送或 PR 操作；
+- PR 等 GitHub 平台操作优先使用 Codex 的 GitHub 集成（connector）；集成不可用时停止并报告，不得自行改用 `gh`。
+
 ## 文档要求
 
 - 开始实现前先阅读 `README.md` 及其文档导航，尤其是 `docs/PRODUCT.md`、`docs/MVP-CONTENT.md`、`docs/LEARNING-RULES.md`、`docs/UX.md`、`docs/ARCH.md`、`docs/DECISIONS.md`、`docs/QUALITY.md` 和 `docs/ROADMAP.md`；产品或架构决定发生变化时同步更新它们。
