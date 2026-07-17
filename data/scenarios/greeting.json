@@ -23,7 +23,20 @@
     "pattern": "I'm + name / I'm from + place",
     "explanationZh": "用 I'm 加姓名介绍自己；用 I'm from 加地点说明自己来自哪里。"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "ai_reviewed",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-greeting-v2-review-v1",
+    "checks": {
+      "grammar": "pass",
+      "naturalness": "pass",
+      "translation": "pass",
+      "difficulty": "pass",
+      "scenarioMatch": "pass",
+      "answerUniqueness": "pass"
+    },
+    "issues": []
+  },
   "expressions": [
     {
       "id": "greeting-001",
