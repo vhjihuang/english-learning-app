@@ -220,8 +220,8 @@ describe("Alpha course schemas", () => {
       new Set(wordLibrary.words.map(({ id }) => id)),
     );
 
-    expect(scenario.reviewStatus).toBe("ai_reviewed");
-    expect(scenario.review?.checks.answerUniqueness).toBe("fail");
-    expect(scenario.reviewStatus).not.toBe("published");
+    expect(scenario.contentVersion).toBe("greeting-v2");
+    expect(scenario.reviewStatus).toBe("draft");
+    expect(scenario.review).toBeUndefined();
   });
 });

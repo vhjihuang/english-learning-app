@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "greeting-v1",
-  "generatedAt": "2026-07-17T07:28:45.330Z",
-  "changeNote": "Initial AI-generated candidate for Alpha review.",
+  "contentVersion": "greeting-v2",
+  "generatedAt": "2026-07-17T07:53:32.685Z",
+  "changeNote": "Revised translation, difficulty, and fill-blank uniqueness after independent review.",
   "id": "greeting",
   "title": "Greetings and introductions",
   "titleZh": "问候与自我介绍",
@@ -23,25 +23,7 @@
     "pattern": "I'm + name / I'm from + place",
     "explanationZh": "用 I'm 加姓名介绍自己；用 I'm from 加地点说明自己来自哪里。"
   },
-  "reviewStatus": "ai_reviewed",
-  "review": {
-    "reviewModel": "gpt-5",
-    "promptVersion": "independent-greeting-review-v1",
-    "checks": {
-      "grammar": "pass",
-      "naturalness": "pass",
-      "translation": "uncertain",
-      "difficulty": "uncertain",
-      "scenarioMatch": "pass",
-      "answerUniqueness": "fail"
-    },
-    "issues": [
-      "greeting-003 | severity=low | translation | 中文“今天是你第一天来这里吗？”可理解但略生硬；建议改为“今天是你来这里的第一天吗？”。",
-      "greeting-007 | severity=medium | difficulty | 当前标为 L0，但 MVP-CONTENT 将简单提问和地点表达归入 L1；建议改为 L1，或明确固定问句归入 L0 的客观标准。",
-      "greeting-comprehension-first-day | severity=low | translation | 中文题干沿用略生硬的句式；建议改为自然、等义的问法。",
-      "greeting-fill-from | severity=high | answerUniqueness | “Where are you ___?”除 from 外还可填 now、going、at 等；应增加明确语境或受限选项。"
-    ]
-  },
+  "reviewStatus": "draft",
   "expressions": [
     {
       "id": "greeting-001",
@@ -82,16 +64,16 @@
     {
       "id": "greeting-003",
       "text": "Is this your first day here?",
-      "textZh": "今天是你第一天来这里吗？",
+      "textZh": "今天是你来这里的第一天吗？",
       "level": "L1",
       "targetWords": ["be", "first", "day"],
       "grammarPoints": ["Is this your first day ...?"],
       "levelReason": "A short yes-or-no question using be and the first-day phrase.",
       "sourceType": "ai_candidate",
-      "sourceRef": "greeting-v1",
+      "sourceRef": "greeting-v2",
       "generation": {
         "model": "gpt-5",
-        "promptVersion": "alpha-greeting-v1"
+        "promptVersion": "alpha-greeting-revision-v1"
       },
       "rightsStatus": "verified",
       "reviewStatus": "draft",
@@ -155,15 +137,15 @@
       "id": "greeting-007",
       "text": "Where are you from?",
       "textZh": "你来自哪里？",
-      "level": "L0",
+      "level": "L1",
       "targetWords": ["where", "be", "you", "from"],
       "grammarPoints": ["Where are you from?"],
-      "levelReason": "A direct five-word question using a common be pattern.",
+      "levelReason": "A direct location question using an interrogative and the be-from pattern.",
       "sourceType": "ai_candidate",
-      "sourceRef": "greeting-v1",
+      "sourceRef": "greeting-v2",
       "generation": {
         "model": "gpt-5",
-        "promptVersion": "alpha-greeting-v1"
+        "promptVersion": "alpha-greeting-revision-v1"
       },
       "rightsStatus": "verified",
       "reviewStatus": "draft",
@@ -233,22 +215,22 @@
   "exercises": [
     {
       "id": "greeting-comprehension-first-day",
-      "fingerprint": "87c1861a835bccc506acfe21e9e5abfb9420821a1b21f46ddcd9f914f693f14f",
+      "fingerprint": "77530b2f0231bdae4e54060a8c7f0594c30d9745be45f3a6ae9b16d40d45ee9e",
       "type": "multiple_choice",
       "prompt": "Is this Mei's first day here?",
-      "promptZh": "今天是 Mei 第一天来这里吗？",
+      "promptZh": "今天是 Mei 来这里的第一天吗？",
       "targetWords": ["first", "day"],
       "options": ["Yes.", "No.", "The dialogue does not say."],
       "correctAnswer": "Yes."
     },
     {
       "id": "greeting-fill-from",
-      "fingerprint": "b774aa3b8b79f42be4c8c5e0fb15c7e26562862d144d653033016ea72c32d16b",
+      "fingerprint": "5aa653681d305b44d97168d7332e56fd699a231a2d96ebcfa222ca1b65a61852",
       "type": "fill_blank",
-      "prompt": "Complete the question.",
-      "promptZh": "补全这个问题。",
+      "prompt": "Complete the sentence so it means the speaker comes from China.",
+      "promptZh": "补全句子，使其表示“说话者来自中国”。",
       "targetWords": ["from"],
-      "text": "Where are you ___?",
+      "text": "I'm ___ China.",
       "correctAnswer": "from"
     },
     {
