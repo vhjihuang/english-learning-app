@@ -221,11 +221,13 @@ describe("Alpha course schemas", () => {
     );
 
     expect(scenario.contentVersion).toBe("greeting-v2");
-    expect(scenario.reviewStatus).toBe("ai_reviewed");
+    expect(scenario.reviewStatus).toBe("published");
     expect(
       Object.values(scenario.review?.checks ?? {}).every((verdict) => verdict === "pass"),
     ).toBe(true);
     expect(scenario.review?.issues).toEqual([]);
-    expect(scenario.reviewStatus).not.toBe("published");
+    expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "published")).toBe(
+      true,
+    );
   });
 });

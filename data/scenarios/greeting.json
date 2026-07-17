@@ -23,7 +23,7 @@
     "pattern": "I'm + name / I'm from + place",
     "explanationZh": "用 I'm 加姓名介绍自己；用 I'm from 加地点说明自己来自哪里。"
   },
-  "reviewStatus": "ai_reviewed",
+  "reviewStatus": "published",
   "review": {
     "reviewModel": "gpt-5",
     "promptVersion": "independent-greeting-v2-review-v1",
@@ -53,7 +53,7 @@
         "promptVersion": "alpha-greeting-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -71,7 +71,7 @@
         "promptVersion": "alpha-greeting-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -89,7 +89,7 @@
         "promptVersion": "alpha-greeting-revision-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -107,7 +107,7 @@
         "promptVersion": "alpha-greeting-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -125,7 +125,7 @@
         "promptVersion": "alpha-greeting-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -143,7 +143,7 @@
         "promptVersion": "alpha-greeting-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -161,7 +161,7 @@
         "promptVersion": "alpha-greeting-revision-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -179,7 +179,7 @@
         "promptVersion": "alpha-greeting-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     }
   ],
