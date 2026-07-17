@@ -1,0 +1,25 @@
+{
+  "name": "english-learning-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "content:build": "node --experimental-strip-types scripts/build-words.ts",
+    "content:check": "node --experimental-strip-types scripts/build-words.ts --check",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "node --experimental-strip-types scripts/build-words.ts --check && tsc --noEmit && vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

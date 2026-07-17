@@ -1,0 +1,6008 @@
+{
+  "meta": {
+    "name": "Basic English 850 Words",
+    "creator": "Charles Kay Ogden",
+    "year": 1930,
+    "description": "Ogden's Basic English 850 core words with multi-pos, multi-sense definitions, and phonetics",
+    "source": "https://en.wikipedia.org/wiki/Basic_English",
+    "translator": "AI-assisted translation with phonetic annotation",
+    "total": 850
+  },
+  "categories": [
+    {
+      "id": "operations",
+      "name": "Operations",
+      "name_cn": "操作词",
+      "count": 100,
+      "description": "Verbs, prepositions, pronouns, conjunctions, adverbs and other function words",
+      "words": [
+        {
+          "word": "come",
+          "pos": "v",
+          "phonetic_us": "/kʌm/",
+          "phonetic_uk": "/kʌm/",
+          "cn": "来；到来"
+        },
+        {
+          "word": "get",
+          "pos": "v",
+          "phonetic_us": "/ɡet/",
+          "phonetic_uk": "/ɡet/",
+          "cn": "得到；变得；到达"
+        },
+        {
+          "word": "give",
+          "pos": "v",
+          "phonetic_us": "/ɡɪv/",
+          "phonetic_uk": "/ɡɪv/",
+          "cn": "给；给予；产生"
+        },
+        {
+          "word": "go",
+          "pos": "v",
+          "phonetic_us": "/ɡoʊ/",
+          "phonetic_uk": "/ɡəʊ/",
+          "cn": "去；走；变为"
+        },
+        {
+          "word": "keep",
+          "pos": "v",
+          "phonetic_us": "/kiːp/",
+          "phonetic_uk": "/kiːp/",
+          "cn": "保持；保留；继续"
+        },
+        {
+          "word": "let",
+          "pos": "v",
+          "phonetic_us": "/let/",
+          "phonetic_uk": "/let/",
+          "cn": "让；允许；出租"
+        },
+        {
+          "word": "make",
+          "pos": "v",
+          "phonetic_us": "/meɪk/",
+          "phonetic_uk": "/meɪk/",
+          "cn": "制作；使；让"
+        },
+        {
+          "word": "put",
+          "pos": "v",
+          "phonetic_us": "/pʊt/",
+          "phonetic_uk": "/pʊt/",
+          "cn": "放；放置；提出"
+        },
+        {
+          "word": "seem",
+          "pos": "v",
+          "phonetic_us": "/siːm/",
+          "phonetic_uk": "/siːm/",
+          "cn": "似乎；好像；看起来"
+        },
+        {
+          "word": "take",
+          "pos": "v",
+          "phonetic_us": "/teɪk/",
+          "phonetic_uk": "/teɪk/",
+          "cn": "拿；取；花费；采取"
+        },
+        {
+          "word": "be",
+          "pos": "v",
+          "phonetic_us": "/bi/",
+          "phonetic_uk": "/biː/",
+          "cn": "是；存在；位于"
+        },
+        {
+          "word": "do",
+          "pos": "v",
+          "phonetic_us": "/duː/",
+          "phonetic_uk": "/duː/",
+          "cn": "做；干；行"
+        },
+        {
+          "word": "have",
+          "pos": "v",
+          "phonetic_us": "/hæv/",
+          "phonetic_uk": "/hæv/",
+          "cn": "有；拥有；吃；进行"
+        },
+        {
+          "word": "say",
+          "pos": "v",
+          "phonetic_us": "/seɪ/",
+          "phonetic_uk": "/seɪ/",
+          "cn": "说；讲；写道"
+        },
+        {
+          "word": "see",
+          "pos": "v",
+          "phonetic_us": "/siː/",
+          "phonetic_uk": "/siː/",
+          "cn": "看见；理解；会见"
+        },
+        {
+          "word": "send",
+          "pos": "v",
+          "phonetic_us": "/send/",
+          "phonetic_uk": "/send/",
+          "cn": "发送；寄送；派遣"
+        },
+        {
+          "word": "may",
+          "pos": "v",
+          "phonetic_us": "/meɪ/",
+          "phonetic_uk": "/meɪ/",
+          "cn": "可以；可能；祝愿"
+        },
+        {
+          "word": "will",
+          "pos": "v",
+          "phonetic_us": "/wɪl/",
+          "phonetic_uk": "/wɪl/",
+          "cn": "将；会；愿意"
+        },
+        {
+          "word": "about",
+          "pos": "prep,adv",
+          "phonetic_us": "/əˈbaʊt/",
+          "phonetic_uk": "/əˈbaʊt/",
+          "cn": "关于；大约；周围"
+        },
+        {
+          "word": "across",
+          "pos": "prep,adv",
+          "phonetic_us": "/əˈkrɔːs/",
+          "phonetic_uk": "/əˈkrɒs/",
+          "cn": "横过；在对面；穿过"
+        },
+        {
+          "word": "after",
+          "pos": "prep,conj,adv",
+          "phonetic_us": "/ˈæftər/",
+          "phonetic_uk": "/ˈɑːftə/",
+          "cn": "在…之后；后来"
+        },
+        {
+          "word": "against",
+          "pos": "prep",
+          "phonetic_us": "/əˈɡenst/",
+          "phonetic_uk": "/əˈɡenst/",
+          "cn": "反对；靠着；违背"
+        },
+        {
+          "word": "among",
+          "pos": "prep",
+          "phonetic_us": "/əˈmʌŋ/",
+          "phonetic_uk": "/əˈmʌŋ/",
+          "cn": "在…之中；其中"
+        },
+        {
+          "word": "at",
+          "pos": "prep",
+          "phonetic_us": "/æt/",
+          "phonetic_uk": "/æt/",
+          "cn": "在；于；以"
+        },
+        {
+          "word": "before",
+          "pos": "prep,conj,adv",
+          "phonetic_us": "/bɪˈfɔːr/",
+          "phonetic_uk": "/bɪˈfɔː/",
+          "cn": "在…之前；以前"
+        },
+        {
+          "word": "between",
+          "pos": "prep",
+          "phonetic_us": "/bɪˈtwiːn/",
+          "phonetic_uk": "/bɪˈtwiːn/",
+          "cn": "在…之间"
+        },
+        {
+          "word": "by",
+          "pos": "prep,adv",
+          "phonetic_us": "/baɪ/",
+          "phonetic_uk": "/baɪ/",
+          "cn": "由；通过；在…旁边；被"
+        },
+        {
+          "word": "down",
+          "pos": "prep,adv",
+          "phonetic_us": "/daʊn/",
+          "phonetic_uk": "/daʊn/",
+          "cn": "向下；沿着；下降"
+        },
+        {
+          "word": "from",
+          "pos": "prep",
+          "phonetic_us": "/frʌm/",
+          "phonetic_uk": "/frɒm/",
+          "cn": "从；来自；由于"
+        },
+        {
+          "word": "in",
+          "pos": "prep,adv",
+          "phonetic_us": "/ɪn/",
+          "phonetic_uk": "/ɪn/",
+          "cn": "在…里；在内；进入"
+        },
+        {
+          "word": "off",
+          "pos": "prep,adv",
+          "phonetic_us": "/ɔːf/",
+          "phonetic_uk": "/ɒf/",
+          "cn": "离开；关掉；断开"
+        },
+        {
+          "word": "on",
+          "pos": "prep,adv",
+          "phonetic_us": "/ɑːn/",
+          "phonetic_uk": "/ɒn/",
+          "cn": "在…上；关于；开着"
+        },
+        {
+          "word": "over",
+          "pos": "prep,adv",
+          "phonetic_us": "/ˈoʊvər/",
+          "phonetic_uk": "/ˈoʊvə/",
+          "cn": "在…上方；超过；结束"
+        },
+        {
+          "word": "through",
+          "pos": "prep,adv",
+          "phonetic_us": "/θruː/",
+          "phonetic_uk": "/θruː/",
+          "cn": "通过；穿过；凭借"
+        },
+        {
+          "word": "to",
+          "pos": "prep",
+          "phonetic_us": "/tuː/",
+          "phonetic_uk": "/tuː/",
+          "cn": "到；向；对"
+        },
+        {
+          "word": "under",
+          "pos": "prep,adv",
+          "phonetic_us": "/ˈʌndər/",
+          "phonetic_uk": "/ˈʌndə/",
+          "cn": "在…下；少于；不足"
+        },
+        {
+          "word": "up",
+          "pos": "prep,adv",
+          "phonetic_us": "/ʌp/",
+          "phonetic_uk": "/ʌp/",
+          "cn": "向上；起来；增加"
+        },
+        {
+          "word": "with",
+          "pos": "prep",
+          "phonetic_us": "/wɪð/",
+          "phonetic_uk": "/wɪð/",
+          "cn": "和；用；带有；随着"
+        },
+        {
+          "word": "as",
+          "pos": "conj,prep",
+          "phonetic_us": "/æz/",
+          "phonetic_uk": "/æz/",
+          "cn": "作为；如同；当…时"
+        },
+        {
+          "word": "for",
+          "pos": "prep,conj",
+          "phonetic_us": "/fɔːr/",
+          "phonetic_uk": "/fɔː/",
+          "cn": "为了；因为；对于；因为"
+        },
+        {
+          "word": "of",
+          "pos": "prep",
+          "phonetic_us": "/ʌv/",
+          "phonetic_uk": "/ɒv/",
+          "cn": "…的；属于；由于"
+        },
+        {
+          "word": "till",
+          "pos": "prep,conj",
+          "phonetic_us": "/tɪl/",
+          "phonetic_uk": "/tɪl/",
+          "cn": "直到；直到…为止"
+        },
+        {
+          "word": "than",
+          "pos": "conj,prep",
+          "phonetic_us": "/ðæn/",
+          "phonetic_uk": "/ðæn/",
+          "cn": "比；与其…不如"
+        },
+        {
+          "word": "a",
+          "pos": "art",
+          "phonetic_us": "/ə/",
+          "phonetic_uk": "/ə/",
+          "cn": "一个（不定冠词）"
+        },
+        {
+          "word": "the",
+          "pos": "art",
+          "phonetic_us": "/ðə/",
+          "phonetic_uk": "/ðə/",
+          "cn": "这；那（定冠词）"
+        },
+        {
+          "word": "all",
+          "pos": "adj,pron,adv",
+          "phonetic_us": "/ɔːl/",
+          "phonetic_uk": "/ɔːl/",
+          "cn": "所有的；全部；完全"
+        },
+        {
+          "word": "any",
+          "pos": "adj,pron,adv",
+          "phonetic_us": "/ˈeni/",
+          "phonetic_uk": "/ˈeni/",
+          "cn": "任何的；一些；一点"
+        },
+        {
+          "word": "every",
+          "pos": "adj",
+          "phonetic_us": "/ˈevri/",
+          "phonetic_uk": "/ˈevri/",
+          "cn": "每个；每隔"
+        },
+        {
+          "word": "little",
+          "pos": "adj,adv,pron",
+          "phonetic_us": "/ˈlɪtl/",
+          "phonetic_uk": "/ˈlɪtl/",
+          "cn": "小的；少的；一点"
+        },
+        {
+          "word": "much",
+          "pos": "adj,adv,pron",
+          "phonetic_us": "/mʌtʃ/",
+          "phonetic_uk": "/mʌtʃ/",
+          "cn": "多的；大量；非常"
+        },
+        {
+          "word": "no",
+          "pos": "adj,adv",
+          "phonetic_us": "/noʊ/",
+          "phonetic_uk": "/nəʊ/",
+          "cn": "没有；不；无"
+        },
+        {
+          "word": "other",
+          "pos": "adj,pron",
+          "phonetic_us": "/ˈʌðər/",
+          "phonetic_uk": "/ˈʌðə/",
+          "cn": "其他的；别的；另一个"
+        },
+        {
+          "word": "some",
+          "pos": "adj,pron,adv",
+          "phonetic_us": "/sʌm/",
+          "phonetic_uk": "/sʌm/",
+          "cn": "一些；某些；大约"
+        },
+        {
+          "word": "such",
+          "pos": "adj,pron",
+          "phonetic_us": "/sʌtʃ/",
+          "phonetic_uk": "/sʌtʃ/",
+          "cn": "这样的；如此的；这样的人/物"
+        },
+        {
+          "word": "that",
+          "pos": "pron,conj,adj",
+          "phonetic_us": "/ðæt/",
+          "phonetic_uk": "/ðæt/",
+          "cn": "那个；那；那样"
+        },
+        {
+          "word": "this",
+          "pos": "pron,adj,adv",
+          "phonetic_us": "/ðɪs/",
+          "phonetic_uk": "/ðɪs/",
+          "cn": "这个；这；这样"
+        },
+        {
+          "word": "I",
+          "pos": "pron",
+          "phonetic_us": "/aɪ/",
+          "phonetic_uk": "/aɪ/",
+          "cn": "我"
+        },
+        {
+          "word": "he",
+          "pos": "pron",
+          "phonetic_us": "/hi/",
+          "phonetic_uk": "/hiː/",
+          "cn": "他"
+        },
+        {
+          "word": "you",
+          "pos": "pron",
+          "phonetic_us": "/juː/",
+          "phonetic_uk": "/juː/",
+          "cn": "你；你们"
+        },
+        {
+          "word": "who",
+          "pos": "pron",
+          "phonetic_us": "/huː/",
+          "phonetic_uk": "/huː/",
+          "cn": "谁；…的人"
+        },
+        {
+          "word": "and",
+          "pos": "conj",
+          "phonetic_us": "/ænd/",
+          "phonetic_uk": "/ænd/",
+          "cn": "和；与；而且"
+        },
+        {
+          "word": "because",
+          "pos": "conj",
+          "phonetic_us": "/bɪˈkɔːz/",
+          "phonetic_uk": "/bɪˈkɒz/",
+          "cn": "因为；由于"
+        },
+        {
+          "word": "but",
+          "pos": "conj,prep",
+          "phonetic_us": "/bʌt/",
+          "phonetic_uk": "/bʌt/",
+          "cn": "但是；除了；然而"
+        },
+        {
+          "word": "or",
+          "pos": "conj",
+          "phonetic_us": "/ɔːr/",
+          "phonetic_uk": "/ɔː/",
+          "cn": "或；或者；否则"
+        },
+        {
+          "word": "if",
+          "pos": "conj",
+          "phonetic_us": "/ɪf/",
+          "phonetic_uk": "/ɪf/",
+          "cn": "如果；即使；是否"
+        },
+        {
+          "word": "though",
+          "pos": "conj,adv",
+          "phonetic_us": "/ðoʊ/",
+          "phonetic_uk": "/ðəʊ/",
+          "cn": "虽然；尽管；然而"
+        },
+        {
+          "word": "while",
+          "pos": "conj,n",
+          "phonetic_us": "/waɪl/",
+          "phonetic_uk": "/waɪl/",
+          "cn": "当…时；而；一会儿"
+        },
+        {
+          "word": "how",
+          "pos": "adv",
+          "phonetic_us": "/haʊ/",
+          "phonetic_uk": "/haʊ/",
+          "cn": "如何；怎样；多少"
+        },
+        {
+          "word": "when",
+          "pos": "adv,conj,pron",
+          "phonetic_us": "/wen/",
+          "phonetic_uk": "/wen/",
+          "cn": "何时；当…时"
+        },
+        {
+          "word": "where",
+          "pos": "adv,conj,pron",
+          "phonetic_us": "/wer/",
+          "phonetic_uk": "/weə/",
+          "cn": "哪里；在…地方"
+        },
+        {
+          "word": "why",
+          "pos": "adv,conj,pron",
+          "phonetic_us": "/waɪ/",
+          "phonetic_uk": "/waɪ/",
+          "cn": "为什么；…的原因"
+        },
+        {
+          "word": "again",
+          "pos": "adv",
+          "phonetic_us": "/əˈɡen/",
+          "phonetic_uk": "/əˈɡen/",
+          "cn": "再次；又；再"
+        },
+        {
+          "word": "ever",
+          "pos": "adv",
+          "phonetic_us": "/ˈevər/",
+          "phonetic_uk": "/ˈevə/",
+          "cn": "曾经；永远；究竟"
+        },
+        {
+          "word": "far",
+          "pos": "adv,adj",
+          "phonetic_us": "/fɑːr/",
+          "phonetic_uk": "/fɑː/",
+          "cn": "远；遥远地；远的"
+        },
+        {
+          "word": "forward",
+          "pos": "adv,adj",
+          "phonetic_us": "/ˈfɔːrwərd/",
+          "phonetic_uk": "/ˈfɔːwəd/",
+          "cn": "向前；前进的"
+        },
+        {
+          "word": "here",
+          "pos": "adv",
+          "phonetic_us": "/hɪr/",
+          "phonetic_uk": "/hɪə/",
+          "cn": "这里；在这里"
+        },
+        {
+          "word": "near",
+          "pos": "adv,adj,prep",
+          "phonetic_us": "/nɪr/",
+          "phonetic_uk": "/nɪə/",
+          "cn": "近；附近；接近的"
+        },
+        {
+          "word": "now",
+          "pos": "adv",
+          "phonetic_us": "/naʊ/",
+          "phonetic_uk": "/naʊ/",
+          "cn": "现在；目前；立刻"
+        },
+        {
+          "word": "out",
+          "pos": "adv,prep",
+          "phonetic_us": "/aʊt/",
+          "phonetic_uk": "/aʊt/",
+          "cn": "外面；出；在外"
+        },
+        {
+          "word": "still",
+          "pos": "adv,adj",
+          "phonetic_us": "/stɪl/",
+          "phonetic_uk": "/stɪl/",
+          "cn": "仍然；还；静止的"
+        },
+        {
+          "word": "then",
+          "pos": "adv,adj",
+          "phonetic_us": "/ðen/",
+          "phonetic_uk": "/ðen/",
+          "cn": "那时；然后；那么"
+        },
+        {
+          "word": "there",
+          "pos": "adv,pron",
+          "phonetic_us": "/ðer/",
+          "phonetic_uk": "/ðeə/",
+          "cn": "那里；在那里；有"
+        },
+        {
+          "word": "together",
+          "pos": "adv",
+          "phonetic_us": "/təˈɡeðər/",
+          "phonetic_uk": "/təˈɡeðə/",
+          "cn": "一起；共同"
+        },
+        {
+          "word": "well",
+          "pos": "adv,adj,int",
+          "phonetic_us": "/wel/",
+          "phonetic_uk": "/wel/",
+          "cn": "好；好地；健康的；嗯"
+        },
+        {
+          "word": "almost",
+          "pos": "adv",
+          "phonetic_us": "/ˈɔːlmoʊst/",
+          "phonetic_uk": "/ˈɔːlməʊst/",
+          "cn": "几乎；差不多"
+        },
+        {
+          "word": "enough",
+          "pos": "adv,adj,pron",
+          "phonetic_us": "/ɪˈnʌf/",
+          "phonetic_uk": "/ɪˈnʌf/",
+          "cn": "足够地；足够的；足够"
+        },
+        {
+          "word": "even",
+          "pos": "adv,adj",
+          "phonetic_us": "/ˈiːvən/",
+          "phonetic_uk": "/ˈiːvən/",
+          "cn": "甚至；即使；平的"
+        },
+        {
+          "word": "not",
+          "pos": "adv",
+          "phonetic_us": "/nɑːt/",
+          "phonetic_uk": "/nɒt/",
+          "cn": "不；没有"
+        },
+        {
+          "word": "only",
+          "pos": "adv,adj",
+          "phonetic_us": "/ˈoʊnli/",
+          "phonetic_uk": "/ˈoʊnli/",
+          "cn": "只；仅；唯一的"
+        },
+        {
+          "word": "quite",
+          "pos": "adv",
+          "phonetic_us": "/kwaɪt/",
+          "phonetic_uk": "/kwaɪt/",
+          "cn": "完全；相当；很"
+        },
+        {
+          "word": "so",
+          "pos": "adv,conj,pron",
+          "phonetic_us": "/soʊ/",
+          "phonetic_uk": "/səʊ/",
+          "cn": "如此；所以；这样；因此"
+        },
+        {
+          "word": "very",
+          "pos": "adv,adj",
+          "phonetic_us": "/ˈveri/",
+          "phonetic_uk": "/ˈveri/",
+          "cn": "非常；很；恰好"
+        },
+        {
+          "word": "tomorrow",
+          "pos": "adv,n",
+          "phonetic_us": "/təˈmɔːroʊ/",
+          "phonetic_uk": "/təˈmɒrəʊ/",
+          "cn": "明天；明日"
+        },
+        {
+          "word": "yesterday",
+          "pos": "adv,n",
+          "phonetic_us": "/ˈjestərdeɪ/",
+          "phonetic_uk": "/ˈjestədeɪ/",
+          "cn": "昨天；昨日"
+        },
+        {
+          "word": "north",
+          "pos": "n,adj,adv",
+          "phonetic_us": "/nɔːrθ/",
+          "phonetic_uk": "/nɔːθ/",
+          "cn": "北；北方的；向北"
+        },
+        {
+          "word": "south",
+          "pos": "n,adj,adv",
+          "phonetic_us": "/saʊθ/",
+          "phonetic_uk": "/saʊθ/",
+          "cn": "南；南方的；向南"
+        },
+        {
+          "word": "east",
+          "pos": "n,adj,adv",
+          "phonetic_us": "/iːst/",
+          "phonetic_uk": "/iːst/",
+          "cn": "东；东方的；向东"
+        },
+        {
+          "word": "west",
+          "pos": "n,adj,adv",
+          "phonetic_us": "/west/",
+          "phonetic_uk": "/west/",
+          "cn": "西；西方的；向西"
+        },
+        {
+          "word": "please",
+          "pos": "adv,v,int",
+          "phonetic_us": "/pliːz/",
+          "phonetic_uk": "/pliːz/",
+          "cn": "请；使高兴；取悦"
+        },
+        {
+          "word": "yes",
+          "pos": "adv,n",
+          "phonetic_us": "/jes/",
+          "phonetic_uk": "/jes/",
+          "cn": "是；好；同意"
+        }
+      ]
+    },
+    {
+      "id": "general",
+      "name": "General Things",
+      "name_cn": "一般词",
+      "count": 400,
+      "description": "General nouns covering abstract concepts, actions, and things",
+      "words": [
+        {
+          "word": "account",
+          "pos": "n,v",
+          "phonetic_us": "/əˈkaʊnt/",
+          "phonetic_uk": "/əˈkaʊnt/",
+          "cn": "账户；账目；解释；说明"
+        },
+        {
+          "word": "act",
+          "pos": "n,v",
+          "phonetic_us": "/ækt/",
+          "phonetic_uk": "/ækt/",
+          "cn": "行为；法案；行动；表演；起作用"
+        },
+        {
+          "word": "addition",
+          "pos": "n",
+          "phonetic_us": "/əˈdɪʃn/",
+          "phonetic_uk": "/əˈdɪʃn/",
+          "cn": "增加；加法；附加物"
+        },
+        {
+          "word": "adjustment",
+          "pos": "n",
+          "phonetic_us": "/əˈdʒʌstmənt/",
+          "phonetic_uk": "/əˈdʒʌstmənt/",
+          "cn": "调整；调节"
+        },
+        {
+          "word": "advertisement",
+          "pos": "n",
+          "phonetic_us": "/ˈædvərtaɪzmənt/",
+          "phonetic_uk": "/ədˈvɜːtɪsmənt/",
+          "cn": "广告"
+        },
+        {
+          "word": "agreement",
+          "pos": "n",
+          "phonetic_us": "/əˈɡriːmənt/",
+          "phonetic_uk": "/əˈɡriːmənt/",
+          "cn": "协议；同意；一致"
+        },
+        {
+          "word": "air",
+          "pos": "n,v",
+          "phonetic_us": "/er/",
+          "phonetic_uk": "/eə/",
+          "cn": "空气；神态；晾干；广播"
+        },
+        {
+          "word": "amount",
+          "pos": "n,v",
+          "phonetic_us": "/əˈmaʊnt/",
+          "phonetic_uk": "/əˈmaʊnt/",
+          "cn": "数量；金额；等于；总计"
+        },
+        {
+          "word": "amusement",
+          "pos": "n",
+          "phonetic_us": "/əˈmjuːzmənt/",
+          "phonetic_uk": "/əˈmjuːzmənt/",
+          "cn": "娱乐；消遣；乐趣"
+        },
+        {
+          "word": "animal",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈænɪml/",
+          "phonetic_uk": "/ˈænɪml/",
+          "cn": "动物；动物的"
+        },
+        {
+          "word": "answer",
+          "pos": "n,v",
+          "phonetic_us": "/ˈænsər/",
+          "phonetic_uk": "/ˈɑːnsə/",
+          "cn": "回答；答案；答复"
+        },
+        {
+          "word": "apparatus",
+          "pos": "n",
+          "phonetic_us": "/ˌæpəˈrætəs/",
+          "phonetic_uk": "/ˌæpəˈreɪtəs/",
+          "cn": "器械；设备；仪器"
+        },
+        {
+          "word": "approval",
+          "pos": "n",
+          "phonetic_us": "/əˈpruːvl/",
+          "phonetic_uk": "/əˈpruːvl/",
+          "cn": "批准；赞成；同意"
+        },
+        {
+          "word": "argument",
+          "pos": "n",
+          "phonetic_us": "/ˈɑːrɡjumənt/",
+          "phonetic_uk": "/ˈɑːɡjumənt/",
+          "cn": "争论；论点；理由"
+        },
+        {
+          "word": "art",
+          "pos": "n",
+          "phonetic_us": "/ɑːrt/",
+          "phonetic_uk": "/ɑːt/",
+          "cn": "艺术；美术；技艺"
+        },
+        {
+          "word": "attack",
+          "pos": "n,v",
+          "phonetic_us": "/əˈtæk/",
+          "phonetic_uk": "/əˈtæk/",
+          "cn": "攻击；进攻；发作"
+        },
+        {
+          "word": "attempt",
+          "pos": "n,v",
+          "phonetic_us": "/əˈtempt/",
+          "phonetic_uk": "/əˈtempt/",
+          "cn": "尝试；企图"
+        },
+        {
+          "word": "attention",
+          "pos": "n",
+          "phonetic_us": "/əˈtenʃn/",
+          "phonetic_uk": "/əˈtenʃn/",
+          "cn": "注意；注意力；关心"
+        },
+        {
+          "word": "attraction",
+          "pos": "n",
+          "phonetic_us": "/əˈtrækʃn/",
+          "phonetic_uk": "/əˈtrækʃn/",
+          "cn": "吸引；吸引力；吸引人的事物"
+        },
+        {
+          "word": "authority",
+          "pos": "n",
+          "phonetic_us": "/əˈθɔːrəti/",
+          "phonetic_uk": "/ɔːˈθɒrəti/",
+          "cn": "权威；权力；当局"
+        },
+        {
+          "word": "back",
+          "pos": "n,adv,adj,v",
+          "phonetic_us": "/bæk/",
+          "phonetic_uk": "/bæk/",
+          "cn": "背面；后面；返回；支持"
+        },
+        {
+          "word": "balance",
+          "pos": "n,v",
+          "phonetic_us": "/ˈbæləns/",
+          "phonetic_uk": "/ˈbæləns/",
+          "cn": "平衡；余额；天平；使平衡"
+        },
+        {
+          "word": "base",
+          "pos": "n,v,adj",
+          "phonetic_us": "/beɪs/",
+          "phonetic_uk": "/beɪs/",
+          "cn": "基础；基地；以…为基础；基本的"
+        },
+        {
+          "word": "behavior",
+          "pos": "n",
+          "phonetic_us": "/bɪˈheɪvjər/",
+          "phonetic_uk": "/bɪˈheɪvjə/",
+          "cn": "行为；举止；表现"
+        },
+        {
+          "word": "belief",
+          "pos": "n",
+          "phonetic_us": "/bɪˈliːf/",
+          "phonetic_uk": "/bɪˈliːf/",
+          "cn": "信念；信仰；相信"
+        },
+        {
+          "word": "birth",
+          "pos": "n",
+          "phonetic_us": "/bɜːrθ/",
+          "phonetic_uk": "/bɜːθ/",
+          "cn": "出生；诞生；起源"
+        },
+        {
+          "word": "bit",
+          "pos": "n,v",
+          "phonetic_us": "/bɪt/",
+          "phonetic_uk": "/bɪt/",
+          "cn": "一点；少量；小块；咬（bite的过去式）"
+        },
+        {
+          "word": "bite",
+          "pos": "n,v",
+          "phonetic_us": "/baɪt/",
+          "phonetic_uk": "/baɪt/",
+          "cn": "咬；一口；咬伤"
+        },
+        {
+          "word": "blood",
+          "pos": "n",
+          "phonetic_us": "/blʌd/",
+          "phonetic_uk": "/blʌd/",
+          "cn": "血；血液；血统"
+        },
+        {
+          "word": "blow",
+          "pos": "n,v",
+          "phonetic_us": "/bloʊ/",
+          "phonetic_uk": "/bləʊ/",
+          "cn": "一击；打击；吹；刮"
+        },
+        {
+          "word": "body",
+          "pos": "n",
+          "phonetic_us": "/ˈbɑːdi/",
+          "phonetic_uk": "/ˈbɒdi/",
+          "cn": "身体；机构；团体；主体"
+        },
+        {
+          "word": "brass",
+          "pos": "n",
+          "phonetic_us": "/bræs/",
+          "phonetic_uk": "/brɑːs/",
+          "cn": "黄铜；铜器"
+        },
+        {
+          "word": "bread",
+          "pos": "n",
+          "phonetic_us": "/bred/",
+          "phonetic_uk": "/bred/",
+          "cn": "面包；生计"
+        },
+        {
+          "word": "breath",
+          "pos": "n",
+          "phonetic_us": "/breθ/",
+          "phonetic_uk": "/breθ/",
+          "cn": "呼吸；气息；一口气"
+        },
+        {
+          "word": "brother",
+          "pos": "n",
+          "phonetic_us": "/ˈbrʌðər/",
+          "phonetic_uk": "/ˈbrʌðə/",
+          "cn": "兄弟；同胞"
+        },
+        {
+          "word": "building",
+          "pos": "n",
+          "phonetic_us": "/ˈbɪldɪŋ/",
+          "phonetic_uk": "/ˈbɪldɪŋ/",
+          "cn": "建筑；建筑物"
+        },
+        {
+          "word": "burn",
+          "pos": "n,v",
+          "phonetic_us": "/bɜːrn/",
+          "phonetic_uk": "/bɜːn/",
+          "cn": "烧伤；燃烧；灼伤"
+        },
+        {
+          "word": "burst",
+          "pos": "n,v",
+          "phonetic_us": "/bɜːrst/",
+          "phonetic_uk": "/bɜːst/",
+          "cn": "爆发；破裂；突然发作"
+        },
+        {
+          "word": "business",
+          "pos": "n",
+          "phonetic_us": "/ˈbɪznəs/",
+          "phonetic_uk": "/ˈbɪznəs/",
+          "cn": "商业；生意；事务"
+        },
+        {
+          "word": "butter",
+          "pos": "n,v",
+          "phonetic_us": "/ˈbʌtər/",
+          "phonetic_uk": "/ˈbʌtə/",
+          "cn": "黄油；涂黄油于"
+        },
+        {
+          "word": "canvas",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkænvəs/",
+          "phonetic_uk": "/ˈkænvəs/",
+          "cn": "帆布；画布；用帆布覆盖"
+        },
+        {
+          "word": "care",
+          "pos": "n,v",
+          "phonetic_us": "/ker/",
+          "phonetic_uk": "/keə/",
+          "cn": "关心；照顾；介意；在意"
+        },
+        {
+          "word": "cause",
+          "pos": "n,v",
+          "phonetic_us": "/kɔːz/",
+          "phonetic_uk": "/kɔːz/",
+          "cn": "原因；理由；导致；引起"
+        },
+        {
+          "word": "chalk",
+          "pos": "n,v",
+          "phonetic_us": "/tʃɔːk/",
+          "phonetic_uk": "/tʃɔːk/",
+          "cn": "粉笔；用粉笔写"
+        },
+        {
+          "word": "chance",
+          "pos": "n,adj,v",
+          "phonetic_us": "/tʃæns/",
+          "phonetic_uk": "/tʃɑːns/",
+          "cn": "机会；可能性；偶然的；冒…险"
+        },
+        {
+          "word": "change",
+          "pos": "n,v",
+          "phonetic_us": "/tʃeɪndʒ/",
+          "phonetic_uk": "/tʃeɪndʒ/",
+          "cn": "变化；零钱；改变；交换"
+        },
+        {
+          "word": "cloth",
+          "pos": "n",
+          "phonetic_us": "/klɔːθ/",
+          "phonetic_uk": "/klɒθ/",
+          "cn": "布；布料"
+        },
+        {
+          "word": "coal",
+          "pos": "n",
+          "phonetic_us": "/koʊl/",
+          "phonetic_uk": "/kəʊl/",
+          "cn": "煤；煤炭"
+        },
+        {
+          "word": "color",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkʌlər/",
+          "phonetic_uk": "/ˈkʌlə/",
+          "cn": "颜色；颜料；给…着色"
+        },
+        {
+          "word": "comfort",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkʌmfərt/",
+          "phonetic_uk": "/ˈkʌmfət/",
+          "cn": "舒适；安慰；安慰"
+        },
+        {
+          "word": "committee",
+          "pos": "n",
+          "phonetic_us": "/kəˈmɪti/",
+          "phonetic_uk": "/kəˈmɪti/",
+          "cn": "委员会"
+        },
+        {
+          "word": "company",
+          "pos": "n",
+          "phonetic_us": "/ˈkʌmpəni/",
+          "phonetic_uk": "/ˈkʌmpəni/",
+          "cn": "公司；陪伴；同伴"
+        },
+        {
+          "word": "comparison",
+          "pos": "n",
+          "phonetic_us": "/kəmˈpærɪsn/",
+          "phonetic_uk": "/kəmˈpærɪsn/",
+          "cn": "比较；对照"
+        },
+        {
+          "word": "competition",
+          "pos": "n",
+          "phonetic_us": "/ˌkɑːmpəˈtɪʃn/",
+          "phonetic_uk": "/ˌkɒmpəˈtɪʃn/",
+          "cn": "竞争；比赛"
+        },
+        {
+          "word": "condition",
+          "pos": "n,v",
+          "phonetic_us": "/kənˈdɪʃn/",
+          "phonetic_uk": "/kənˈdɪʃn/",
+          "cn": "条件；状况；环境；调节"
+        },
+        {
+          "word": "connection",
+          "pos": "n",
+          "phonetic_us": "/kəˈnekʃn/",
+          "phonetic_uk": "/kəˈnekʃn/",
+          "cn": "连接；关系；联系"
+        },
+        {
+          "word": "control",
+          "pos": "n,v",
+          "phonetic_us": "/kənˈtroʊl/",
+          "phonetic_uk": "/kənˈtrəʊl/",
+          "cn": "控制；管理；操纵"
+        },
+        {
+          "word": "cook",
+          "pos": "n,v",
+          "phonetic_us": "/kʊk/",
+          "phonetic_uk": "/kʊk/",
+          "cn": "厨师；做饭；烹饪"
+        },
+        {
+          "word": "copper",
+          "pos": "n",
+          "phonetic_us": "/ˈkɑːpər/",
+          "phonetic_uk": "/ˈkɒpə/",
+          "cn": "铜；铜币"
+        },
+        {
+          "word": "copy",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkɑːpi/",
+          "phonetic_uk": "/ˈkɒpi/",
+          "cn": "副本；复印件；复制；模仿"
+        },
+        {
+          "word": "cork",
+          "pos": "n,v",
+          "phonetic_us": "/kɔːrk/",
+          "phonetic_uk": "/kɔːk/",
+          "cn": "软木；瓶塞；用软木塞住"
+        },
+        {
+          "word": "cotton",
+          "pos": "n",
+          "phonetic_us": "/ˈkɑːtn/",
+          "phonetic_uk": "/ˈkɒtn/",
+          "cn": "棉花；棉线；棉布"
+        },
+        {
+          "word": "cough",
+          "pos": "n,v",
+          "phonetic_us": "/kɔːf/",
+          "phonetic_uk": "/kɒf/",
+          "cn": "咳嗽"
+        },
+        {
+          "word": "country",
+          "pos": "n",
+          "phonetic_us": "/ˈkʌntri/",
+          "phonetic_uk": "/ˈkʌntri/",
+          "cn": "国家；乡村；地区"
+        },
+        {
+          "word": "cover",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkʌvər/",
+          "phonetic_uk": "/ˈkʌvə/",
+          "cn": "封面；覆盖物；覆盖；掩护"
+        },
+        {
+          "word": "crack",
+          "pos": "n,v",
+          "phonetic_us": "/kræk/",
+          "phonetic_uk": "/kræk/",
+          "cn": "裂缝；裂纹；破裂；砸开"
+        },
+        {
+          "word": "credit",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkredɪt/",
+          "phonetic_uk": "/ˈkredɪt/",
+          "cn": "信用；学分；赞扬；记入贷方"
+        },
+        {
+          "word": "crime",
+          "pos": "n",
+          "phonetic_us": "/kraɪm/",
+          "phonetic_uk": "/kraɪm/",
+          "cn": "犯罪；罪行"
+        },
+        {
+          "word": "crush",
+          "pos": "n,v",
+          "phonetic_us": "/krʌʃ/",
+          "phonetic_uk": "/krʌʃ/",
+          "cn": "挤压；碾碎； crush 迷恋"
+        },
+        {
+          "word": "cry",
+          "pos": "n,v",
+          "phonetic_us": "/kraɪ/",
+          "phonetic_uk": "/kraɪ/",
+          "cn": "哭；叫喊；哭声"
+        },
+        {
+          "word": "current",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈkɜːrənt/",
+          "phonetic_uk": "/ˈkʌrənt/",
+          "cn": "电流；潮流；当前的；通用的"
+        },
+        {
+          "word": "curve",
+          "pos": "n,v",
+          "phonetic_us": "/kɜːrv/",
+          "phonetic_uk": "/kɜːv/",
+          "cn": "曲线；弯曲；使弯曲"
+        },
+        {
+          "word": "damage",
+          "pos": "n,v",
+          "phonetic_us": "/ˈdæmɪdʒ/",
+          "phonetic_uk": "/ˈdæmɪdʒ/",
+          "cn": "损害；损失；损坏"
+        },
+        {
+          "word": "danger",
+          "pos": "n",
+          "phonetic_us": "/ˈdeɪndʒər/",
+          "phonetic_uk": "/ˈdeɪndʒə/",
+          "cn": "危险；威胁"
+        },
+        {
+          "word": "daughter",
+          "pos": "n",
+          "phonetic_us": "/ˈdɔːtər/",
+          "phonetic_uk": "/ˈdɔːtə/",
+          "cn": "女儿"
+        },
+        {
+          "word": "day",
+          "pos": "n",
+          "phonetic_us": "/deɪ/",
+          "phonetic_uk": "/deɪ/",
+          "cn": "天；日；白天"
+        },
+        {
+          "word": "death",
+          "pos": "n",
+          "phonetic_us": "/deθ/",
+          "phonetic_uk": "/deθ/",
+          "cn": "死亡；死；毁灭"
+        },
+        {
+          "word": "debt",
+          "pos": "n",
+          "phonetic_us": "/det/",
+          "phonetic_uk": "/det/",
+          "cn": "债务；欠款；恩惠"
+        },
+        {
+          "word": "decision",
+          "pos": "n",
+          "phonetic_us": "/dɪˈsɪʒn/",
+          "phonetic_uk": "/dɪˈsɪʒn/",
+          "cn": "决定；抉择；判决"
+        },
+        {
+          "word": "degree",
+          "pos": "n",
+          "phonetic_us": "/dɪˈɡriː/",
+          "phonetic_uk": "/dɪˈɡriː/",
+          "cn": "程度；度数；学位；等级"
+        },
+        {
+          "word": "design",
+          "pos": "n,v",
+          "phonetic_us": "/dɪˈzaɪn/",
+          "phonetic_uk": "/dɪˈzaɪn/",
+          "cn": "设计；图案；构思"
+        },
+        {
+          "word": "desire",
+          "pos": "n,v",
+          "phonetic_us": "/dɪˈzaɪər/",
+          "phonetic_uk": "/dɪˈzaɪə/",
+          "cn": "欲望；渴望；要求"
+        },
+        {
+          "word": "destruction",
+          "pos": "n",
+          "phonetic_us": "/dɪˈstrʌkʃn/",
+          "phonetic_uk": "/dɪˈstrʌkʃn/",
+          "cn": "破坏；毁灭"
+        },
+        {
+          "word": "detail",
+          "pos": "n,v",
+          "phonetic_us": "/ˈdiːteɪl/",
+          "phonetic_uk": "/ˈdiːteɪl/",
+          "cn": "细节；详情；详述"
+        },
+        {
+          "word": "development",
+          "pos": "n",
+          "phonetic_us": "/dɪˈveləpmənt/",
+          "phonetic_uk": "/dɪˈveləpmənt/",
+          "cn": "发展；开发；发育"
+        },
+        {
+          "word": "digestion",
+          "pos": "n",
+          "phonetic_us": "/daɪˈdʒestʃən/",
+          "phonetic_uk": "/daɪˈdʒestʃən/",
+          "cn": "消化；消化能力"
+        },
+        {
+          "word": "direction",
+          "pos": "n",
+          "phonetic_us": "/dəˈrekʃn/",
+          "phonetic_uk": "/dəˈrekʃn/",
+          "cn": "方向；指示；说明"
+        },
+        {
+          "word": "discovery",
+          "pos": "n",
+          "phonetic_us": "/dɪˈskʌvəri/",
+          "phonetic_uk": "/dɪˈskʌvəri/",
+          "cn": "发现；发觉"
+        },
+        {
+          "word": "discussion",
+          "pos": "n",
+          "phonetic_us": "/dɪˈskʌʃn/",
+          "phonetic_uk": "/dɪˈskʌʃn/",
+          "cn": "讨论；商讨"
+        },
+        {
+          "word": "disease",
+          "pos": "n",
+          "phonetic_us": "/dɪˈziːz/",
+          "phonetic_uk": "/dɪˈziːz/",
+          "cn": "疾病；病害"
+        },
+        {
+          "word": "disgust",
+          "pos": "n,v",
+          "phonetic_us": "/dɪsˈɡʌst/",
+          "phonetic_uk": "/dɪsˈɡʌst/",
+          "cn": "厌恶；反感；使厌恶"
+        },
+        {
+          "word": "distance",
+          "pos": "n",
+          "phonetic_us": "/ˈdɪstəns/",
+          "phonetic_uk": "/ˈdɪstəns/",
+          "cn": "距离；远处；远方"
+        },
+        {
+          "word": "distribution",
+          "pos": "n",
+          "phonetic_us": "/ˌdɪstrɪˈbjuːʃn/",
+          "phonetic_uk": "/ˌdɪstrɪˈbjuːʃn/",
+          "cn": "分配；分发；分布"
+        },
+        {
+          "word": "division",
+          "pos": "n",
+          "phonetic_us": "/dɪˈvɪʒn/",
+          "phonetic_uk": "/dɪˈvɪʒn/",
+          "cn": "分割；部门；除法；分歧"
+        },
+        {
+          "word": "doubt",
+          "pos": "n,v",
+          "phonetic_us": "/daʊt/",
+          "phonetic_uk": "/daʊt/",
+          "cn": "怀疑；疑惑；不确定"
+        },
+        {
+          "word": "drink",
+          "pos": "n,v",
+          "phonetic_us": "/drɪŋk/",
+          "phonetic_uk": "/drɪŋk/",
+          "cn": "饮料；喝；饮酒"
+        },
+        {
+          "word": "driving",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈdraɪvɪŋ/",
+          "phonetic_uk": "/ˈdraɪvɪŋ/",
+          "cn": "驾驶；驱车；推动的"
+        },
+        {
+          "word": "dust",
+          "pos": "n,v",
+          "phonetic_us": "/dʌst/",
+          "phonetic_uk": "/dʌst/",
+          "cn": "灰尘；粉尘；擦去灰尘"
+        },
+        {
+          "word": "earth",
+          "pos": "n",
+          "phonetic_us": "/ɜːrθ/",
+          "phonetic_uk": "/ɜːθ/",
+          "cn": "地球；泥土；土壤"
+        },
+        {
+          "word": "edge",
+          "pos": "n,v",
+          "phonetic_us": "/edʒ/",
+          "phonetic_uk": "/edʒ/",
+          "cn": "边缘；刀口；徐徐移动"
+        },
+        {
+          "word": "education",
+          "pos": "n",
+          "phonetic_us": "/ˌedʒuˈkeɪʃn/",
+          "phonetic_uk": "/ˌedʒuˈkeɪʃn/",
+          "cn": "教育；培养"
+        },
+        {
+          "word": "effect",
+          "pos": "n,v",
+          "phonetic_us": "/ɪˈfekt/",
+          "phonetic_uk": "/ɪˈfekt/",
+          "cn": "效果；影响；引起；实现"
+        },
+        {
+          "word": "end",
+          "pos": "n,v",
+          "phonetic_us": "/end/",
+          "phonetic_uk": "/end/",
+          "cn": "末端；尽头；结束；终止"
+        },
+        {
+          "word": "error",
+          "pos": "n",
+          "phonetic_us": "/ˈerər/",
+          "phonetic_uk": "/ˈerə/",
+          "cn": "错误；过失；误差"
+        },
+        {
+          "word": "event",
+          "pos": "n",
+          "phonetic_us": "/ɪˈvent/",
+          "phonetic_uk": "/ɪˈvent/",
+          "cn": "事件；大事；比赛项目"
+        },
+        {
+          "word": "example",
+          "pos": "n",
+          "phonetic_us": "/ɪɡˈzæmpl/",
+          "phonetic_uk": "/ɪɡˈzɑːmpl/",
+          "cn": "例子；范例；榜样"
+        },
+        {
+          "word": "exchange",
+          "pos": "n,v",
+          "phonetic_us": "/ɪksˈtʃeɪndʒ/",
+          "phonetic_uk": "/ɪksˈtʃeɪndʒ/",
+          "cn": "交换；交流；兑换"
+        },
+        {
+          "word": "existence",
+          "pos": "n",
+          "phonetic_us": "/ɪɡˈzɪstəns/",
+          "phonetic_uk": "/ɪɡˈzɪstəns/",
+          "cn": "存在；生存；生活"
+        },
+        {
+          "word": "expansion",
+          "pos": "n",
+          "phonetic_us": "/ɪkˈspænʃn/",
+          "phonetic_uk": "/ɪkˈspænʃn/",
+          "cn": "扩展；膨胀；扩大"
+        },
+        {
+          "word": "experience",
+          "pos": "n,v",
+          "phonetic_us": "/ɪkˈspɪriəns/",
+          "phonetic_uk": "/ɪkˈspɪriəns/",
+          "cn": "经验；经历；体验"
+        },
+        {
+          "word": "expert",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈekspɜːrt/",
+          "phonetic_uk": "/ˈekspɜːt/",
+          "cn": "专家；内行；专业的"
+        },
+        {
+          "word": "fact",
+          "pos": "n",
+          "phonetic_us": "/fækt/",
+          "phonetic_uk": "/fækt/",
+          "cn": "事实；真相"
+        },
+        {
+          "word": "fall",
+          "pos": "n,v",
+          "phonetic_us": "/fɔːl/",
+          "phonetic_uk": "/fɔːl/",
+          "cn": "落下；跌倒；秋天；瀑布"
+        },
+        {
+          "word": "family",
+          "pos": "n",
+          "phonetic_us": "/ˈfæməli/",
+          "phonetic_uk": "/ˈfæməli/",
+          "cn": "家庭；家族；科"
+        },
+        {
+          "word": "father",
+          "pos": "n",
+          "phonetic_us": "/ˈfɑːðər/",
+          "phonetic_uk": "/ˈfɑːðə/",
+          "cn": "父亲；创始人；先驱"
+        },
+        {
+          "word": "fear",
+          "pos": "n,v",
+          "phonetic_us": "/fɪr/",
+          "phonetic_uk": "/fɪə/",
+          "cn": "恐惧；害怕；担忧"
+        },
+        {
+          "word": "feeling",
+          "pos": "n",
+          "phonetic_us": "/ˈfiːlɪŋ/",
+          "phonetic_uk": "/ˈfiːlɪŋ/",
+          "cn": "感觉；感情；触觉；知觉"
+        },
+        {
+          "word": "fiction",
+          "pos": "n",
+          "phonetic_us": "/ˈfɪkʃn/",
+          "phonetic_uk": "/ˈfɪkʃn/",
+          "cn": "小说；虚构"
+        },
+        {
+          "word": "field",
+          "pos": "n",
+          "phonetic_us": "/fiːld/",
+          "phonetic_uk": "/fiːld/",
+          "cn": "田野；场地；领域；字段"
+        },
+        {
+          "word": "fight",
+          "pos": "n,v",
+          "phonetic_us": "/faɪt/",
+          "phonetic_uk": "/faɪt/",
+          "cn": "战斗；打架；斗争"
+        },
+        {
+          "word": "fire",
+          "pos": "n,v",
+          "phonetic_us": "/ˈfaɪər/",
+          "phonetic_uk": "/ˈfaɪə/",
+          "cn": "火；炉火；开火；解雇"
+        },
+        {
+          "word": "flame",
+          "pos": "n,v",
+          "phonetic_us": "/fleɪm/",
+          "phonetic_uk": "/fleɪm/",
+          "cn": "火焰；光辉；燃烧"
+        },
+        {
+          "word": "flight",
+          "pos": "n",
+          "phonetic_us": "/flaɪt/",
+          "phonetic_uk": "/flaɪt/",
+          "cn": "飞行；航班；逃跑；一段楼梯"
+        },
+        {
+          "word": "flower",
+          "pos": "n,v",
+          "phonetic_us": "/ˈflaʊər/",
+          "phonetic_uk": "/ˈflaʊə/",
+          "cn": "花；花朵；开花"
+        },
+        {
+          "word": "fold",
+          "pos": "n,v",
+          "phonetic_us": "/foʊld/",
+          "phonetic_uk": "/fəʊld/",
+          "cn": "褶皱；折叠；合拢"
+        },
+        {
+          "word": "food",
+          "pos": "n",
+          "phonetic_us": "/fuːd/",
+          "phonetic_uk": "/fuːd/",
+          "cn": "食物；食品"
+        },
+        {
+          "word": "force",
+          "pos": "n,v",
+          "phonetic_us": "/fɔːrs/",
+          "phonetic_uk": "/fɔːs/",
+          "cn": "力量；武力；部队；强迫"
+        },
+        {
+          "word": "form",
+          "pos": "n,v",
+          "phonetic_us": "/fɔːrm/",
+          "phonetic_uk": "/fɔːm/",
+          "cn": "形式；表格；形状；形成"
+        },
+        {
+          "word": "friend",
+          "pos": "n",
+          "phonetic_us": "/frend/",
+          "phonetic_uk": "/frend/",
+          "cn": "朋友；友人；赞助者"
+        },
+        {
+          "word": "front",
+          "pos": "n,adj,adv",
+          "phonetic_us": "/frʌnt/",
+          "phonetic_uk": "/frʌnt/",
+          "cn": "前面；正面；前部的"
+        },
+        {
+          "word": "fruit",
+          "pos": "n",
+          "phonetic_us": "/fruːt/",
+          "phonetic_uk": "/fruːt/",
+          "cn": "水果；果实；成果"
+        },
+        {
+          "word": "glass",
+          "pos": "n",
+          "phonetic_us": "/ɡlæs/",
+          "phonetic_uk": "/ɡlɑːs/",
+          "cn": "玻璃；玻璃杯；镜子；眼镜"
+        },
+        {
+          "word": "gold",
+          "pos": "n,adj",
+          "phonetic_us": "/ɡoʊld/",
+          "phonetic_uk": "/ɡəʊld/",
+          "cn": "金；黄金；金色的"
+        },
+        {
+          "word": "government",
+          "pos": "n",
+          "phonetic_us": "/ˈɡʌvərnmənt/",
+          "phonetic_uk": "/ˈɡʌvənmənt/",
+          "cn": "政府；政体；治理"
+        },
+        {
+          "word": "grain",
+          "pos": "n",
+          "phonetic_us": "/ɡreɪn/",
+          "phonetic_uk": "/ɡreɪn/",
+          "cn": "谷物；颗粒；少量"
+        },
+        {
+          "word": "grass",
+          "pos": "n",
+          "phonetic_us": "/ɡræs/",
+          "phonetic_uk": "/ɡrɑːs/",
+          "cn": "草；草地；牧草"
+        },
+        {
+          "word": "grip",
+          "pos": "n,v",
+          "phonetic_us": "/ɡrɪp/",
+          "phonetic_uk": "/ɡrɪp/",
+          "cn": "紧握；握力；手柄；紧握"
+        },
+        {
+          "word": "group",
+          "pos": "n,v",
+          "phonetic_us": "/ɡruːp/",
+          "phonetic_uk": "/ɡruːp/",
+          "cn": "组；群；团体；分组"
+        },
+        {
+          "word": "growth",
+          "pos": "n",
+          "phonetic_us": "/ɡroʊθ/",
+          "phonetic_uk": "/ɡrəʊθ/",
+          "cn": "生长；增长；发育；种植"
+        },
+        {
+          "word": "guide",
+          "pos": "n,v",
+          "phonetic_us": "/ɡaɪd/",
+          "phonetic_uk": "/ɡaɪd/",
+          "cn": "向导；指南；引导；指导"
+        },
+        {
+          "word": "harbor",
+          "pos": "n,v",
+          "phonetic_us": "/ˈhɑːrbər/",
+          "phonetic_uk": "/ˈhɑːbə/",
+          "cn": "港口；港湾；藏匿；心怀"
+        },
+        {
+          "word": "harmony",
+          "pos": "n",
+          "phonetic_us": "/ˈhɑːrməni/",
+          "phonetic_uk": "/ˈhɑːməni/",
+          "cn": "和谐；协调；和声"
+        },
+        {
+          "word": "hate",
+          "pos": "n,v",
+          "phonetic_us": "/heɪt/",
+          "phonetic_uk": "/heɪt/",
+          "cn": "恨；仇恨；憎恨"
+        },
+        {
+          "word": "hearing",
+          "pos": "n",
+          "phonetic_us": "/ˈhɪrɪŋ/",
+          "phonetic_uk": "/ˈhɪərɪŋ/",
+          "cn": "听觉；听力；审讯"
+        },
+        {
+          "word": "heat",
+          "pos": "n,v",
+          "phonetic_us": "/hiːt/",
+          "phonetic_uk": "/hiːt/",
+          "cn": "热；高温；热量；加热"
+        },
+        {
+          "word": "help",
+          "pos": "n,v",
+          "phonetic_us": "/help/",
+          "phonetic_uk": "/help/",
+          "cn": "帮助；援助；有助于"
+        },
+        {
+          "word": "history",
+          "pos": "n",
+          "phonetic_us": "/ˈhɪstəri/",
+          "phonetic_uk": "/ˈhɪstəri/",
+          "cn": "历史；历史学；来历"
+        },
+        {
+          "word": "hole",
+          "pos": "n",
+          "phonetic_us": "/hoʊl/",
+          "phonetic_uk": "/həʊl/",
+          "cn": "洞；孔；坑；漏洞"
+        },
+        {
+          "word": "hope",
+          "pos": "n,v",
+          "phonetic_us": "/hoʊp/",
+          "phonetic_uk": "/həʊp/",
+          "cn": "希望；期望"
+        },
+        {
+          "word": "hour",
+          "pos": "n",
+          "phonetic_us": "/ˈaʊər/",
+          "phonetic_uk": "/ˈaʊə/",
+          "cn": "小时；钟头；时间"
+        },
+        {
+          "word": "humor",
+          "pos": "n,v",
+          "phonetic_us": "/ˈhjuːmər/",
+          "phonetic_uk": "/ˈhjuːmə/",
+          "cn": "幽默；情绪；体液；迎合"
+        },
+        {
+          "word": "ice",
+          "pos": "n,v",
+          "phonetic_us": "/aɪs/",
+          "phonetic_uk": "/aɪs/",
+          "cn": "冰；冰块；冰镇"
+        },
+        {
+          "word": "idea",
+          "pos": "n",
+          "phonetic_us": "/aɪˈdiːə/",
+          "phonetic_uk": "/aɪˈdɪə/",
+          "cn": "想法；主意；观念"
+        },
+        {
+          "word": "impulse",
+          "pos": "n",
+          "phonetic_us": "/ˈɪmpʌls/",
+          "phonetic_uk": "/ˈɪmpʌls/",
+          "cn": "冲动；脉冲；驱使"
+        },
+        {
+          "word": "increase",
+          "pos": "n,v",
+          "phonetic_us": "/ɪnˈkriːs/",
+          "phonetic_uk": "/ɪnˈkriːs/",
+          "cn": "增加；增长；增大"
+        },
+        {
+          "word": "industry",
+          "pos": "n",
+          "phonetic_us": "/ˈɪndəstri/",
+          "phonetic_uk": "/ˈɪndəstri/",
+          "cn": "工业；产业；行业"
+        },
+        {
+          "word": "ink",
+          "pos": "n,v",
+          "phonetic_us": "/ɪŋk/",
+          "phonetic_uk": "/ɪŋk/",
+          "cn": "墨水；油墨；涂墨水于"
+        },
+        {
+          "word": "insect",
+          "pos": "n",
+          "phonetic_us": "/ˈɪnsekt/",
+          "phonetic_uk": "/ˈɪnsekt/",
+          "cn": "昆虫；虫"
+        },
+        {
+          "word": "instrument",
+          "pos": "n",
+          "phonetic_us": "/ˈɪnstrəmənt/",
+          "phonetic_uk": "/ˈɪnstrəmənt/",
+          "cn": "工具；仪器；乐器"
+        },
+        {
+          "word": "insurance",
+          "pos": "n",
+          "phonetic_us": "/ɪnˈʃʊrəns/",
+          "phonetic_uk": "/ɪnˈʃʊərəns/",
+          "cn": "保险；保险费；保障"
+        },
+        {
+          "word": "interest",
+          "pos": "n,v",
+          "phonetic_us": "/ˈɪntrəst/",
+          "phonetic_uk": "/ˈɪntrəst/",
+          "cn": "兴趣；利益；利息；使感兴趣"
+        },
+        {
+          "word": "invention",
+          "pos": "n",
+          "phonetic_us": "/ɪnˈvenʃn/",
+          "phonetic_uk": "/ɪnˈvenʃn/",
+          "cn": "发明；创造；捏造"
+        },
+        {
+          "word": "iron",
+          "pos": "n,v,adj",
+          "phonetic_us": "/ˈaɪərn/",
+          "phonetic_uk": "/ˈaɪən/",
+          "cn": "铁；熨斗；烙铁；熨烫；铁的"
+        },
+        {
+          "word": "jelly",
+          "pos": "n",
+          "phonetic_us": "/ˈdʒeli/",
+          "phonetic_uk": "/ˈdʒeli/",
+          "cn": "果冻；胶状物"
+        },
+        {
+          "word": "join",
+          "pos": "n,v",
+          "phonetic_us": "/dʒɔɪn/",
+          "phonetic_uk": "/dʒɔɪn/",
+          "cn": "连接；结合；加入；连接处"
+        },
+        {
+          "word": "journey",
+          "pos": "n,v",
+          "phonetic_us": "/ˈdʒɜːrni/",
+          "phonetic_uk": "/ˈdʒɜːni/",
+          "cn": "旅程；旅行；旅行"
+        },
+        {
+          "word": "judge",
+          "pos": "n,v",
+          "phonetic_us": "/dʒʌdʒ/",
+          "phonetic_uk": "/dʒʌdʒ/",
+          "cn": "法官；裁判；判断；审判"
+        },
+        {
+          "word": "jump",
+          "pos": "n,v",
+          "phonetic_us": "/dʒʌmp/",
+          "phonetic_uk": "/dʒʌmp/",
+          "cn": "跳；跳跃；猛增"
+        },
+        {
+          "word": "kick",
+          "pos": "n,v",
+          "phonetic_us": "/kɪk/",
+          "phonetic_uk": "/kɪk/",
+          "cn": "踢；踹；踢腿；快感"
+        },
+        {
+          "word": "kiss",
+          "pos": "n,v",
+          "phonetic_us": "/kɪs/",
+          "phonetic_uk": "/kɪs/",
+          "cn": "吻；亲吻"
+        },
+        {
+          "word": "knowledge",
+          "pos": "n",
+          "phonetic_us": "/ˈnɑːlɪdʒ/",
+          "phonetic_uk": "/ˈnɒlɪdʒ/",
+          "cn": "知识；学问；认识"
+        },
+        {
+          "word": "land",
+          "pos": "n,v",
+          "phonetic_us": "/lænd/",
+          "phonetic_uk": "/lænd/",
+          "cn": "土地；陆地；国土；降落"
+        },
+        {
+          "word": "language",
+          "pos": "n",
+          "phonetic_us": "/ˈlæŋɡwɪdʒ/",
+          "phonetic_uk": "/ˈlæŋɡwɪdʒ/",
+          "cn": "语言；语言文字；术语"
+        },
+        {
+          "word": "laugh",
+          "pos": "n,v",
+          "phonetic_us": "/læf/",
+          "phonetic_uk": "/lɑːf/",
+          "cn": "笑；笑声；嘲笑"
+        },
+        {
+          "word": "law",
+          "pos": "n",
+          "phonetic_us": "/lɔː/",
+          "phonetic_uk": "/lɔː/",
+          "cn": "法律；法规；定律"
+        },
+        {
+          "word": "lead",
+          "pos": "n,v",
+          "phonetic_us": "/led/",
+          "phonetic_uk": "/liːd/",
+          "cn": "引导；领先；铅（金属）"
+        },
+        {
+          "word": "learning",
+          "pos": "n",
+          "phonetic_us": "/ˈlɜːrnɪŋ/",
+          "phonetic_uk": "/ˈlɜːnɪŋ/",
+          "cn": "学习；学问；知识"
+        },
+        {
+          "word": "leather",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈleðər/",
+          "phonetic_uk": "/ˈleðə/",
+          "cn": "皮革；皮的"
+        },
+        {
+          "word": "letter",
+          "pos": "n",
+          "phonetic_us": "/ˈletər/",
+          "phonetic_uk": "/ˈletə/",
+          "cn": "信；字母；字面"
+        },
+        {
+          "word": "level",
+          "pos": "n,adj,v",
+          "phonetic_us": "/ˈlevl/",
+          "phonetic_uk": "/ˈlevl/",
+          "cn": "水平；级别；平的；使平坦"
+        },
+        {
+          "word": "lift",
+          "pos": "n,v",
+          "phonetic_us": "/lɪft/",
+          "phonetic_uk": "/lɪft/",
+          "cn": "电梯；举起；抬起；解除"
+        },
+        {
+          "word": "light",
+          "pos": "n,v,adj",
+          "phonetic_us": "/laɪt/",
+          "phonetic_uk": "/laɪt/",
+          "cn": "光；灯；轻的；浅色的；点燃"
+        },
+        {
+          "word": "limit",
+          "pos": "n,v",
+          "phonetic_us": "/ˈlɪmɪt/",
+          "phonetic_uk": "/ˈlɪmɪt/",
+          "cn": "限制；限度；界限"
+        },
+        {
+          "word": "linen",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈlɪnɪn/",
+          "phonetic_uk": "/ˈlɪnɪn/",
+          "cn": "亚麻布；亚麻的"
+        },
+        {
+          "word": "liquid",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈlɪkwɪd/",
+          "phonetic_uk": "/ˈlɪkwɪd/",
+          "cn": "液体；液态的；清澈的"
+        },
+        {
+          "word": "list",
+          "pos": "n,v",
+          "phonetic_us": "/lɪst/",
+          "phonetic_uk": "/lɪst/",
+          "cn": "列表；清单；目录；列出"
+        },
+        {
+          "word": "look",
+          "pos": "n,v",
+          "phonetic_us": "/lʊk/",
+          "phonetic_uk": "/lʊk/",
+          "cn": "看；外观；表情；看起来"
+        },
+        {
+          "word": "loss",
+          "pos": "n",
+          "phonetic_us": "/lɔːs/",
+          "phonetic_uk": "/lɒs/",
+          "cn": "损失；丧失；失败；亏损"
+        },
+        {
+          "word": "love",
+          "pos": "n,v",
+          "phonetic_us": "/lʌv/",
+          "phonetic_uk": "/lʌv/",
+          "cn": "爱；爱情；喜爱"
+        },
+        {
+          "word": "machine",
+          "pos": "n,v",
+          "phonetic_us": "/məˈʃiːn/",
+          "phonetic_uk": "/məˈʃiːn/",
+          "cn": "机器；机械；加工"
+        },
+        {
+          "word": "man",
+          "pos": "n",
+          "phonetic_us": "/mæn/",
+          "phonetic_uk": "/mæn/",
+          "cn": "男人；人；人类"
+        },
+        {
+          "word": "manager",
+          "pos": "n",
+          "phonetic_us": "/ˈmænɪdʒər/",
+          "phonetic_uk": "/ˈmænɪdʒə/",
+          "cn": "经理；管理者"
+        },
+        {
+          "word": "mark",
+          "pos": "n,v",
+          "phonetic_us": "/mɑːrk/",
+          "phonetic_uk": "/mɑːk/",
+          "cn": "标记；分数；标志；做标记"
+        },
+        {
+          "word": "market",
+          "pos": "n,v",
+          "phonetic_us": "/ˈmɑːrkɪt/",
+          "phonetic_uk": "/ˈmɑːkɪt/",
+          "cn": "市场；集市；推销"
+        },
+        {
+          "word": "mass",
+          "pos": "n,adj,v",
+          "phonetic_us": "/mæs/",
+          "phonetic_uk": "/mæs/",
+          "cn": "大量；质量；群众的；弥撒"
+        },
+        {
+          "word": "meal",
+          "pos": "n",
+          "phonetic_us": "/miːl/",
+          "phonetic_uk": "/miːl/",
+          "cn": "一餐；膳食"
+        },
+        {
+          "word": "measure",
+          "pos": "n,v",
+          "phonetic_us": "/ˈmeʒər/",
+          "phonetic_uk": "/ˈmeʒə/",
+          "cn": "测量；措施；量度；权衡"
+        },
+        {
+          "word": "meat",
+          "pos": "n",
+          "phonetic_us": "/miːt/",
+          "phonetic_uk": "/miːt/",
+          "cn": "肉；肉类；果肉"
+        },
+        {
+          "word": "meeting",
+          "pos": "n",
+          "phonetic_us": "/ˈmiːtɪŋ/",
+          "phonetic_uk": "/ˈmiːtɪŋ/",
+          "cn": "会议；会面；聚会"
+        },
+        {
+          "word": "memory",
+          "pos": "n",
+          "phonetic_us": "/ˈmeməri/",
+          "phonetic_uk": "/ˈmeməri/",
+          "cn": "记忆；记忆力；存储；回忆"
+        },
+        {
+          "word": "metal",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈmetl/",
+          "phonetic_uk": "/ˈmetl/",
+          "cn": "金属；金属的"
+        },
+        {
+          "word": "middle",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈmɪdl/",
+          "phonetic_uk": "/ˈmɪdl/",
+          "cn": "中间；中部；中间的"
+        },
+        {
+          "word": "milk",
+          "pos": "n,v",
+          "phonetic_us": "/mɪlk/",
+          "phonetic_uk": "/mɪlk/",
+          "cn": "牛奶；奶；挤奶"
+        },
+        {
+          "word": "mind",
+          "pos": "n,v",
+          "phonetic_us": "/maɪnd/",
+          "phonetic_uk": "/maɪnd/",
+          "cn": "头脑；思想；介意；注意"
+        },
+        {
+          "word": "mine",
+          "pos": "n,pron",
+          "phonetic_us": "/maɪn/",
+          "phonetic_uk": "/maɪn/",
+          "cn": "矿；地雷；我的"
+        },
+        {
+          "word": "minute",
+          "pos": "n",
+          "phonetic_us": "/ˈmɪnɪt/",
+          "phonetic_uk": "/ˈmɪnɪt/",
+          "cn": "分钟；片刻；会议记录"
+        },
+        {
+          "word": "mist",
+          "pos": "n",
+          "phonetic_us": "/mɪst/",
+          "phonetic_uk": "/mɪst/",
+          "cn": "薄雾；雾气"
+        },
+        {
+          "word": "money",
+          "pos": "n",
+          "phonetic_us": "/ˈmʌni/",
+          "phonetic_uk": "/ˈmʌni/",
+          "cn": "钱；货币；财富"
+        },
+        {
+          "word": "month",
+          "pos": "n",
+          "phonetic_us": "/mʌnθ/",
+          "phonetic_uk": "/mʌnθ/",
+          "cn": "月；月份"
+        },
+        {
+          "word": "morning",
+          "pos": "n",
+          "phonetic_us": "/ˈmɔːrnɪŋ/",
+          "phonetic_uk": "/ˈmɔːnɪŋ/",
+          "cn": "早晨；上午"
+        },
+        {
+          "word": "mother",
+          "pos": "n",
+          "phonetic_us": "/ˈmʌðər/",
+          "phonetic_uk": "/ˈmʌðə/",
+          "cn": "母亲；妈妈；根源"
+        },
+        {
+          "word": "motion",
+          "pos": "n,v",
+          "phonetic_us": "/ˈmoʊʃn/",
+          "phonetic_uk": "/ˈməʊʃn/",
+          "cn": "运动；动作；提议；示意"
+        },
+        {
+          "word": "mountain",
+          "pos": "n",
+          "phonetic_us": "/ˈmaʊntən/",
+          "phonetic_uk": "/ˈmaʊntən/",
+          "cn": "山；山脉；大量"
+        },
+        {
+          "word": "move",
+          "pos": "n,v",
+          "phonetic_us": "/muːv/",
+          "phonetic_uk": "/muːv/",
+          "cn": "移动；行动；搬家；步骤"
+        },
+        {
+          "word": "music",
+          "pos": "n",
+          "phonetic_us": "/ˈmjuːzɪk/",
+          "phonetic_uk": "/ˈmjuːzɪk/",
+          "cn": "音乐；乐曲"
+        },
+        {
+          "word": "name",
+          "pos": "n,v",
+          "phonetic_us": "/neɪm/",
+          "phonetic_uk": "/neɪm/",
+          "cn": "名字；名称；命名"
+        },
+        {
+          "word": "nation",
+          "pos": "n",
+          "phonetic_us": "/ˈneɪʃn/",
+          "phonetic_uk": "/ˈneɪʃn/",
+          "cn": "国家；民族"
+        },
+        {
+          "word": "need",
+          "pos": "n,v",
+          "phonetic_us": "/niːd/",
+          "phonetic_uk": "/niːd/",
+          "cn": "需要；必需；缺乏"
+        },
+        {
+          "word": "news",
+          "pos": "n",
+          "phonetic_us": "/nuːz/",
+          "phonetic_uk": "/njuːz/",
+          "cn": "新闻；消息"
+        },
+        {
+          "word": "night",
+          "pos": "n",
+          "phonetic_us": "/naɪt/",
+          "phonetic_uk": "/naɪt/",
+          "cn": "夜晚；夜间"
+        },
+        {
+          "word": "noise",
+          "pos": "n",
+          "phonetic_us": "/nɔɪz/",
+          "phonetic_uk": "/nɔɪz/",
+          "cn": "噪音；声响"
+        },
+        {
+          "word": "note",
+          "pos": "n,v",
+          "phonetic_us": "/noʊt/",
+          "phonetic_uk": "/nəʊt/",
+          "cn": "笔记；便条；音符；注意"
+        },
+        {
+          "word": "number",
+          "pos": "n,v",
+          "phonetic_us": "/ˈnʌmbər/",
+          "phonetic_uk": "/ˈnʌmbə/",
+          "cn": "数字；号码；数量；编号"
+        },
+        {
+          "word": "observation",
+          "pos": "n",
+          "phonetic_us": "/ˌɑːbzərˈveɪʃn/",
+          "phonetic_uk": "/ˌɒbzəˈveɪʃn/",
+          "cn": "观察；观测；注意"
+        },
+        {
+          "word": "offer",
+          "pos": "n,v",
+          "phonetic_us": "/ˈɔːfər/",
+          "phonetic_uk": "/ˈɒfə/",
+          "cn": "提议；报价；提供；出价"
+        },
+        {
+          "word": "oil",
+          "pos": "n",
+          "phonetic_us": "/ɔɪl/",
+          "phonetic_uk": "/ɔɪl/",
+          "cn": "油；石油；油画颜料"
+        },
+        {
+          "word": "operation",
+          "pos": "n",
+          "phonetic_us": "/ˌɑːpəˈreɪʃn/",
+          "phonetic_uk": "/ˌɒpəˈreɪʃn/",
+          "cn": "操作；手术；行动；运营"
+        },
+        {
+          "word": "opinion",
+          "pos": "n",
+          "phonetic_us": "/əˈpɪnjən/",
+          "phonetic_uk": "/əˈpɪnjən/",
+          "cn": "意见；看法；观点"
+        },
+        {
+          "word": "order",
+          "pos": "n,v",
+          "phonetic_us": "/ˈɔːrdər/",
+          "phonetic_uk": "/ˈɔːdə/",
+          "cn": "顺序；订单；命令；整理"
+        },
+        {
+          "word": "organization",
+          "pos": "n",
+          "phonetic_us": "/ˌɔːrɡənəˈzeɪʃn/",
+          "phonetic_uk": "/ˌɔːɡənaɪˈzeɪʃn/",
+          "cn": "组织；机构；团体"
+        },
+        {
+          "word": "ornament",
+          "pos": "n,v",
+          "phonetic_us": "/ˈɔːrnəmənt/",
+          "phonetic_uk": "/ˈɔːnəmənt/",
+          "cn": "装饰；装饰物"
+        },
+        {
+          "word": "owner",
+          "pos": "n",
+          "phonetic_us": "/ˈoʊnər/",
+          "phonetic_uk": "/ˈəʊnə/",
+          "cn": "所有者；物主"
+        },
+        {
+          "word": "page",
+          "pos": "n,v",
+          "phonetic_us": "/peɪdʒ/",
+          "phonetic_uk": "/peɪdʒ/",
+          "cn": "页；页码；呼叫"
+        },
+        {
+          "word": "pain",
+          "pos": "n",
+          "phonetic_us": "/peɪn/",
+          "phonetic_uk": "/peɪn/",
+          "cn": "疼痛；痛苦；努力"
+        },
+        {
+          "word": "paint",
+          "pos": "n,v",
+          "phonetic_us": "/peɪnt/",
+          "phonetic_uk": "/peɪnt/",
+          "cn": "油漆；颜料；绘画"
+        },
+        {
+          "word": "paper",
+          "pos": "n,adj,v",
+          "phonetic_us": "/ˈpeɪpər/",
+          "phonetic_uk": "/ˈpeɪpə/",
+          "cn": "纸；报纸；文件；纸质的"
+        },
+        {
+          "word": "part",
+          "pos": "n,v,adv",
+          "phonetic_us": "/pɑːrt/",
+          "phonetic_uk": "/pɑːt/",
+          "cn": "部分；角色；零件；分开"
+        },
+        {
+          "word": "paste",
+          "pos": "n,v",
+          "phonetic_us": "/peɪst/",
+          "phonetic_uk": "/peɪst/",
+          "cn": "浆糊；糊状物；粘贴"
+        },
+        {
+          "word": "payment",
+          "pos": "n",
+          "phonetic_us": "/ˈpeɪmənt/",
+          "phonetic_uk": "/ˈpeɪmənt/",
+          "cn": "付款；支付；报酬"
+        },
+        {
+          "word": "peace",
+          "pos": "n",
+          "phonetic_us": "/piːs/",
+          "phonetic_uk": "/piːs/",
+          "cn": "和平；安静；安宁"
+        },
+        {
+          "word": "person",
+          "pos": "n",
+          "phonetic_us": "/ˈpɜːrsn/",
+          "phonetic_uk": "/ˈpɜːsn/",
+          "cn": "人；个人；身体"
+        },
+        {
+          "word": "place",
+          "pos": "n,v",
+          "phonetic_us": "/pleɪs/",
+          "phonetic_uk": "/pleɪs/",
+          "cn": "地方；位置；放置；排名"
+        },
+        {
+          "word": "plant",
+          "pos": "n,v",
+          "phonetic_us": "/plænt/",
+          "phonetic_uk": "/plɑːnt/",
+          "cn": "植物；工厂；种植"
+        },
+        {
+          "word": "play",
+          "pos": "n,v",
+          "phonetic_us": "/pleɪ/",
+          "phonetic_uk": "/pleɪ/",
+          "cn": "游戏；戏剧；玩耍；播放"
+        },
+        {
+          "word": "pleasure",
+          "pos": "n",
+          "phonetic_us": "/ˈpleʒər/",
+          "phonetic_uk": "/ˈpleʒə/",
+          "cn": "快乐；愉快；乐事"
+        },
+        {
+          "word": "point",
+          "pos": "n,v",
+          "phonetic_us": "/pɔɪnt/",
+          "phonetic_uk": "/pɔɪnt/",
+          "cn": "点；观点；指；指向"
+        },
+        {
+          "word": "poison",
+          "pos": "n,v",
+          "phonetic_us": "/ˈpɔɪzn/",
+          "phonetic_uk": "/ˈpɔɪzn/",
+          "cn": "毒药；毒害；下毒"
+        },
+        {
+          "word": "polish",
+          "pos": "n,v",
+          "phonetic_us": "/ˈpɑːlɪʃ/",
+          "phonetic_uk": "/ˈpɒlɪʃ/",
+          "cn": "擦亮；润色；光泽；上光剂"
+        },
+        {
+          "word": "porter",
+          "pos": "n",
+          "phonetic_us": "/ˈpɔːrtər/",
+          "phonetic_uk": "/ˈpɔːtə/",
+          "cn": "搬运工；门房"
+        },
+        {
+          "word": "position",
+          "pos": "n,v",
+          "phonetic_us": "/pəˈzɪʃn/",
+          "phonetic_uk": "/pəˈzɪʃn/",
+          "cn": "位置；职位；姿势；安置"
+        },
+        {
+          "word": "powder",
+          "pos": "n,v",
+          "phonetic_us": "/ˈpaʊdər/",
+          "phonetic_uk": "/ˈpaʊdə/",
+          "cn": "粉末；火药；搽粉"
+        },
+        {
+          "word": "power",
+          "pos": "n,v",
+          "phonetic_us": "/ˈpaʊər/",
+          "phonetic_uk": "/ˈpaʊə/",
+          "cn": "力量；权力；电力；动力"
+        },
+        {
+          "word": "price",
+          "pos": "n,v",
+          "phonetic_us": "/praɪs/",
+          "phonetic_uk": "/praɪs/",
+          "cn": "价格；代价；定价"
+        },
+        {
+          "word": "print",
+          "pos": "n,v",
+          "phonetic_us": "/prɪnt/",
+          "phonetic_uk": "/prɪnt/",
+          "cn": "印刷；打印；印花；印章"
+        },
+        {
+          "word": "process",
+          "pos": "n,v",
+          "phonetic_us": "/ˈprɑːses/",
+          "phonetic_uk": "/ˈprəʊses/",
+          "cn": "过程；流程；加工；处理"
+        },
+        {
+          "word": "produce",
+          "pos": "n,v",
+          "phonetic_us": "/ˈprɑːduːs/",
+          "phonetic_uk": "/ˈprɒdjuːs/",
+          "cn": "农产品；产品；生产；制造"
+        },
+        {
+          "word": "profit",
+          "pos": "n,v",
+          "phonetic_us": "/ˈprɑːfɪt/",
+          "phonetic_uk": "/ˈprɒfɪt/",
+          "cn": "利润；收益；有益；获利"
+        },
+        {
+          "word": "property",
+          "pos": "n",
+          "phonetic_us": "/ˈprɑːpərti/",
+          "phonetic_uk": "/ˈprɒpəti/",
+          "cn": "财产；资产；性质；属性"
+        },
+        {
+          "word": "prose",
+          "pos": "n",
+          "phonetic_us": "/proʊz/",
+          "phonetic_uk": "/prəʊz/",
+          "cn": "散文"
+        },
+        {
+          "word": "protest",
+          "pos": "n,v",
+          "phonetic_us": "/ˈproʊtest/",
+          "phonetic_uk": "/ˈprəʊtest/",
+          "cn": "抗议；反对；抗议"
+        },
+        {
+          "word": "pull",
+          "pos": "n,v",
+          "phonetic_us": "/pʊl/",
+          "phonetic_uk": "/pʊl/",
+          "cn": "拉；拖；拉力；吸引力"
+        },
+        {
+          "word": "punishment",
+          "pos": "n",
+          "phonetic_us": "/ˈpʌnɪʃmənt/",
+          "phonetic_uk": "/ˈpʌnɪʃmənt/",
+          "cn": "惩罚；处罚"
+        },
+        {
+          "word": "purpose",
+          "pos": "n",
+          "phonetic_us": "/ˈpɜːrpəs/",
+          "phonetic_uk": "/ˈpɜːpəs/",
+          "cn": "目的；意图；用途"
+        },
+        {
+          "word": "push",
+          "pos": "n,v",
+          "phonetic_us": "/pʊʃ/",
+          "phonetic_uk": "/pʊʃ/",
+          "cn": "推；推力；推动"
+        },
+        {
+          "word": "quality",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈkwɑːləti/",
+          "phonetic_uk": "/ˈkwɒləti/",
+          "cn": "质量；品质；优质的"
+        },
+        {
+          "word": "question",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkwestʃən/",
+          "phonetic_uk": "/ˈkwestʃən/",
+          "cn": "问题；疑问；询问"
+        },
+        {
+          "word": "rain",
+          "pos": "n,v",
+          "phonetic_us": "/reɪn/",
+          "phonetic_uk": "/reɪn/",
+          "cn": "雨；下雨"
+        },
+        {
+          "word": "range",
+          "pos": "n,v",
+          "phonetic_us": "/reɪndʒ/",
+          "phonetic_uk": "/reɪndʒ/",
+          "cn": "范围；射程；山脉；排列"
+        },
+        {
+          "word": "rate",
+          "pos": "n,v",
+          "phonetic_us": "/reɪt/",
+          "phonetic_uk": "/reɪt/",
+          "cn": "比率；速度；评级；估价"
+        },
+        {
+          "word": "ray",
+          "pos": "n",
+          "phonetic_us": "/reɪ/",
+          "phonetic_uk": "/reɪ/",
+          "cn": "光线；射线"
+        },
+        {
+          "word": "reaction",
+          "pos": "n",
+          "phonetic_us": "/riˈækʃn/",
+          "phonetic_uk": "/riˈækʃn/",
+          "cn": "反应；反作用；反动"
+        },
+        {
+          "word": "reading",
+          "pos": "n",
+          "phonetic_us": "/ˈriːdɪŋ/",
+          "phonetic_uk": "/ˈriːdɪŋ/",
+          "cn": "阅读；读物；读数"
+        },
+        {
+          "word": "reason",
+          "pos": "n,v",
+          "phonetic_us": "/ˈriːzn/",
+          "phonetic_uk": "/ˈriːzn/",
+          "cn": "理由；原因；理智；推理"
+        },
+        {
+          "word": "record",
+          "pos": "n,v",
+          "phonetic_us": "/ˈrekərd/",
+          "phonetic_uk": "/ˈrekɔːd/",
+          "cn": "记录；唱片；记载；录制"
+        },
+        {
+          "word": "regret",
+          "pos": "n,v",
+          "phonetic_us": "/rɪˈɡret/",
+          "phonetic_uk": "/rɪˈɡret/",
+          "cn": "遗憾；后悔"
+        },
+        {
+          "word": "relation",
+          "pos": "n",
+          "phonetic_us": "/rɪˈleɪʃn/",
+          "phonetic_uk": "/rɪˈleɪʃn/",
+          "cn": "关系；亲属；叙述"
+        },
+        {
+          "word": "religion",
+          "pos": "n",
+          "phonetic_us": "/rɪˈlɪdʒən/",
+          "phonetic_uk": "/rɪˈlɪdʒən/",
+          "cn": "宗教；信仰"
+        },
+        {
+          "word": "representative",
+          "pos": "n,adj",
+          "phonetic_us": "/ˌreprɪˈzentətɪv/",
+          "phonetic_uk": "/ˌreprɪˈzentətɪv/",
+          "cn": "代表；代理人；典型的"
+        },
+        {
+          "word": "request",
+          "pos": "n,v",
+          "phonetic_us": "/rɪˈkwest/",
+          "phonetic_uk": "/rɪˈkwest/",
+          "cn": "请求；要求"
+        },
+        {
+          "word": "respect",
+          "pos": "n,v",
+          "phonetic_us": "/rɪˈspekt/",
+          "phonetic_uk": "/rɪˈspekt/",
+          "cn": "尊重；敬意；方面"
+        },
+        {
+          "word": "rest",
+          "pos": "n,v",
+          "phonetic_us": "/rest/",
+          "phonetic_uk": "/rest/",
+          "cn": "休息；剩余部分；安宁"
+        },
+        {
+          "word": "reward",
+          "pos": "n,v",
+          "phonetic_us": "/rɪˈwɔːrd/",
+          "phonetic_uk": "/rɪˈwɔːd/",
+          "cn": "奖赏；报酬；酬谢"
+        },
+        {
+          "word": "rhythm",
+          "pos": "n",
+          "phonetic_us": "/ˈrɪðəm/",
+          "phonetic_uk": "/ˈrɪðəm/",
+          "cn": "节奏；韵律"
+        },
+        {
+          "word": "rice",
+          "pos": "n",
+          "phonetic_us": "/raɪs/",
+          "phonetic_uk": "/raɪs/",
+          "cn": "米；米饭；稻"
+        },
+        {
+          "word": "river",
+          "pos": "n",
+          "phonetic_us": "/ˈrɪvər/",
+          "phonetic_uk": "/ˈrɪvə/",
+          "cn": "河；河流"
+        },
+        {
+          "word": "road",
+          "pos": "n",
+          "phonetic_us": "/roʊd/",
+          "phonetic_uk": "/rəʊd/",
+          "cn": "路；道路；途径"
+        },
+        {
+          "word": "roll",
+          "pos": "n,v",
+          "phonetic_us": "/roʊl/",
+          "phonetic_uk": "/rəʊl/",
+          "cn": "卷；滚动；名单；卷"
+        },
+        {
+          "word": "room",
+          "pos": "n",
+          "phonetic_us": "/ruːm/",
+          "phonetic_uk": "/ruːm/",
+          "cn": "房间；空间；余地"
+        },
+        {
+          "word": "rub",
+          "pos": "n,v",
+          "phonetic_us": "/rʌb/",
+          "phonetic_uk": "/rʌb/",
+          "cn": "摩擦；擦；困难"
+        },
+        {
+          "word": "rule",
+          "pos": "n,v",
+          "phonetic_us": "/ruːl/",
+          "phonetic_uk": "/ruːl/",
+          "cn": "规则；统治；尺；裁决"
+        },
+        {
+          "word": "run",
+          "pos": "n,v",
+          "phonetic_us": "/rʌn/",
+          "phonetic_uk": "/rʌn/",
+          "cn": "跑；运行；经营；奔跑"
+        },
+        {
+          "word": "salt",
+          "pos": "n,adj,v",
+          "phonetic_us": "/sɔːlt/",
+          "phonetic_uk": "/sɔːlt/",
+          "cn": "盐；咸的；用盐腌"
+        },
+        {
+          "word": "sand",
+          "pos": "n,v",
+          "phonetic_us": "/sænd/",
+          "phonetic_uk": "/sænd/",
+          "cn": "沙；沙子；磨光"
+        },
+        {
+          "word": "scale",
+          "pos": "n,v",
+          "phonetic_us": "/skeɪl/",
+          "phonetic_uk": "/skeɪl/",
+          "cn": "秤；比例；规模；刻度；攀登"
+        },
+        {
+          "word": "science",
+          "pos": "n",
+          "phonetic_us": "/ˈsaɪəns/",
+          "phonetic_uk": "/ˈsaɪəns/",
+          "cn": "科学；学科"
+        },
+        {
+          "word": "sea",
+          "pos": "n",
+          "phonetic_us": "/siː/",
+          "phonetic_uk": "/siː/",
+          "cn": "海；海洋"
+        },
+        {
+          "word": "seat",
+          "pos": "n,v",
+          "phonetic_us": "/siːt/",
+          "phonetic_uk": "/siːt/",
+          "cn": "座位；坐；所在地"
+        },
+        {
+          "word": "secretary",
+          "pos": "n",
+          "phonetic_us": "/ˈsekrəteri/",
+          "phonetic_uk": "/ˈsekrətri/",
+          "cn": "秘书；书记；大臣"
+        },
+        {
+          "word": "selection",
+          "pos": "n",
+          "phonetic_us": "/sɪˈlekʃn/",
+          "phonetic_uk": "/sɪˈlekʃn/",
+          "cn": "选择；挑选；选集"
+        },
+        {
+          "word": "self",
+          "pos": "n,pron",
+          "phonetic_us": "/self/",
+          "phonetic_uk": "/self/",
+          "cn": "自我；自己"
+        },
+        {
+          "word": "sense",
+          "pos": "n,v",
+          "phonetic_us": "/sens/",
+          "phonetic_uk": "/sens/",
+          "cn": "感觉；意义；理智；察觉"
+        },
+        {
+          "word": "servant",
+          "pos": "n",
+          "phonetic_us": "/ˈsɜːrvənt/",
+          "phonetic_uk": "/ˈsɜːvənt/",
+          "cn": "仆人；佣人"
+        },
+        {
+          "word": "sex",
+          "pos": "n",
+          "phonetic_us": "/seks/",
+          "phonetic_uk": "/seks/",
+          "cn": "性别；性"
+        },
+        {
+          "word": "shade",
+          "pos": "n,v",
+          "phonetic_us": "/ʃeɪd/",
+          "phonetic_uk": "/ʃeɪd/",
+          "cn": "阴凉；色度；灯罩；遮蔽"
+        },
+        {
+          "word": "shake",
+          "pos": "n,v",
+          "phonetic_us": "/ʃeɪk/",
+          "phonetic_uk": "/ʃeɪk/",
+          "cn": "摇动；颤抖；震动"
+        },
+        {
+          "word": "shame",
+          "pos": "n",
+          "phonetic_us": "/ʃeɪm/",
+          "phonetic_uk": "/ʃeɪm/",
+          "cn": "羞耻；遗憾；耻辱"
+        },
+        {
+          "word": "shock",
+          "pos": "n,v",
+          "phonetic_us": "/ʃɑːk/",
+          "phonetic_uk": "/ʃɒk/",
+          "cn": "震惊；冲击；电击；使震惊"
+        },
+        {
+          "word": "side",
+          "pos": "n,adj,v",
+          "phonetic_us": "/saɪd/",
+          "phonetic_uk": "/saɪd/",
+          "cn": "边；侧面；方面；支持"
+        },
+        {
+          "word": "sign",
+          "pos": "n,v",
+          "phonetic_us": "/saɪn/",
+          "phonetic_uk": "/saɪn/",
+          "cn": "标记；迹象；签名；手势"
+        },
+        {
+          "word": "silk",
+          "pos": "n,adj",
+          "phonetic_us": "/sɪlk/",
+          "phonetic_uk": "/sɪlk/",
+          "cn": "丝绸；丝；丝的"
+        },
+        {
+          "word": "silver",
+          "pos": "n,adj,v",
+          "phonetic_us": "/ˈsɪlvər/",
+          "phonetic_uk": "/ˈsɪlvə/",
+          "cn": "银；银器；银色的；镀银"
+        },
+        {
+          "word": "sister",
+          "pos": "n",
+          "phonetic_us": "/ˈsɪstər/",
+          "phonetic_uk": "/ˈsɪstə/",
+          "cn": "姐妹；姐；妹"
+        },
+        {
+          "word": "size",
+          "pos": "n,v",
+          "phonetic_us": "/saɪz/",
+          "phonetic_uk": "/saɪz/",
+          "cn": "尺寸；大小；规模"
+        },
+        {
+          "word": "sky",
+          "pos": "n",
+          "phonetic_us": "/skaɪ/",
+          "phonetic_uk": "/skaɪ/",
+          "cn": "天空；天"
+        },
+        {
+          "word": "sleep",
+          "pos": "n,v",
+          "phonetic_us": "/sliːp/",
+          "phonetic_uk": "/sliːp/",
+          "cn": "睡眠；睡觉"
+        },
+        {
+          "word": "slip",
+          "pos": "n,v",
+          "phonetic_us": "/slɪp/",
+          "phonetic_uk": "/slɪp/",
+          "cn": "滑倒；疏忽；片；溜走"
+        },
+        {
+          "word": "slope",
+          "pos": "n,v",
+          "phonetic_us": "/sloʊp/",
+          "phonetic_uk": "/sləʊp/",
+          "cn": "斜坡；倾斜；有坡度"
+        },
+        {
+          "word": "smash",
+          "pos": "n,v",
+          "phonetic_us": "/smæʃ/",
+          "phonetic_uk": "/smæʃ/",
+          "cn": "粉碎；猛撞；破碎"
+        },
+        {
+          "word": "smell",
+          "pos": "n,v",
+          "phonetic_us": "/smel/",
+          "phonetic_uk": "/smel/",
+          "cn": "气味；嗅觉；闻；散发"
+        },
+        {
+          "word": "smile",
+          "pos": "n,v",
+          "phonetic_us": "/smaɪl/",
+          "phonetic_uk": "/smaɪl/",
+          "cn": "微笑；笑容"
+        },
+        {
+          "word": "smoke",
+          "pos": "n,v",
+          "phonetic_us": "/smoʊk/",
+          "phonetic_uk": "/sməʊk/",
+          "cn": "烟；吸烟；冒烟"
+        },
+        {
+          "word": "sneeze",
+          "pos": "n,v",
+          "phonetic_us": "/sniːz/",
+          "phonetic_uk": "/sniːz/",
+          "cn": "打喷嚏"
+        },
+        {
+          "word": "snow",
+          "pos": "n,v",
+          "phonetic_us": "/snoʊ/",
+          "phonetic_uk": "/snəʊ/",
+          "cn": "雪；下雪"
+        },
+        {
+          "word": "soap",
+          "pos": "n,v",
+          "phonetic_us": "/soʊp/",
+          "phonetic_uk": "/səʊp/",
+          "cn": "肥皂；抹肥皂"
+        },
+        {
+          "word": "society",
+          "pos": "n",
+          "phonetic_us": "/səˈsaɪəti/",
+          "phonetic_uk": "/səˈsaɪəti/",
+          "cn": "社会；社团；交往"
+        },
+        {
+          "word": "son",
+          "pos": "n",
+          "phonetic_us": "/sʌn/",
+          "phonetic_uk": "/sʌn/",
+          "cn": "儿子；孩子"
+        },
+        {
+          "word": "song",
+          "pos": "n",
+          "phonetic_us": "/sɔːŋ/",
+          "phonetic_uk": "/sɒŋ/",
+          "cn": "歌；歌曲"
+        },
+        {
+          "word": "sort",
+          "pos": "n,v",
+          "phonetic_us": "/sɔːrt/",
+          "phonetic_uk": "/sɔːt/",
+          "cn": "种类；分类；整理"
+        },
+        {
+          "word": "sound",
+          "pos": "n,v,adj",
+          "phonetic_us": "/saʊnd/",
+          "phonetic_uk": "/saʊnd/",
+          "cn": "声音；听起来；健全的"
+        },
+        {
+          "word": "soup",
+          "pos": "n",
+          "phonetic_us": "/suːp/",
+          "phonetic_uk": "/suːp/",
+          "cn": "汤；羹"
+        },
+        {
+          "word": "space",
+          "pos": "n",
+          "phonetic_us": "/speɪs/",
+          "phonetic_uk": "/speɪs/",
+          "cn": "空间；太空；空地"
+        },
+        {
+          "word": "stage",
+          "pos": "n,v",
+          "phonetic_us": "/steɪdʒ/",
+          "phonetic_uk": "/steɪdʒ/",
+          "cn": "舞台；阶段；上演"
+        },
+        {
+          "word": "start",
+          "pos": "n,v",
+          "phonetic_us": "/stɑːrt/",
+          "phonetic_uk": "/stɑːt/",
+          "cn": "开始；起点；出发"
+        },
+        {
+          "word": "statement",
+          "pos": "n",
+          "phonetic_us": "/ˈsteɪtmənt/",
+          "phonetic_uk": "/ˈsteɪtmənt/",
+          "cn": "陈述；声明；报表"
+        },
+        {
+          "word": "steam",
+          "pos": "n,v",
+          "phonetic_us": "/stiːm/",
+          "phonetic_uk": "/stiːm/",
+          "cn": "蒸汽；水汽；蒸煮"
+        },
+        {
+          "word": "steel",
+          "pos": "n,adj",
+          "phonetic_us": "/stiːl/",
+          "phonetic_uk": "/stiːl/",
+          "cn": "钢；钢铁；钢制的"
+        },
+        {
+          "word": "step",
+          "pos": "n,v",
+          "phonetic_us": "/step/",
+          "phonetic_uk": "/step/",
+          "cn": "步骤；脚步；台阶；迈步"
+        },
+        {
+          "word": "stitch",
+          "pos": "n,v",
+          "phonetic_us": "/stɪtʃ/",
+          "phonetic_uk": "/stɪtʃ/",
+          "cn": "针脚；一针；缝合"
+        },
+        {
+          "word": "stone",
+          "pos": "n",
+          "phonetic_us": "/stoʊn/",
+          "phonetic_uk": "/stəʊn/",
+          "cn": "石头；石；宝石"
+        },
+        {
+          "word": "stop",
+          "pos": "n,v",
+          "phonetic_us": "/stɑːp/",
+          "phonetic_uk": "/stɒp/",
+          "cn": "停止；车站；阻止"
+        },
+        {
+          "word": "story",
+          "pos": "n",
+          "phonetic_us": "/ˈstɔːri/",
+          "phonetic_uk": "/ˈstɔːri/",
+          "cn": "故事；楼层；报道"
+        },
+        {
+          "word": "stretch",
+          "pos": "n,v",
+          "phonetic_us": "/stretʃ/",
+          "phonetic_uk": "/stretʃ/",
+          "cn": "伸展；延伸；一段"
+        },
+        {
+          "word": "structure",
+          "pos": "n,v",
+          "phonetic_us": "/ˈstrʌktʃər/",
+          "phonetic_uk": "/ˈstrʌktʃə/",
+          "cn": "结构；构造；建筑物"
+        },
+        {
+          "word": "substance",
+          "pos": "n",
+          "phonetic_us": "/ˈsʌbstəns/",
+          "phonetic_uk": "/ˈsʌbstəns/",
+          "cn": "物质；实质；内容"
+        },
+        {
+          "word": "sugar",
+          "pos": "n,v",
+          "phonetic_us": "/ˈʃʊɡər/",
+          "phonetic_uk": "/ˈʃʊɡə/",
+          "cn": "糖；糖块；撒糖"
+        },
+        {
+          "word": "suggestion",
+          "pos": "n",
+          "phonetic_us": "/səˈdʒestʃən/",
+          "phonetic_uk": "/səˈdʒestʃən/",
+          "cn": "建议；提议；暗示"
+        },
+        {
+          "word": "summer",
+          "pos": "n",
+          "phonetic_us": "/ˈsʌmər/",
+          "phonetic_uk": "/ˈsʌmə/",
+          "cn": "夏天；夏季"
+        },
+        {
+          "word": "support",
+          "pos": "n,v",
+          "phonetic_us": "/səˈpɔːrt/",
+          "phonetic_uk": "/səˈpɔːt/",
+          "cn": "支持；支撑；支援；赞助"
+        },
+        {
+          "word": "surprise",
+          "pos": "n,v",
+          "phonetic_us": "/sərˈpraɪz/",
+          "phonetic_uk": "/səˈpraɪz/",
+          "cn": "惊讶；意外；使惊奇"
+        },
+        {
+          "word": "swim",
+          "pos": "n,v",
+          "phonetic_us": "/swɪm/",
+          "phonetic_uk": "/swɪm/",
+          "cn": "游泳；游"
+        },
+        {
+          "word": "system",
+          "pos": "n",
+          "phonetic_us": "/ˈsɪstəm/",
+          "phonetic_uk": "/ˈsɪstəm/",
+          "cn": "系统；体系；制度"
+        },
+        {
+          "word": "talk",
+          "pos": "n,v",
+          "phonetic_us": "/tɔːk/",
+          "phonetic_uk": "/tɔːk/",
+          "cn": "谈话；演讲；交谈"
+        },
+        {
+          "word": "taste",
+          "pos": "n,v",
+          "phonetic_us": "/teɪst/",
+          "phonetic_uk": "/teɪst/",
+          "cn": "味道；品味；品尝"
+        },
+        {
+          "word": "tax",
+          "pos": "n,v",
+          "phonetic_us": "/tæks/",
+          "phonetic_uk": "/tæks/",
+          "cn": "税；税款；征税"
+        },
+        {
+          "word": "teaching",
+          "pos": "n",
+          "phonetic_us": "/ˈtiːtʃɪŋ/",
+          "phonetic_uk": "/ˈtiːtʃɪŋ/",
+          "cn": "教学；教导；教义"
+        },
+        {
+          "word": "tendency",
+          "pos": "n",
+          "phonetic_us": "/ˈtendənsi/",
+          "phonetic_uk": "/ˈtendənsi/",
+          "cn": "倾向；趋势"
+        },
+        {
+          "word": "test",
+          "pos": "n,v",
+          "phonetic_us": "/test/",
+          "phonetic_uk": "/test/",
+          "cn": "测试；考验；检验"
+        },
+        {
+          "word": "theory",
+          "pos": "n",
+          "phonetic_us": "/ˈθɪri/",
+          "phonetic_uk": "/ˈθɪəri/",
+          "cn": "理论；学说；观点"
+        },
+        {
+          "word": "thing",
+          "pos": "n",
+          "phonetic_us": "/θɪŋ/",
+          "phonetic_uk": "/θɪŋ/",
+          "cn": "事物；东西；事情"
+        },
+        {
+          "word": "thought",
+          "pos": "n",
+          "phonetic_us": "/θɔːt/",
+          "phonetic_uk": "/θɔːt/",
+          "cn": "思想；想法；思考"
+        },
+        {
+          "word": "thunder",
+          "pos": "n,v",
+          "phonetic_us": "/ˈθʌndər/",
+          "phonetic_uk": "/ˈθʌndə/",
+          "cn": "雷；雷声；打雷"
+        },
+        {
+          "word": "time",
+          "pos": "n,v",
+          "phonetic_us": "/taɪm/",
+          "phonetic_uk": "/taɪm/",
+          "cn": "时间；次数；时代；计时"
+        },
+        {
+          "word": "tin",
+          "pos": "n",
+          "phonetic_us": "/tɪn/",
+          "phonetic_uk": "/tɪn/",
+          "cn": "锡；罐头；马口铁"
+        },
+        {
+          "word": "top",
+          "pos": "n,adj,v",
+          "phonetic_us": "/tɑːp/",
+          "phonetic_uk": "/tɒp/",
+          "cn": "顶部；最高的；居首"
+        },
+        {
+          "word": "touch",
+          "pos": "n,v",
+          "phonetic_us": "/tʌtʃ/",
+          "phonetic_uk": "/tʌtʃ/",
+          "cn": "触摸；触感；接触"
+        },
+        {
+          "word": "trade",
+          "pos": "n,v",
+          "phonetic_us": "/treɪd/",
+          "phonetic_uk": "/treɪd/",
+          "cn": "贸易；行业；交易"
+        },
+        {
+          "word": "transport",
+          "pos": "n,v",
+          "phonetic_us": "/ˈtrænspɔːrt/",
+          "phonetic_uk": "/ˈtrænspɔːt/",
+          "cn": "运输；交通；交通工具"
+        },
+        {
+          "word": "trick",
+          "pos": "n,v",
+          "phonetic_us": "/trɪk/",
+          "phonetic_uk": "/trɪk/",
+          "cn": "诡计；窍门；戏弄"
+        },
+        {
+          "word": "trouble",
+          "pos": "n,v",
+          "phonetic_us": "/ˈtrʌbl/",
+          "phonetic_uk": "/ˈtrʌbl/",
+          "cn": "麻烦；困难；烦恼；打扰"
+        },
+        {
+          "word": "turn",
+          "pos": "n,v",
+          "phonetic_us": "/tɜːrn/",
+          "phonetic_uk": "/tɜːn/",
+          "cn": "转动；转弯；轮流；变得"
+        },
+        {
+          "word": "twist",
+          "pos": "n,v",
+          "phonetic_us": "/twɪst/",
+          "phonetic_uk": "/twɪst/",
+          "cn": "扭曲；扭转；捻"
+        },
+        {
+          "word": "unit",
+          "pos": "n",
+          "phonetic_us": "/ˈjuːnɪt/",
+          "phonetic_uk": "/ˈjuːnɪt/",
+          "cn": "单位；单元；装置"
+        },
+        {
+          "word": "use",
+          "pos": "n,v",
+          "phonetic_us": "/juːz/",
+          "phonetic_uk": "/juːz/",
+          "cn": "使用；用途；利用"
+        },
+        {
+          "word": "value",
+          "pos": "n,v",
+          "phonetic_us": "/ˈvæljuː/",
+          "phonetic_uk": "/ˈvæljuː/",
+          "cn": "价值；估值；重视"
+        },
+        {
+          "word": "verse",
+          "pos": "n,v",
+          "phonetic_us": "/vɜːrs/",
+          "phonetic_uk": "/vɜːs/",
+          "cn": "诗句；韵文；诗节"
+        },
+        {
+          "word": "vessel",
+          "pos": "n",
+          "phonetic_us": "/ˈvesl/",
+          "phonetic_uk": "/ˈvesl/",
+          "cn": "容器；船；血管"
+        },
+        {
+          "word": "view",
+          "pos": "n,v",
+          "phonetic_us": "/vjuː/",
+          "phonetic_uk": "/vjuː/",
+          "cn": "视野；风景；观点；观看"
+        },
+        {
+          "word": "voice",
+          "pos": "n,v",
+          "phonetic_us": "/vɔɪs/",
+          "phonetic_uk": "/vɔɪs/",
+          "cn": "声音；嗓音；表达"
+        },
+        {
+          "word": "walk",
+          "pos": "n,v",
+          "phonetic_us": "/wɔːk/",
+          "phonetic_uk": "/wɔːk/",
+          "cn": "步行；散步；走路"
+        },
+        {
+          "word": "war",
+          "pos": "n",
+          "phonetic_us": "/wɔːr/",
+          "phonetic_uk": "/wɔː/",
+          "cn": "战争；冲突；竞争"
+        },
+        {
+          "word": "wash",
+          "pos": "n,v",
+          "phonetic_us": "/wɑːʃ/",
+          "phonetic_uk": "/wɒʃ/",
+          "cn": "洗涤；洗；清洗"
+        },
+        {
+          "word": "waste",
+          "pos": "n,v,adj",
+          "phonetic_us": "/weɪst/",
+          "phonetic_uk": "/weɪst/",
+          "cn": "浪费；废弃物；荒芜的"
+        },
+        {
+          "word": "water",
+          "pos": "n,v",
+          "phonetic_us": "/ˈwɔːtər/",
+          "phonetic_uk": "/ˈwɔːtə/",
+          "cn": "水；浇水"
+        },
+        {
+          "word": "wave",
+          "pos": "n,v",
+          "phonetic_us": "/weɪv/",
+          "phonetic_uk": "/weɪv/",
+          "cn": "波浪；挥手；浪潮"
+        },
+        {
+          "word": "wax",
+          "pos": "n,v",
+          "phonetic_us": "/wæks/",
+          "phonetic_uk": "/wæks/",
+          "cn": "蜡；蜡状物；打蜡"
+        },
+        {
+          "word": "way",
+          "pos": "n",
+          "phonetic_us": "/weɪ/",
+          "phonetic_uk": "/weɪ/",
+          "cn": "路；方式；方法；方向"
+        },
+        {
+          "word": "weather",
+          "pos": "n,v",
+          "phonetic_us": "/ˈweðər/",
+          "phonetic_uk": "/ˈweðə/",
+          "cn": "天气；气候；经受"
+        },
+        {
+          "word": "week",
+          "pos": "n",
+          "phonetic_us": "/wiːk/",
+          "phonetic_uk": "/wiːk/",
+          "cn": "周；星期"
+        },
+        {
+          "word": "weight",
+          "pos": "n,v",
+          "phonetic_us": "/weɪt/",
+          "phonetic_uk": "/weɪt/",
+          "cn": "重量；体重；砝码；加重"
+        },
+        {
+          "word": "wind",
+          "pos": "n,v",
+          "phonetic_us": "/wɪnd/",
+          "phonetic_uk": "/wɪnd/",
+          "cn": "风；气流；蜿蜒；缠绕"
+        },
+        {
+          "word": "wine",
+          "pos": "n",
+          "phonetic_us": "/waɪn/",
+          "phonetic_uk": "/waɪn/",
+          "cn": "酒；葡萄酒"
+        },
+        {
+          "word": "winter",
+          "pos": "n,v",
+          "phonetic_us": "/ˈwɪntər/",
+          "phonetic_uk": "/ˈwɪntə/",
+          "cn": "冬天；冬季"
+        },
+        {
+          "word": "woman",
+          "pos": "n",
+          "phonetic_us": "/ˈwʊmən/",
+          "phonetic_uk": "/ˈwʊmən/",
+          "cn": "女人；女性"
+        },
+        {
+          "word": "wood",
+          "pos": "n",
+          "phonetic_us": "/wʊd/",
+          "phonetic_uk": "/wʊd/",
+          "cn": "木头；木材；树林"
+        },
+        {
+          "word": "wool",
+          "pos": "n",
+          "phonetic_us": "/wʊl/",
+          "phonetic_uk": "/wʊl/",
+          "cn": "羊毛；毛线；毛织品"
+        },
+        {
+          "word": "word",
+          "pos": "n,v",
+          "phonetic_us": "/wɜːrd/",
+          "phonetic_uk": "/wɜːd/",
+          "cn": "词；单词；话；承诺"
+        },
+        {
+          "word": "work",
+          "pos": "n,v",
+          "phonetic_us": "/wɜːrk/",
+          "phonetic_uk": "/wɜːk/",
+          "cn": "工作；劳动；运作；作品"
+        },
+        {
+          "word": "wound",
+          "pos": "n,v",
+          "phonetic_us": "/wuːnd/",
+          "phonetic_uk": "/wuːnd/",
+          "cn": "伤口；受伤；伤害"
+        },
+        {
+          "word": "writing",
+          "pos": "n",
+          "phonetic_us": "/ˈraɪtɪŋ/",
+          "phonetic_uk": "/ˈraɪtɪŋ/",
+          "cn": "写作；作品；笔迹"
+        },
+        {
+          "word": "year",
+          "pos": "n",
+          "phonetic_us": "/jɪr/",
+          "phonetic_uk": "/jɪə/",
+          "cn": "年；年龄；年度"
+        }
+      ]
+    },
+    {
+      "id": "picturable",
+      "name": "Picturable Things",
+      "name_cn": "具象词",
+      "count": 200,
+      "description": "Concrete nouns that can be pictured or drawn",
+      "words": [
+        {
+          "word": "angle",
+          "pos": "n,v",
+          "phonetic_us": "/ˈæŋɡl/",
+          "phonetic_uk": "/ˈæŋɡl/",
+          "cn": "角度；角；角度；钓鱼"
+        },
+        {
+          "word": "ant",
+          "pos": "n",
+          "phonetic_us": "/ænt/",
+          "phonetic_uk": "/ænt/",
+          "cn": "蚂蚁"
+        },
+        {
+          "word": "apple",
+          "pos": "n",
+          "phonetic_us": "/ˈæpl/",
+          "phonetic_uk": "/ˈæpl/",
+          "cn": "苹果"
+        },
+        {
+          "word": "arch",
+          "pos": "n,v",
+          "phonetic_us": "/ɑːrtʃ/",
+          "phonetic_uk": "/ɑːtʃ/",
+          "cn": "拱形；拱门；成弓形"
+        },
+        {
+          "word": "arm",
+          "pos": "n,v",
+          "phonetic_us": "/ɑːrm/",
+          "phonetic_uk": "/ɑːm/",
+          "cn": "手臂；武器；武装"
+        },
+        {
+          "word": "army",
+          "pos": "n",
+          "phonetic_us": "/ˈɑːrmi/",
+          "phonetic_uk": "/ˈɑːmi/",
+          "cn": "军队；大批"
+        },
+        {
+          "word": "baby",
+          "pos": "n,v",
+          "phonetic_us": "/ˈbeɪbi/",
+          "phonetic_uk": "/ˈbeɪbi/",
+          "cn": "婴儿；宝贝；当婴儿对待"
+        },
+        {
+          "word": "bag",
+          "pos": "n,v",
+          "phonetic_us": "/bæɡ/",
+          "phonetic_uk": "/bæɡ/",
+          "cn": "袋子；包；捕获"
+        },
+        {
+          "word": "ball",
+          "pos": "n,v",
+          "phonetic_us": "/bɔːl/",
+          "phonetic_uk": "/bɔːl/",
+          "cn": "球；球状物；舞会"
+        },
+        {
+          "word": "band",
+          "pos": "n,v",
+          "phonetic_us": "/bænd/",
+          "phonetic_uk": "/bænd/",
+          "cn": "带子；乐队；一伙；绑扎"
+        },
+        {
+          "word": "basin",
+          "pos": "n",
+          "phonetic_us": "/ˈbeɪsn/",
+          "phonetic_uk": "/ˈbeɪsn/",
+          "cn": "盆；盆地；流域"
+        },
+        {
+          "word": "basket",
+          "pos": "n",
+          "phonetic_us": "/ˈbæskɪt/",
+          "phonetic_uk": "/ˈbɑːskɪt/",
+          "cn": "篮子；筐"
+        },
+        {
+          "word": "bath",
+          "pos": "n,v",
+          "phonetic_us": "/bæθ/",
+          "phonetic_uk": "/bɑːθ/",
+          "cn": "浴缸；洗澡；沐浴"
+        },
+        {
+          "word": "bed",
+          "pos": "n,v",
+          "phonetic_us": "/bed/",
+          "phonetic_uk": "/bed/",
+          "cn": "床；河床；苗床；安置"
+        },
+        {
+          "word": "bee",
+          "pos": "n",
+          "phonetic_us": "/biː/",
+          "phonetic_uk": "/biː/",
+          "cn": "蜜蜂"
+        },
+        {
+          "word": "bell",
+          "pos": "n",
+          "phonetic_us": "/bel/",
+          "phonetic_uk": "/bel/",
+          "cn": "铃；钟"
+        },
+        {
+          "word": "berry",
+          "pos": "n",
+          "phonetic_us": "/ˈberi/",
+          "phonetic_uk": "/ˈberi/",
+          "cn": "浆果；莓"
+        },
+        {
+          "word": "bird",
+          "pos": "n",
+          "phonetic_us": "/bɜːrd/",
+          "phonetic_uk": "/bɜːd/",
+          "cn": "鸟；禽"
+        },
+        {
+          "word": "blade",
+          "pos": "n",
+          "phonetic_us": "/bleɪd/",
+          "phonetic_uk": "/bleɪd/",
+          "cn": "刀片；刀刃；叶片"
+        },
+        {
+          "word": "board",
+          "pos": "n,v",
+          "phonetic_us": "/bɔːrd/",
+          "phonetic_uk": "/bɔːd/",
+          "cn": "木板；委员会；上船；寄宿"
+        },
+        {
+          "word": "boat",
+          "pos": "n,v",
+          "phonetic_us": "/boʊt/",
+          "phonetic_uk": "/bəʊt/",
+          "cn": "小船；轮船；划船"
+        },
+        {
+          "word": "bone",
+          "pos": "n,v",
+          "phonetic_us": "/boʊn/",
+          "phonetic_uk": "/bəʊn/",
+          "cn": "骨头；骨；剔骨"
+        },
+        {
+          "word": "book",
+          "pos": "n,v",
+          "phonetic_us": "/bʊk/",
+          "phonetic_uk": "/bʊk/",
+          "cn": "书；书籍；预订；登记"
+        },
+        {
+          "word": "boot",
+          "pos": "n,v",
+          "phonetic_us": "/buːt/",
+          "phonetic_uk": "/buːt/",
+          "cn": "靴子；行李箱；启动"
+        },
+        {
+          "word": "bottle",
+          "pos": "n,v",
+          "phonetic_us": "/ˈbɑːtl/",
+          "phonetic_uk": "/ˈbɒtl/",
+          "cn": "瓶子；装瓶"
+        },
+        {
+          "word": "box",
+          "pos": "n,v",
+          "phonetic_us": "/bɑːks/",
+          "phonetic_uk": "/bɒks/",
+          "cn": "盒子；箱子；拳击"
+        },
+        {
+          "word": "boy",
+          "pos": "n",
+          "phonetic_us": "/bɔɪ/",
+          "phonetic_uk": "/bɔɪ/",
+          "cn": "男孩；儿子"
+        },
+        {
+          "word": "brain",
+          "pos": "n",
+          "phonetic_us": "/breɪn/",
+          "phonetic_uk": "/breɪn/",
+          "cn": "大脑；头脑；智囊"
+        },
+        {
+          "word": "brake",
+          "pos": "n,v",
+          "phonetic_us": "/breɪk/",
+          "phonetic_uk": "/breɪk/",
+          "cn": "刹车；制动；刹车"
+        },
+        {
+          "word": "branch",
+          "pos": "n,v",
+          "phonetic_us": "/bræntʃ/",
+          "phonetic_uk": "/brɑːntʃ/",
+          "cn": "树枝；分支；分部"
+        },
+        {
+          "word": "brick",
+          "pos": "n,v",
+          "phonetic_us": "/brɪk/",
+          "phonetic_uk": "/brɪk/",
+          "cn": "砖；砖块；用砖砌"
+        },
+        {
+          "word": "bridge",
+          "pos": "n,v",
+          "phonetic_us": "/brɪdʒ/",
+          "phonetic_uk": "/brɪdʒ/",
+          "cn": "桥；桥梁；桥牌；跨越"
+        },
+        {
+          "word": "brush",
+          "pos": "n,v",
+          "phonetic_us": "/brʌʃ/",
+          "phonetic_uk": "/brʌʃ/",
+          "cn": "刷子；画笔；刷"
+        },
+        {
+          "word": "bucket",
+          "pos": "n,v",
+          "phonetic_us": "/ˈbʌkɪt/",
+          "phonetic_uk": "/ˈbʌkɪt/",
+          "cn": "桶；水桶；倾倒"
+        },
+        {
+          "word": "bulb",
+          "pos": "n",
+          "phonetic_us": "/bʌlb/",
+          "phonetic_uk": "/bʌlb/",
+          "cn": "灯泡；球茎"
+        },
+        {
+          "word": "button",
+          "pos": "n,v",
+          "phonetic_us": "/ˈbʌtn/",
+          "phonetic_uk": "/ˈbʌtn/",
+          "cn": "纽扣；按钮；扣紧"
+        },
+        {
+          "word": "cake",
+          "pos": "n,v",
+          "phonetic_us": "/keɪk/",
+          "phonetic_uk": "/keɪk/",
+          "cn": "蛋糕；饼；结块"
+        },
+        {
+          "word": "camera",
+          "pos": "n",
+          "phonetic_us": "/ˈkæmərə/",
+          "phonetic_uk": "/ˈkæmrə/",
+          "cn": "相机；照相机"
+        },
+        {
+          "word": "card",
+          "pos": "n",
+          "phonetic_us": "/kɑːrd/",
+          "phonetic_uk": "/kɑːd/",
+          "cn": "卡片；名片；纸牌"
+        },
+        {
+          "word": "cart",
+          "pos": "n,v",
+          "phonetic_us": "/kɑːrt/",
+          "phonetic_uk": "/kɑːt/",
+          "cn": "手推车；小车；运货"
+        },
+        {
+          "word": "carriage",
+          "pos": "n",
+          "phonetic_us": "/ˈkærɪdʒ/",
+          "phonetic_uk": "/ˈkærɪdʒ/",
+          "cn": "马车；客车厢；运输"
+        },
+        {
+          "word": "cat",
+          "pos": "n",
+          "phonetic_us": "/kæt/",
+          "phonetic_uk": "/kæt/",
+          "cn": "猫"
+        },
+        {
+          "word": "chain",
+          "pos": "n,v",
+          "phonetic_us": "/tʃeɪn/",
+          "phonetic_uk": "/tʃeɪn/",
+          "cn": "链；链条；连锁；用链拴住"
+        },
+        {
+          "word": "cheese",
+          "pos": "n",
+          "phonetic_us": "/tʃiːz/",
+          "phonetic_uk": "/tʃiːz/",
+          "cn": "奶酪；干酪"
+        },
+        {
+          "word": "chest",
+          "pos": "n",
+          "phonetic_us": "/tʃest/",
+          "phonetic_uk": "/tʃest/",
+          "cn": "箱子；胸膛"
+        },
+        {
+          "word": "chin",
+          "pos": "n",
+          "phonetic_us": "/tʃɪn/",
+          "phonetic_uk": "/tʃɪn/",
+          "cn": "下巴"
+        },
+        {
+          "word": "church",
+          "pos": "n",
+          "phonetic_us": "/tʃɜːrtʃ/",
+          "phonetic_uk": "/tʃɜːtʃ/",
+          "cn": "教堂；教会"
+        },
+        {
+          "word": "circle",
+          "pos": "n,v",
+          "phonetic_us": "/ˈsɜːrkl/",
+          "phonetic_uk": "/ˈsɜːkl/",
+          "cn": "圆圈；圈；环绕；盘旋"
+        },
+        {
+          "word": "clock",
+          "pos": "n",
+          "phonetic_us": "/klɑːk/",
+          "phonetic_uk": "/klɒk/",
+          "cn": "时钟；钟"
+        },
+        {
+          "word": "cloud",
+          "pos": "n,v",
+          "phonetic_us": "/klaʊd/",
+          "phonetic_uk": "/klaʊd/",
+          "cn": "云；云朵；使模糊"
+        },
+        {
+          "word": "coat",
+          "pos": "n,v",
+          "phonetic_us": "/koʊt/",
+          "phonetic_uk": "/kəʊt/",
+          "cn": "外套；涂层；涂盖"
+        },
+        {
+          "word": "collar",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkɑːlər/",
+          "phonetic_uk": "/ˈkɒlə/",
+          "cn": "领子；项圈；抓住"
+        },
+        {
+          "word": "comb",
+          "pos": "n,v",
+          "phonetic_us": "/koʊm/",
+          "phonetic_uk": "/kəʊm/",
+          "cn": "梳子；梳"
+        },
+        {
+          "word": "cord",
+          "pos": "n",
+          "phonetic_us": "/kɔːrd/",
+          "phonetic_uk": "/kɔːd/",
+          "cn": "绳；线；索；电线"
+        },
+        {
+          "word": "cow",
+          "pos": "n",
+          "phonetic_us": "/kaʊ/",
+          "phonetic_uk": "/kaʊ/",
+          "cn": "母牛；奶牛"
+        },
+        {
+          "word": "cup",
+          "pos": "n,v",
+          "phonetic_us": "/kʌp/",
+          "phonetic_uk": "/kʌp/",
+          "cn": "杯子；一杯；使成杯形"
+        },
+        {
+          "word": "curtain",
+          "pos": "n",
+          "phonetic_us": "/ˈkɜːrtn/",
+          "phonetic_uk": "/ˈkɜːtn/",
+          "cn": "窗帘；幕布"
+        },
+        {
+          "word": "cushion",
+          "pos": "n,v",
+          "phonetic_us": "/ˈkʊʃn/",
+          "phonetic_uk": "/ˈkʊʃn/",
+          "cn": "垫子；坐垫；缓冲"
+        },
+        {
+          "word": "dog",
+          "pos": "n",
+          "phonetic_us": "/dɔːɡ/",
+          "phonetic_uk": "/dɒɡ/",
+          "cn": "狗"
+        },
+        {
+          "word": "door",
+          "pos": "n",
+          "phonetic_us": "/dɔːr/",
+          "phonetic_uk": "/dɔː/",
+          "cn": "门；门口；通道"
+        },
+        {
+          "word": "drain",
+          "pos": "n,v",
+          "phonetic_us": "/dreɪn/",
+          "phonetic_uk": "/dreɪn/",
+          "cn": "排水管；排水；消耗"
+        },
+        {
+          "word": "drawer",
+          "pos": "n",
+          "phonetic_us": "/ˈdrɔːər/",
+          "phonetic_uk": "/ˈdrɔːə/",
+          "cn": "抽屉；绘图者"
+        },
+        {
+          "word": "dress",
+          "pos": "n,v",
+          "phonetic_us": "/dres/",
+          "phonetic_uk": "/dres/",
+          "cn": "裙子；连衣裙；穿衣"
+        },
+        {
+          "word": "drop",
+          "pos": "n,v",
+          "phonetic_us": "/drɑːp/",
+          "phonetic_uk": "/drɒp/",
+          "cn": "滴；落下；下降；掉落"
+        },
+        {
+          "word": "ear",
+          "pos": "n",
+          "phonetic_us": "/ɪr/",
+          "phonetic_uk": "/ɪə/",
+          "cn": "耳朵；穗"
+        },
+        {
+          "word": "egg",
+          "pos": "n",
+          "phonetic_us": "/eɡ/",
+          "phonetic_uk": "/eɡ/",
+          "cn": "鸡蛋；卵"
+        },
+        {
+          "word": "engine",
+          "pos": "n",
+          "phonetic_us": "/ˈendʒɪn/",
+          "phonetic_uk": "/ˈendʒɪn/",
+          "cn": "引擎；发动机；机车"
+        },
+        {
+          "word": "eye",
+          "pos": "n,v",
+          "phonetic_us": "/aɪ/",
+          "phonetic_uk": "/aɪ/",
+          "cn": "眼睛；眼光；注视"
+        },
+        {
+          "word": "face",
+          "pos": "n,v",
+          "phonetic_us": "/feɪs/",
+          "phonetic_uk": "/feɪs/",
+          "cn": "脸；面；面对；朝向"
+        },
+        {
+          "word": "farm",
+          "pos": "n,v",
+          "phonetic_us": "/fɑːrm/",
+          "phonetic_uk": "/fɑːm/",
+          "cn": "农场；饲养场；务农"
+        },
+        {
+          "word": "feather",
+          "pos": "n,v",
+          "phonetic_us": "/ˈfeðər/",
+          "phonetic_uk": "/ˈfeðə/",
+          "cn": "羽毛；长羽毛"
+        },
+        {
+          "word": "finger",
+          "pos": "n,v",
+          "phonetic_us": "/ˈfɪŋɡər/",
+          "phonetic_uk": "/ˈfɪŋɡə/",
+          "cn": "手指；用手指触碰"
+        },
+        {
+          "word": "fish",
+          "pos": "n,v",
+          "phonetic_us": "/fɪʃ/",
+          "phonetic_uk": "/fɪʃ/",
+          "cn": "鱼；钓鱼；捕鱼"
+        },
+        {
+          "word": "flag",
+          "pos": "n,v",
+          "phonetic_us": "/flæɡ/",
+          "phonetic_uk": "/flæɡ/",
+          "cn": "旗；旗帜；衰落"
+        },
+        {
+          "word": "floor",
+          "pos": "n,v",
+          "phonetic_us": "/flɔːr/",
+          "phonetic_uk": "/flɔː/",
+          "cn": "地板；楼层；铺地板"
+        },
+        {
+          "word": "fly",
+          "pos": "n,v",
+          "phonetic_us": "/flaɪ/",
+          "phonetic_uk": "/flaɪ/",
+          "cn": "苍蝇；飞行；驾驶"
+        },
+        {
+          "word": "foot",
+          "pos": "n",
+          "phonetic_us": "/fʊt/",
+          "phonetic_uk": "/fʊt/",
+          "cn": "脚；英尺；底部"
+        },
+        {
+          "word": "fork",
+          "pos": "n,v",
+          "phonetic_us": "/fɔːrk/",
+          "phonetic_uk": "/fɔːk/",
+          "cn": "叉子；耙；分叉"
+        },
+        {
+          "word": "fowl",
+          "pos": "n,v",
+          "phonetic_us": "/faʊl/",
+          "phonetic_uk": "/faʊl/",
+          "cn": "家禽；鸟；捕猎"
+        },
+        {
+          "word": "frame",
+          "pos": "n,v",
+          "phonetic_us": "/freɪm/",
+          "phonetic_uk": "/freɪm/",
+          "cn": "框架；骨架；陷害"
+        },
+        {
+          "word": "garden",
+          "pos": "n,v",
+          "phonetic_us": "/ˈɡɑːrdn/",
+          "phonetic_uk": "/ˈɡɑːdn/",
+          "cn": "花园；菜园；从事园艺"
+        },
+        {
+          "word": "girl",
+          "pos": "n",
+          "phonetic_us": "/ɡɜːrl/",
+          "phonetic_uk": "/ɡɜːl/",
+          "cn": "女孩；姑娘"
+        },
+        {
+          "word": "glove",
+          "pos": "n",
+          "phonetic_us": "/ɡlʌv/",
+          "phonetic_uk": "/ɡlʌv/",
+          "cn": "手套"
+        },
+        {
+          "word": "goat",
+          "pos": "n",
+          "phonetic_us": "/ɡoʊt/",
+          "phonetic_uk": "/ɡəʊt/",
+          "cn": "山羊"
+        },
+        {
+          "word": "gun",
+          "pos": "n",
+          "phonetic_us": "/ɡʌn/",
+          "phonetic_uk": "/ɡʌn/",
+          "cn": "枪；炮"
+        },
+        {
+          "word": "hair",
+          "pos": "n",
+          "phonetic_us": "/her/",
+          "phonetic_uk": "/heə/",
+          "cn": "头发；毛发"
+        },
+        {
+          "word": "hammer",
+          "pos": "n,v",
+          "phonetic_us": "/ˈhæmər/",
+          "phonetic_uk": "/ˈhæmə/",
+          "cn": "锤子；锤击"
+        },
+        {
+          "word": "hand",
+          "pos": "n,v",
+          "phonetic_us": "/hænd/",
+          "phonetic_uk": "/hænd/",
+          "cn": "手；指针；交给；搀扶"
+        },
+        {
+          "word": "hat",
+          "pos": "n",
+          "phonetic_us": "/hæt/",
+          "phonetic_uk": "/hæt/",
+          "cn": "帽子"
+        },
+        {
+          "word": "head",
+          "pos": "n,v",
+          "phonetic_us": "/hed/",
+          "phonetic_uk": "/hed/",
+          "cn": "头；头部；率领；朝向"
+        },
+        {
+          "word": "heart",
+          "pos": "n",
+          "phonetic_us": "/hɑːrt/",
+          "phonetic_uk": "/hɑːt/",
+          "cn": "心；心脏；中心；内心"
+        },
+        {
+          "word": "hook",
+          "pos": "n,v",
+          "phonetic_us": "/hʊk/",
+          "phonetic_uk": "/hʊk/",
+          "cn": "钩；挂钩；钩住"
+        },
+        {
+          "word": "horn",
+          "pos": "n",
+          "phonetic_us": "/hɔːrn/",
+          "phonetic_uk": "/hɔːn/",
+          "cn": "角；号角；喇叭"
+        },
+        {
+          "word": "horse",
+          "pos": "n",
+          "phonetic_us": "/hɔːrs/",
+          "phonetic_uk": "/hɔːs/",
+          "cn": "马"
+        },
+        {
+          "word": "hospital",
+          "pos": "n",
+          "phonetic_us": "/ˈhɑːspɪtl/",
+          "phonetic_uk": "/ˈhɒspɪtl/",
+          "cn": "医院"
+        },
+        {
+          "word": "house",
+          "pos": "n,v",
+          "phonetic_us": "/haʊs/",
+          "phonetic_uk": "/haʊs/",
+          "cn": "房子；住宅；给…住处"
+        },
+        {
+          "word": "island",
+          "pos": "n",
+          "phonetic_us": "/ˈaɪlənd/",
+          "phonetic_uk": "/ˈaɪlənd/",
+          "cn": "岛；岛屿"
+        },
+        {
+          "word": "jewel",
+          "pos": "n",
+          "phonetic_us": "/ˈdʒuːəl/",
+          "phonetic_uk": "/ˈdʒuːəl/",
+          "cn": "宝石；珠宝"
+        },
+        {
+          "word": "kettle",
+          "pos": "n",
+          "phonetic_us": "/ˈketl/",
+          "phonetic_uk": "/ˈketl/",
+          "cn": "水壶；锅"
+        },
+        {
+          "word": "key",
+          "pos": "n,adj,v",
+          "phonetic_us": "/kiː/",
+          "phonetic_uk": "/kiː/",
+          "cn": "钥匙；关键；键；关键的"
+        },
+        {
+          "word": "knee",
+          "pos": "n,v",
+          "phonetic_us": "/niː/",
+          "phonetic_uk": "/niː/",
+          "cn": "膝盖；跪"
+        },
+        {
+          "word": "knife",
+          "pos": "n,v",
+          "phonetic_us": "/naɪf/",
+          "phonetic_uk": "/naɪf/",
+          "cn": "刀；小刀；切割"
+        },
+        {
+          "word": "knot",
+          "pos": "n,v",
+          "phonetic_us": "/nɑːt/",
+          "phonetic_uk": "/nɒt/",
+          "cn": "结；绳结；打结"
+        },
+        {
+          "word": "leaf",
+          "pos": "n,v",
+          "phonetic_us": "/liːf/",
+          "phonetic_uk": "/liːf/",
+          "cn": "叶子；一页；翻页"
+        },
+        {
+          "word": "leg",
+          "pos": "n",
+          "phonetic_us": "/leɡ/",
+          "phonetic_uk": "/leɡ/",
+          "cn": "腿；腿部"
+        },
+        {
+          "word": "library",
+          "pos": "n",
+          "phonetic_us": "/ˈlaɪbreri/",
+          "phonetic_uk": "/ˈlaɪbrəri/",
+          "cn": "图书馆；藏书室"
+        },
+        {
+          "word": "line",
+          "pos": "n,v",
+          "phonetic_us": "/laɪn/",
+          "phonetic_uk": "/laɪn/",
+          "cn": "线；排；行；划线于"
+        },
+        {
+          "word": "lip",
+          "pos": "n",
+          "phonetic_us": "/lɪp/",
+          "phonetic_uk": "/lɪp/",
+          "cn": "嘴唇"
+        },
+        {
+          "word": "lock",
+          "pos": "n,v",
+          "phonetic_us": "/lɑːk/",
+          "phonetic_uk": "/lɒk/",
+          "cn": "锁；锁上；一绺头发"
+        },
+        {
+          "word": "map",
+          "pos": "n,v",
+          "phonetic_us": "/mæp/",
+          "phonetic_uk": "/mæp/",
+          "cn": "地图；图；绘制"
+        },
+        {
+          "word": "match",
+          "pos": "n,v",
+          "phonetic_us": "/mætʃ/",
+          "phonetic_uk": "/mætʃ/",
+          "cn": "火柴；比赛；匹配；相配"
+        },
+        {
+          "word": "monkey",
+          "pos": "n",
+          "phonetic_us": "/ˈmʌŋki/",
+          "phonetic_uk": "/ˈmʌŋki/",
+          "cn": "猴子"
+        },
+        {
+          "word": "moon",
+          "pos": "n",
+          "phonetic_us": "/muːn/",
+          "phonetic_uk": "/muːn/",
+          "cn": "月亮；月球"
+        },
+        {
+          "word": "mouth",
+          "pos": "n,v",
+          "phonetic_us": "/maʊθ/",
+          "phonetic_uk": "/maʊθ/",
+          "cn": "嘴；口；河口；说"
+        },
+        {
+          "word": "muscle",
+          "pos": "n,v",
+          "phonetic_us": "/ˈmʌsl/",
+          "phonetic_uk": "/ˈmʌsl/",
+          "cn": "肌肉；力量；用力挤"
+        },
+        {
+          "word": "nail",
+          "pos": "n,v",
+          "phonetic_us": "/neɪl/",
+          "phonetic_uk": "/neɪl/",
+          "cn": "钉子；指甲；钉牢"
+        },
+        {
+          "word": "neck",
+          "pos": "n",
+          "phonetic_us": "/nek/",
+          "phonetic_uk": "/nek/",
+          "cn": "脖子；颈"
+        },
+        {
+          "word": "needle",
+          "pos": "n,v",
+          "phonetic_us": "/ˈniːdl/",
+          "phonetic_uk": "/ˈniːdl/",
+          "cn": "针；缝针；穿针"
+        },
+        {
+          "word": "nerve",
+          "pos": "n,v",
+          "phonetic_us": "/nɜːrv/",
+          "phonetic_uk": "/nɜːv/",
+          "cn": "神经；勇气；鼓起勇气"
+        },
+        {
+          "word": "net",
+          "pos": "n,v,adj",
+          "phonetic_us": "/net/",
+          "phonetic_uk": "/net/",
+          "cn": "网；净的；净赚"
+        },
+        {
+          "word": "nose",
+          "pos": "n,v",
+          "phonetic_us": "/noʊz/",
+          "phonetic_uk": "/nəʊz/",
+          "cn": "鼻子；嗅觉；探听"
+        },
+        {
+          "word": "nut",
+          "pos": "n",
+          "phonetic_us": "/nʌt/",
+          "phonetic_uk": "/nʌt/",
+          "cn": "坚果；螺母"
+        },
+        {
+          "word": "office",
+          "pos": "n",
+          "phonetic_us": "/ˈɔːfɪs/",
+          "phonetic_uk": "/ˈɒfɪs/",
+          "cn": "办公室；事务所；职务"
+        },
+        {
+          "word": "orange",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈɔːrɪndʒ/",
+          "phonetic_uk": "/ˈɒrɪndʒ/",
+          "cn": "橙子；橘子；橙色的"
+        },
+        {
+          "word": "oven",
+          "pos": "n",
+          "phonetic_us": "/ˈʌvn/",
+          "phonetic_uk": "/ˈʌvn/",
+          "cn": "烤箱；炉"
+        },
+        {
+          "word": "parcel",
+          "pos": "n,v",
+          "phonetic_us": "/ˈpɑːrsl/",
+          "phonetic_uk": "/ˈpɑːsl/",
+          "cn": "包裹；打包"
+        },
+        {
+          "word": "pen",
+          "pos": "n,v",
+          "phonetic_us": "/pen/",
+          "phonetic_uk": "/pen/",
+          "cn": "钢笔；笔；写；圈起"
+        },
+        {
+          "word": "pencil",
+          "pos": "n,v",
+          "phonetic_us": "/ˈpensl/",
+          "phonetic_uk": "/ˈpensl/",
+          "cn": "铅笔；用铅笔画"
+        },
+        {
+          "word": "picture",
+          "pos": "n,v",
+          "phonetic_us": "/ˈpɪktʃər/",
+          "phonetic_uk": "/ˈpɪktʃə/",
+          "cn": "图画；照片；描绘"
+        },
+        {
+          "word": "pig",
+          "pos": "n",
+          "phonetic_us": "/pɪɡ/",
+          "phonetic_uk": "/pɪɡ/",
+          "cn": "猪"
+        },
+        {
+          "word": "pin",
+          "pos": "n,v",
+          "phonetic_us": "/pɪn/",
+          "phonetic_uk": "/pɪn/",
+          "cn": "大头针；别针；钉住"
+        },
+        {
+          "word": "pipe",
+          "pos": "n,v",
+          "phonetic_us": "/paɪp/",
+          "phonetic_uk": "/paɪp/",
+          "cn": "管子；管道；烟斗；用管输送"
+        },
+        {
+          "word": "plane",
+          "pos": "n,v,adj",
+          "phonetic_us": "/pleɪn/",
+          "phonetic_uk": "/pleɪn/",
+          "cn": "飞机；平面；刨子；刨平"
+        },
+        {
+          "word": "plate",
+          "pos": "n,v",
+          "phonetic_us": "/pleɪt/",
+          "phonetic_uk": "/pleɪt/",
+          "cn": "盘子；板；镀"
+        },
+        {
+          "word": "plough",
+          "pos": "n,v",
+          "phonetic_us": "/plaʊ/",
+          "phonetic_uk": "/plaʊ/",
+          "cn": "犁；耕;犁地"
+        },
+        {
+          "word": "pocket",
+          "pos": "n,v,adj",
+          "phonetic_us": "/ˈpɑːkɪt/",
+          "phonetic_uk": "/ˈpɒkɪt/",
+          "cn": "口袋；小的；装入袋"
+        },
+        {
+          "word": "pot",
+          "pos": "n",
+          "phonetic_us": "/pɑːt/",
+          "phonetic_uk": "/pɒt/",
+          "cn": "锅；罐；壶"
+        },
+        {
+          "word": "potato",
+          "pos": "n",
+          "phonetic_us": "/pəˈteɪtoʊ/",
+          "phonetic_uk": "/pəˈteɪtəʊ/",
+          "cn": "土豆；马铃薯"
+        },
+        {
+          "word": "prison",
+          "pos": "n",
+          "phonetic_us": "/ˈprɪzn/",
+          "phonetic_uk": "/ˈprɪzn/",
+          "cn": "监狱；看守所"
+        },
+        {
+          "word": "pump",
+          "pos": "n,v",
+          "phonetic_us": "/pʌmp/",
+          "phonetic_uk": "/pʌmp/",
+          "cn": "泵；抽水机；抽吸"
+        },
+        {
+          "word": "rail",
+          "pos": "n,v",
+          "phonetic_us": "/reɪl/",
+          "phonetic_uk": "/reɪl/",
+          "cn": "铁轨；栏杆；铁路"
+        },
+        {
+          "word": "rat",
+          "pos": "n",
+          "phonetic_us": "/ræt/",
+          "phonetic_uk": "/ræt/",
+          "cn": "老鼠；耗子"
+        },
+        {
+          "word": "receipt",
+          "pos": "n,v",
+          "phonetic_us": "/rɪˈsiːt/",
+          "phonetic_uk": "/rɪˈsiːt/",
+          "cn": "收据；收入；开收据"
+        },
+        {
+          "word": "ring",
+          "pos": "n,v",
+          "phonetic_us": "/rɪŋ/",
+          "phonetic_uk": "/rɪŋ/",
+          "cn": "戒指；环；铃声；按铃；打电话"
+        },
+        {
+          "word": "rod",
+          "pos": "n",
+          "phonetic_us": "/rɑːd/",
+          "phonetic_uk": "/rɒd/",
+          "cn": "杆；棍；钓竿"
+        },
+        {
+          "word": "roof",
+          "pos": "n,v",
+          "phonetic_us": "/ruːf/",
+          "phonetic_uk": "/ruːf/",
+          "cn": "屋顶；车顶；覆盖"
+        },
+        {
+          "word": "root",
+          "pos": "n,v",
+          "phonetic_us": "/ruːt/",
+          "phonetic_uk": "/ruːt/",
+          "cn": "根；根部；根源；生根"
+        },
+        {
+          "word": "sail",
+          "pos": "n,v",
+          "phonetic_us": "/seɪl/",
+          "phonetic_uk": "/seɪl/",
+          "cn": "帆；航行；启航"
+        },
+        {
+          "word": "school",
+          "pos": "n",
+          "phonetic_us": "/skuːl/",
+          "phonetic_uk": "/skuːl/",
+          "cn": "学校；学派；鱼群"
+        },
+        {
+          "word": "scissors",
+          "pos": "n",
+          "phonetic_us": "/ˈsɪzərz/",
+          "phonetic_uk": "/ˈsɪzəz/",
+          "cn": "剪刀"
+        },
+        {
+          "word": "screw",
+          "pos": "n,v",
+          "phonetic_us": "/skruː/",
+          "phonetic_uk": "/skruː/",
+          "cn": "螺丝；螺钉；拧；旋"
+        },
+        {
+          "word": "seed",
+          "pos": "n,v",
+          "phonetic_us": "/siːd/",
+          "phonetic_uk": "/siːd/",
+          "cn": "种子；播种"
+        },
+        {
+          "word": "sheep",
+          "pos": "n",
+          "phonetic_us": "/ʃiːp/",
+          "phonetic_uk": "/ʃiːp/",
+          "cn": "羊；绵羊"
+        },
+        {
+          "word": "shelf",
+          "pos": "n",
+          "phonetic_us": "/ʃelf/",
+          "phonetic_uk": "/ʃelf/",
+          "cn": "架子；搁板"
+        },
+        {
+          "word": "ship",
+          "pos": "n,v",
+          "phonetic_us": "/ʃɪp/",
+          "phonetic_uk": "/ʃɪp/",
+          "cn": "船；轮船；运送"
+        },
+        {
+          "word": "shirt",
+          "pos": "n",
+          "phonetic_us": "/ʃɜːrt/",
+          "phonetic_uk": "/ʃɜːt/",
+          "cn": "衬衫；衬衣"
+        },
+        {
+          "word": "shoe",
+          "pos": "n",
+          "phonetic_us": "/ʃuː/",
+          "phonetic_uk": "/ʃuː/",
+          "cn": "鞋"
+        },
+        {
+          "word": "skin",
+          "pos": "n,v",
+          "phonetic_us": "/skɪn/",
+          "phonetic_uk": "/skɪn/",
+          "cn": "皮肤；皮；剥皮"
+        },
+        {
+          "word": "skirt",
+          "pos": "n,v",
+          "phonetic_us": "/skɜːrt/",
+          "phonetic_uk": "/skɜːt/",
+          "cn": "裙子；沿…边缘走"
+        },
+        {
+          "word": "snake",
+          "pos": "n,v",
+          "phonetic_us": "/sneɪk/",
+          "phonetic_uk": "/sneɪk/",
+          "cn": "蛇；蜿蜒"
+        },
+        {
+          "word": "sock",
+          "pos": "n,v",
+          "phonetic_us": "/sɑːk/",
+          "phonetic_uk": "/sɒk/",
+          "cn": "袜子；猛击"
+        },
+        {
+          "word": "spade",
+          "pos": "n",
+          "phonetic_us": "/speɪd/",
+          "phonetic_uk": "/speɪd/",
+          "cn": "铲；铁锹；黑桃"
+        },
+        {
+          "word": "sponge",
+          "pos": "n,v",
+          "phonetic_us": "/spʌndʒ/",
+          "phonetic_uk": "/spʌndʒ/",
+          "cn": "海绵；海绵状物；擦拭"
+        },
+        {
+          "word": "spoon",
+          "pos": "n,v",
+          "phonetic_us": "/spuːn/",
+          "phonetic_uk": "/spuːn/",
+          "cn": "勺子；匙；用匙舀"
+        },
+        {
+          "word": "spring",
+          "pos": "n,v",
+          "phonetic_us": "/sprɪŋ/",
+          "phonetic_uk": "/sprɪŋ/",
+          "cn": "春天；弹簧；泉水；跳跃"
+        },
+        {
+          "word": "square",
+          "pos": "n,adj,v",
+          "phonetic_us": "/skwer/",
+          "phonetic_uk": "/skweə/",
+          "cn": "正方形；广场；平方的；使成方形"
+        },
+        {
+          "word": "stamp",
+          "pos": "n,v",
+          "phonetic_us": "/stæmp/",
+          "phonetic_uk": "/stæmp/",
+          "cn": "邮票；印章；跺脚；盖章"
+        },
+        {
+          "word": "star",
+          "pos": "n,v",
+          "phonetic_us": "/stɑːr/",
+          "phonetic_uk": "/stɑː/",
+          "cn": "星；恒星；主演"
+        },
+        {
+          "word": "station",
+          "pos": "n,v",
+          "phonetic_us": "/ˈsteɪʃn/",
+          "phonetic_uk": "/ˈsteɪʃn/",
+          "cn": "车站；站；驻地；安置"
+        },
+        {
+          "word": "stem",
+          "pos": "n,v",
+          "phonetic_us": "/stem/",
+          "phonetic_uk": "/stem/",
+          "cn": "茎；梗；阻止；起源于"
+        },
+        {
+          "word": "stick",
+          "pos": "n,v",
+          "phonetic_us": "/stɪk/",
+          "phonetic_uk": "/stɪk/",
+          "cn": "棍；棒；手杖；粘贴；刺入"
+        },
+        {
+          "word": "stocking",
+          "pos": "n",
+          "phonetic_us": "/ˈstɑːkɪŋ/",
+          "phonetic_uk": "/ˈstɒkɪŋ/",
+          "cn": "长袜"
+        },
+        {
+          "word": "stomach",
+          "pos": "n,v",
+          "phonetic_us": "/ˈstʌmək/",
+          "phonetic_uk": "/ˈstʌmək/",
+          "cn": "胃；腹部；忍受"
+        },
+        {
+          "word": "store",
+          "pos": "n,v",
+          "phonetic_us": "/stɔːr/",
+          "phonetic_uk": "/stɔː/",
+          "cn": "商店；储备；储存"
+        },
+        {
+          "word": "street",
+          "pos": "n",
+          "phonetic_us": "/striːt/",
+          "phonetic_uk": "/striːt/",
+          "cn": "街道；马路"
+        },
+        {
+          "word": "sun",
+          "pos": "n",
+          "phonetic_us": "/sʌn/",
+          "phonetic_uk": "/sʌn/",
+          "cn": "太阳；阳光"
+        },
+        {
+          "word": "table",
+          "pos": "n,v",
+          "phonetic_us": "/ˈteɪbl/",
+          "phonetic_uk": "/ˈteɪbl/",
+          "cn": "桌子；表格；搁置"
+        },
+        {
+          "word": "tail",
+          "pos": "n,v",
+          "phonetic_us": "/teɪl/",
+          "phonetic_uk": "/teɪl/",
+          "cn": "尾巴；尾部；尾随"
+        },
+        {
+          "word": "thread",
+          "pos": "n,v",
+          "phonetic_us": "/θred/",
+          "phonetic_uk": "/θred/",
+          "cn": "线；穿线；穿过"
+        },
+        {
+          "word": "throat",
+          "pos": "n",
+          "phonetic_us": "/θroʊt/",
+          "phonetic_uk": "/θrəʊt/",
+          "cn": "喉咙；咽喉"
+        },
+        {
+          "word": "thumb",
+          "pos": "n,v",
+          "phonetic_us": "/θʌm/",
+          "phonetic_uk": "/θʌm/",
+          "cn": "拇指；翻阅"
+        },
+        {
+          "word": "ticket",
+          "pos": "n,v",
+          "phonetic_us": "/ˈtɪkɪt/",
+          "phonetic_uk": "/ˈtɪkɪt/",
+          "cn": "票；罚单；开罚单"
+        },
+        {
+          "word": "toe",
+          "pos": "n,v",
+          "phonetic_us": "/toʊ/",
+          "phonetic_uk": "/təʊ/",
+          "cn": "脚趾；足尖"
+        },
+        {
+          "word": "tongue",
+          "pos": "n,v",
+          "phonetic_us": "/tʌŋ/",
+          "phonetic_uk": "/tʌŋ/",
+          "cn": "舌头；语言；吹奏"
+        },
+        {
+          "word": "tooth",
+          "pos": "n",
+          "phonetic_us": "/tuːθ/",
+          "phonetic_uk": "/tuːθ/",
+          "cn": "牙齿；齿"
+        },
+        {
+          "word": "town",
+          "pos": "n",
+          "phonetic_us": "/taʊn/",
+          "phonetic_uk": "/taʊn/",
+          "cn": "镇；城镇；市镇"
+        },
+        {
+          "word": "train",
+          "pos": "n,v",
+          "phonetic_us": "/treɪn/",
+          "phonetic_uk": "/treɪn/",
+          "cn": "火车；训练；培训"
+        },
+        {
+          "word": "tray",
+          "pos": "n",
+          "phonetic_us": "/treɪ/",
+          "phonetic_uk": "/treɪ/",
+          "cn": "托盘；碟"
+        },
+        {
+          "word": "tree",
+          "pos": "n",
+          "phonetic_us": "/triː/",
+          "phonetic_uk": "/triː/",
+          "cn": "树；树木"
+        },
+        {
+          "word": "trousers",
+          "pos": "n",
+          "phonetic_us": "/ˈtraʊzərz/",
+          "phonetic_uk": "/ˈtraʊzəz/",
+          "cn": "裤子；长裤"
+        },
+        {
+          "word": "umbrella",
+          "pos": "n",
+          "phonetic_us": "/ʌmˈbrelə/",
+          "phonetic_uk": "/ʌmˈbrelə/",
+          "cn": "雨伞；保护伞"
+        },
+        {
+          "word": "wall",
+          "pos": "n,v",
+          "phonetic_us": "/wɔːl/",
+          "phonetic_uk": "/wɔːl/",
+          "cn": "墙；墙壁；用墙围住"
+        },
+        {
+          "word": "watch",
+          "pos": "n,v",
+          "phonetic_us": "/wɑːtʃ/",
+          "phonetic_uk": "/wɒtʃ/",
+          "cn": "手表；观看；注视"
+        },
+        {
+          "word": "wheel",
+          "pos": "n,v",
+          "phonetic_us": "/wiːl/",
+          "phonetic_uk": "/wiːl/",
+          "cn": "轮子；车轮；推车"
+        },
+        {
+          "word": "whip",
+          "pos": "n,v",
+          "phonetic_us": "/wɪp/",
+          "phonetic_uk": "/wɪp/",
+          "cn": "鞭子；鞭打；搅打"
+        },
+        {
+          "word": "whistle",
+          "pos": "n,v",
+          "phonetic_us": "/ˈwɪsl/",
+          "phonetic_uk": "/ˈwɪsl/",
+          "cn": "哨子；口哨；吹口哨"
+        },
+        {
+          "word": "window",
+          "pos": "n",
+          "phonetic_us": "/ˈwɪndoʊ/",
+          "phonetic_uk": "/ˈwɪndəʊ/",
+          "cn": "窗户；窗口"
+        },
+        {
+          "word": "wing",
+          "pos": "n,v",
+          "phonetic_us": "/wɪŋ/",
+          "phonetic_uk": "/wɪŋ/",
+          "cn": "翅膀；机翼；飞行"
+        },
+        {
+          "word": "wire",
+          "pos": "n,v,adj",
+          "phonetic_us": "/ˈwaɪər/",
+          "phonetic_uk": "/ˈwaɪə/",
+          "cn": "电线；金属线；电报；用电线连接"
+        },
+        {
+          "word": "worm",
+          "pos": "n,v",
+          "phonetic_us": "/wɜːrm/",
+          "phonetic_uk": "/wɜːm/",
+          "cn": "虫；蠕虫；蠕动"
+        }
+      ]
+    },
+    {
+      "id": "qualities",
+      "name": "Qualities",
+      "name_cn": "品质词",
+      "count": 100,
+      "description": "Adjectives describing qualities and characteristics",
+      "words": [
+        {
+          "word": "able",
+          "pos": "adj",
+          "phonetic_us": "/ˈeɪbl/",
+          "phonetic_uk": "/ˈeɪbl/",
+          "cn": "能干的；有能力的"
+        },
+        {
+          "word": "acid",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈæsɪd/",
+          "phonetic_uk": "/ˈæsɪd/",
+          "cn": "酸；酸的；尖刻的"
+        },
+        {
+          "word": "angry",
+          "pos": "adj",
+          "phonetic_us": "/ˈæŋɡri/",
+          "phonetic_uk": "/ˈæŋɡri/",
+          "cn": "生气的；愤怒的"
+        },
+        {
+          "word": "automatic",
+          "pos": "adj,n",
+          "phonetic_us": "/ˌɔːtəˈmætɪk/",
+          "phonetic_uk": "/ˌɔːtəˈmætɪk/",
+          "cn": "自动的；机械的；自动装置"
+        },
+        {
+          "word": "beautiful",
+          "pos": "adj",
+          "phonetic_us": "/ˈbjuːtɪfl/",
+          "phonetic_uk": "/ˈbjuːtɪfl/",
+          "cn": "美丽的；美好的"
+        },
+        {
+          "word": "black",
+          "pos": "n,adj,v",
+          "phonetic_us": "/blæk/",
+          "phonetic_uk": "/blæk/",
+          "cn": "黑色；黑色的；变黑"
+        },
+        {
+          "word": "boiling",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈbɔɪlɪŋ/",
+          "phonetic_uk": "/ˈbɔɪlɪŋ/",
+          "cn": "沸腾；沸腾的；极热的"
+        },
+        {
+          "word": "bright",
+          "pos": "adj,adv",
+          "phonetic_us": "/braɪt/",
+          "phonetic_uk": "/braɪt/",
+          "cn": "明亮的；聪明的；鲜艳的"
+        },
+        {
+          "word": "broken",
+          "pos": "adj",
+          "phonetic_us": "/ˈbroʊkən/",
+          "phonetic_uk": "/ˈbrəʊkən/",
+          "cn": "破碎的；坏的；断裂的"
+        },
+        {
+          "word": "brown",
+          "pos": "n,adj",
+          "phonetic_us": "/braʊn/",
+          "phonetic_uk": "/braʊn/",
+          "cn": "棕色；棕色的"
+        },
+        {
+          "word": "cheap",
+          "pos": "adj,adv",
+          "phonetic_us": "/tʃiːp/",
+          "phonetic_uk": "/tʃiːp/",
+          "cn": "便宜的；廉价的；低级的"
+        },
+        {
+          "word": "chemical",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈkemɪkl/",
+          "phonetic_uk": "/ˈkemɪkl/",
+          "cn": "化学品；化学的"
+        },
+        {
+          "word": "chief",
+          "pos": "n,adj",
+          "phonetic_us": "/tʃiːf/",
+          "phonetic_uk": "/tʃiːf/",
+          "cn": "首领；主要的；首席的"
+        },
+        {
+          "word": "clean",
+          "pos": "adj,v,adv",
+          "phonetic_us": "/kliːn/",
+          "phonetic_uk": "/kliːn/",
+          "cn": "干净的；清洁的；打扫；完全地"
+        },
+        {
+          "word": "clear",
+          "pos": "adj,adv,v",
+          "phonetic_us": "/klɪr/",
+          "phonetic_uk": "/klɪə/",
+          "cn": "清楚的；清澈的；清除；清楚地"
+        },
+        {
+          "word": "common",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈkɑːmən/",
+          "phonetic_uk": "/ˈkɒmən/",
+          "cn": "常见的；普通的；公共的"
+        },
+        {
+          "word": "complex",
+          "pos": "adj,n",
+          "phonetic_us": "/kəmˈpleks/",
+          "phonetic_uk": "/ˈkɒmpleks/",
+          "cn": "复杂的；综合体；复合体"
+        },
+        {
+          "word": "conscious",
+          "pos": "adj",
+          "phonetic_us": "/ˈkɑːnʃəs/",
+          "phonetic_uk": "/ˈkɒnʃəs/",
+          "cn": "有意识的；自觉的；神志清醒的"
+        },
+        {
+          "word": "cut",
+          "pos": "n,v,adj",
+          "phonetic_us": "/kʌt/",
+          "phonetic_uk": "/kʌt/",
+          "cn": "切口；切割；切开的"
+        },
+        {
+          "word": "deep",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/diːp/",
+          "phonetic_uk": "/diːp/",
+          "cn": "深的；深刻的；深深地"
+        },
+        {
+          "word": "dependent",
+          "pos": "adj,n",
+          "phonetic_us": "/dɪˈpendənt/",
+          "phonetic_uk": "/dɪˈpendənt/",
+          "cn": "依赖的；从属的；受赡养者"
+        },
+        {
+          "word": "early",
+          "pos": "adj,adv",
+          "phonetic_us": "/ˈɜːrli/",
+          "phonetic_uk": "/ˈɜːli/",
+          "cn": "早的；早期的；提早"
+        },
+        {
+          "word": "elastic",
+          "pos": "n,adj",
+          "phonetic_us": "/ɪˈlæstɪk/",
+          "phonetic_uk": "/ɪˈlæstɪk/",
+          "cn": "弹性织物；有弹性的"
+        },
+        {
+          "word": "electric",
+          "pos": "adj,n",
+          "phonetic_us": "/ɪˈlektrɪk/",
+          "phonetic_uk": "/ɪˈlektrɪk/",
+          "cn": "电的；电动的；带电体"
+        },
+        {
+          "word": "equal",
+          "pos": "adj,n,v",
+          "phonetic_us": "/ˈiːkwəl/",
+          "phonetic_uk": "/ˈiːkwəl/",
+          "cn": "平等的；相等的；等于"
+        },
+        {
+          "word": "fat",
+          "pos": "n,adj,v",
+          "phonetic_us": "/fæt/",
+          "phonetic_uk": "/fæt/",
+          "cn": "脂肪；胖的；长胖"
+        },
+        {
+          "word": "fertile",
+          "pos": "adj",
+          "phonetic_us": "/ˈfɜːrtl/",
+          "phonetic_uk": "/ˈfɜːtaɪl/",
+          "cn": "肥沃的；富饶的；能生育的"
+        },
+        {
+          "word": "first",
+          "pos": "ord,n,adv",
+          "phonetic_us": "/fɜːrst/",
+          "phonetic_uk": "/fɜːst/",
+          "cn": "第一；首先；最早的"
+        },
+        {
+          "word": "fixed",
+          "pos": "adj",
+          "phonetic_us": "/fɪkst/",
+          "phonetic_uk": "/fɪkst/",
+          "cn": "固定的；不变的；安排好的"
+        },
+        {
+          "word": "flat",
+          "pos": "n,adj,adv",
+          "phonetic_us": "/flæt/",
+          "phonetic_uk": "/flæt/",
+          "cn": "公寓；平的；平坦地"
+        },
+        {
+          "word": "free",
+          "pos": "adj,adv,v",
+          "phonetic_us": "/friː/",
+          "phonetic_uk": "/friː/",
+          "cn": "自由的；免费的；释放"
+        },
+        {
+          "word": "frequent",
+          "pos": "adj,v",
+          "phonetic_us": "/ˈfriːkwənt/",
+          "phonetic_uk": "/ˈfriːkwənt/",
+          "cn": "频繁的；常去的"
+        },
+        {
+          "word": "full",
+          "pos": "adj",
+          "phonetic_us": "/fʊl/",
+          "phonetic_uk": "/fʊl/",
+          "cn": "满的；充满的；完整的"
+        },
+        {
+          "word": "general",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈdʒenrəl/",
+          "phonetic_uk": "/ˈdʒenrəl/",
+          "cn": "将军；一般的；普遍的；总的"
+        },
+        {
+          "word": "good",
+          "pos": "adj,n",
+          "phonetic_us": "/ɡʊd/",
+          "phonetic_uk": "/ɡʊd/",
+          "cn": "好的；善良的；好处"
+        },
+        {
+          "word": "great",
+          "pos": "adj,n,adv",
+          "phonetic_us": "/ɡreɪt/",
+          "phonetic_uk": "/ɡreɪt/",
+          "cn": "伟大的；大的；极好的；很好地"
+        },
+        {
+          "word": "grey",
+          "pos": "n,adj",
+          "phonetic_us": "/ɡreɪ/",
+          "phonetic_uk": "/ɡreɪ/",
+          "cn": "灰色；灰色的"
+        },
+        {
+          "word": "hanging",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈhæŋɪŋ/",
+          "phonetic_uk": "/ˈhæŋɪŋ/",
+          "cn": "悬挂；悬挂的；下垂的"
+        },
+        {
+          "word": "happy",
+          "pos": "adj",
+          "phonetic_us": "/ˈhæpi/",
+          "phonetic_uk": "/ˈhæpi/",
+          "cn": "快乐的；幸福的；满意的"
+        },
+        {
+          "word": "hard",
+          "pos": "adj,adv",
+          "phonetic_us": "/hɑːrd/",
+          "phonetic_uk": "/hɑːd/",
+          "cn": "硬的；困难的；努力地"
+        },
+        {
+          "word": "healthy",
+          "pos": "adj",
+          "phonetic_us": "/ˈhelθi/",
+          "phonetic_uk": "/ˈhelθi/",
+          "cn": "健康的；有益健康的"
+        },
+        {
+          "word": "high",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/haɪ/",
+          "phonetic_uk": "/haɪ/",
+          "cn": "高的；高级的；高度；高峰"
+        },
+        {
+          "word": "hollow",
+          "pos": "n,adj,v",
+          "phonetic_us": "/ˈhɑːloʊ/",
+          "phonetic_uk": "/ˈhɒləʊ/",
+          "cn": "洞；空洞的；挖空"
+        },
+        {
+          "word": "important",
+          "pos": "adj",
+          "phonetic_us": "/ɪmˈpɔːrtnt/",
+          "phonetic_uk": "/ɪmˈpɔːtnt/",
+          "cn": "重要的；有影响力的"
+        },
+        {
+          "word": "kind",
+          "pos": "n,adj",
+          "phonetic_us": "/kaɪnd/",
+          "phonetic_uk": "/kaɪnd/",
+          "cn": "种类；善良的；仁慈的"
+        },
+        {
+          "word": "like",
+          "pos": "v,prep,conj,n,adj",
+          "phonetic_us": "/laɪk/",
+          "phonetic_uk": "/laɪk/",
+          "cn": "喜欢；像；如同；相似的"
+        },
+        {
+          "word": "living",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈlɪvɪŋ/",
+          "phonetic_uk": "/ˈlɪvɪŋ/",
+          "cn": "生活；生计；活的；现存的"
+        },
+        {
+          "word": "long",
+          "pos": "adj,adv,v",
+          "phonetic_us": "/lɔːŋ/",
+          "phonetic_uk": "/lɒŋ/",
+          "cn": "长的；长久的；渴望"
+        },
+        {
+          "word": "male",
+          "pos": "n,adj",
+          "phonetic_us": "/meɪl/",
+          "phonetic_uk": "/meɪl/",
+          "cn": "男性；雄性；男性的"
+        },
+        {
+          "word": "married",
+          "pos": "adj",
+          "phonetic_us": "/ˈmærid/",
+          "phonetic_uk": "/ˈmærid/",
+          "cn": "已婚的；结合的"
+        },
+        {
+          "word": "material",
+          "pos": "n,adj",
+          "phonetic_us": "/məˈtɪriəl/",
+          "phonetic_uk": "/məˈtɪəriəl/",
+          "cn": "材料；物质；物质的"
+        },
+        {
+          "word": "medical",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈmedɪkl/",
+          "phonetic_uk": "/ˈmedɪkl/",
+          "cn": "医学的；内科的；体检"
+        },
+        {
+          "word": "military",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈmɪləteri/",
+          "phonetic_uk": "/ˈmɪlətri/",
+          "cn": "军队；军事的；军人的"
+        },
+        {
+          "word": "natural",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈnætʃrəl/",
+          "phonetic_uk": "/ˈnætʃrəl/",
+          "cn": "自然的；天生的；天生"
+        },
+        {
+          "word": "necessary",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈnesəseri/",
+          "phonetic_uk": "/ˈnesəsəri/",
+          "cn": "必要的；必需品"
+        },
+        {
+          "word": "new",
+          "pos": "adj",
+          "phonetic_us": "/nuː/",
+          "phonetic_uk": "/njuː/",
+          "cn": "新的；新鲜的；更新的"
+        },
+        {
+          "word": "normal",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈnɔːrml/",
+          "phonetic_uk": "/ˈnɔːml/",
+          "cn": "正常的；标准的；常态"
+        },
+        {
+          "word": "open",
+          "pos": "adj,v,n",
+          "phonetic_us": "/ˈoʊpən/",
+          "phonetic_uk": "/ˈəʊpən/",
+          "cn": "开着的；公开的；打开"
+        },
+        {
+          "word": "parallel",
+          "pos": "n,adj,v",
+          "phonetic_us": "/ˈpærəlel/",
+          "phonetic_uk": "/ˈpærəlel/",
+          "cn": "平行线；平行的；与…平行"
+        },
+        {
+          "word": "past",
+          "pos": "n,adj,adv,prep",
+          "phonetic_us": "/pæst/",
+          "phonetic_uk": "/pɑːst/",
+          "cn": "过去；过去的；经过"
+        },
+        {
+          "word": "physical",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈfɪzɪkl/",
+          "phonetic_uk": "/ˈfɪzɪkl/",
+          "cn": "身体的；物理的；体检"
+        },
+        {
+          "word": "political",
+          "pos": "adj",
+          "phonetic_us": "/pəˈlɪtɪkl/",
+          "phonetic_uk": "/pəˈlɪtɪkl/",
+          "cn": "政治的；政党的"
+        },
+        {
+          "word": "poor",
+          "pos": "adj,n",
+          "phonetic_us": "/pʊr/",
+          "phonetic_uk": "/pʊə/",
+          "cn": "穷的；差的；可怜的；穷人"
+        },
+        {
+          "word": "possible",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈpɑːsəbl/",
+          "phonetic_uk": "/ˈpɒsəbl/",
+          "cn": "可能的；合适的；可能的人"
+        },
+        {
+          "word": "present",
+          "pos": "n,adj,v",
+          "phonetic_us": "/ˈpreznt/",
+          "phonetic_uk": "/ˈpreznt/",
+          "cn": "礼物；现在的；出席的；赠送"
+        },
+        {
+          "word": "private",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈpraɪvət/",
+          "phonetic_uk": "/ˈpraɪvət/",
+          "cn": "私人的；私有的；列兵"
+        },
+        {
+          "word": "probable",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈprɑːbəbl/",
+          "phonetic_uk": "/ˈprɒbəbl/",
+          "cn": "可能的；大概的；可能入选者"
+        },
+        {
+          "word": "quick",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/kwɪk/",
+          "phonetic_uk": "/kwɪk/",
+          "cn": "快的；迅速的；活人"
+        },
+        {
+          "word": "quiet",
+          "pos": "adj,v,n",
+          "phonetic_us": "/ˈkwaɪət/",
+          "phonetic_uk": "/ˈkwaɪət/",
+          "cn": "安静的；宁静的；使安静"
+        },
+        {
+          "word": "ready",
+          "pos": "adj,v",
+          "phonetic_us": "/ˈredi/",
+          "phonetic_uk": "/ˈredi/",
+          "cn": "准备好的；情愿的；使准备好"
+        },
+        {
+          "word": "red",
+          "pos": "n,adj",
+          "phonetic_us": "/red/",
+          "phonetic_uk": "/red/",
+          "cn": "红色；红色的"
+        },
+        {
+          "word": "regular",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈreɡjələr/",
+          "phonetic_uk": "/ˈreɡjələ/",
+          "cn": "规则的；定期的；常客"
+        },
+        {
+          "word": "responsible",
+          "pos": "adj",
+          "phonetic_us": "/rɪˈspɑːnsəbl/",
+          "phonetic_uk": "/rɪˈspɒnsəbl/",
+          "cn": "负责的；有责任心的"
+        },
+        {
+          "word": "right",
+          "pos": "adj,n,adv,v",
+          "phonetic_us": "/raɪt/",
+          "phonetic_uk": "/raɪt/",
+          "cn": "对的；右边的；权利；正确地"
+        },
+        {
+          "word": "round",
+          "pos": "n,adj,adv,v,prep",
+          "phonetic_us": "/raʊnd/",
+          "phonetic_uk": "/raʊnd/",
+          "cn": "圆；圆形的；围绕；环绕"
+        },
+        {
+          "word": "same",
+          "pos": "adj,pron,adv",
+          "phonetic_us": "/seɪm/",
+          "phonetic_uk": "/seɪm/",
+          "cn": "相同的；同样的人；同样地"
+        },
+        {
+          "word": "second",
+          "pos": "ord,n,adj,v",
+          "phonetic_us": "/ˈsekənd/",
+          "phonetic_uk": "/ˈsekənd/",
+          "cn": "第二；秒；第二的；支持"
+        },
+        {
+          "word": "separate",
+          "pos": "v,adj,n",
+          "phonetic_us": "/ˈsepəreɪt/",
+          "phonetic_uk": "/ˈsepəreɪt/",
+          "cn": "分开的；单独的；分开"
+        },
+        {
+          "word": "serious",
+          "pos": "adj",
+          "phonetic_us": "/ˈsɪriəs/",
+          "phonetic_uk": "/ˈsɪəriəs/",
+          "cn": "严重的；严肃的；认真的"
+        },
+        {
+          "word": "sharp",
+          "pos": "adj,adv,n,v",
+          "phonetic_us": "/ʃɑːrp/",
+          "phonetic_uk": "/ʃɑːp/",
+          "cn": "锋利的；尖锐的；锐利地"
+        },
+        {
+          "word": "smooth",
+          "pos": "adj,v,adv",
+          "phonetic_us": "/smuːð/",
+          "phonetic_uk": "/smuːð/",
+          "cn": "光滑的；顺利的；使平滑"
+        },
+        {
+          "word": "sticky",
+          "pos": "adj",
+          "phonetic_us": "/ˈstɪki/",
+          "phonetic_uk": "/ˈstɪki/",
+          "cn": "粘的；粘性的；棘手的"
+        },
+        {
+          "word": "stiff",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/stɪf/",
+          "phonetic_uk": "/stɪf/",
+          "cn": "硬的；僵硬的；死尸"
+        },
+        {
+          "word": "straight",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/streɪt/",
+          "phonetic_uk": "/streɪt/",
+          "cn": "直的；笔直的；异性恋的"
+        },
+        {
+          "word": "strong",
+          "pos": "adj",
+          "phonetic_us": "/strɔːŋ/",
+          "phonetic_uk": "/strɒŋ/",
+          "cn": "强壮的；强烈的；坚强的"
+        },
+        {
+          "word": "sudden",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈsʌdn/",
+          "phonetic_uk": "/ˈsʌdn/",
+          "cn": "突然的；忽然的"
+        },
+        {
+          "word": "sweet",
+          "pos": "adj,n",
+          "phonetic_us": "/swiːt/",
+          "phonetic_uk": "/swiːt/",
+          "cn": "甜的；甜点；糖果"
+        },
+        {
+          "word": "tall",
+          "pos": "adj",
+          "phonetic_us": "/tɔːl/",
+          "phonetic_uk": "/tɔːl/",
+          "cn": "高的；高大的"
+        },
+        {
+          "word": "thick",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/θɪk/",
+          "phonetic_uk": "/θɪk/",
+          "cn": "厚的；浓的；密集地"
+        },
+        {
+          "word": "tight",
+          "pos": "adj,adv,v",
+          "phonetic_us": "/taɪt/",
+          "phonetic_uk": "/taɪt/",
+          "cn": "紧的；牢固的；紧紧地"
+        },
+        {
+          "word": "tired",
+          "pos": "adj",
+          "phonetic_us": "/ˈtaɪərd/",
+          "phonetic_uk": "/ˈtaɪəd/",
+          "cn": "疲劳的；厌倦的"
+        },
+        {
+          "word": "true",
+          "pos": "adj,adv,v",
+          "phonetic_us": "/truː/",
+          "phonetic_uk": "/truː/",
+          "cn": "真实的；正确的；真正地"
+        },
+        {
+          "word": "violent",
+          "pos": "adj",
+          "phonetic_us": "/ˈvaɪələnt/",
+          "phonetic_uk": "/ˈvaɪələnt/",
+          "cn": "暴力的；猛烈的；剧烈的"
+        },
+        {
+          "word": "waiting",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈweɪtɪŋ/",
+          "phonetic_uk": "/ˈweɪtɪŋ/",
+          "cn": "等待；候车的"
+        },
+        {
+          "word": "warm",
+          "pos": "adj,v,n",
+          "phonetic_us": "/wɔːrm/",
+          "phonetic_uk": "/wɔːm/",
+          "cn": "温暖的；暖和的；使暖"
+        },
+        {
+          "word": "wet",
+          "pos": "adj,v,n",
+          "phonetic_us": "/wet/",
+          "phonetic_uk": "/wet/",
+          "cn": "湿的；潮湿的；弄湿"
+        },
+        {
+          "word": "wide",
+          "pos": "adj,adv",
+          "phonetic_us": "/waɪd/",
+          "phonetic_uk": "/waɪd/",
+          "cn": "宽的；广阔的；充分地"
+        },
+        {
+          "word": "wise",
+          "pos": "adj,v",
+          "phonetic_us": "/waɪz/",
+          "phonetic_uk": "/waɪz/",
+          "cn": "明智的；聪明的；开导"
+        },
+        {
+          "word": "yellow",
+          "pos": "n,adj,v",
+          "phonetic_us": "/ˈjeloʊ/",
+          "phonetic_uk": "/ˈjeləʊ/",
+          "cn": "黄色；黄色的；变黄"
+        },
+        {
+          "word": "young",
+          "pos": "adj,n",
+          "phonetic_us": "/jʌŋ/",
+          "phonetic_uk": "/jʌŋ/",
+          "cn": "年轻的；青年的；年轻人"
+        }
+      ]
+    },
+    {
+      "id": "opposites",
+      "name": "Opposites",
+      "name_cn": "反义词",
+      "count": 50,
+      "description": "50 opposite adjectives forming antonym pairs",
+      "words": [
+        {
+          "word": "awake",
+          "pos": "adj,v",
+          "phonetic_us": "/əˈweɪk/",
+          "phonetic_uk": "/əˈweɪk/",
+          "cn": "醒着的；醒来；唤醒"
+        },
+        {
+          "word": "bad",
+          "pos": "adj,n",
+          "phonetic_us": "/bæd/",
+          "phonetic_uk": "/bæd/",
+          "cn": "坏的；不好的；劣质"
+        },
+        {
+          "word": "bent",
+          "pos": "adj,v,n",
+          "phonetic_us": "/bent/",
+          "phonetic_uk": "/bent/",
+          "cn": "弯曲的；弯身；癖好"
+        },
+        {
+          "word": "bitter",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈbɪtər/",
+          "phonetic_uk": "/ˈbɪtə/",
+          "cn": "苦的；痛苦的；苦味"
+        },
+        {
+          "word": "blue",
+          "pos": "n,adj,v",
+          "phonetic_us": "/bluː/",
+          "phonetic_uk": "/bluː/",
+          "cn": "蓝色；蓝色的；忧郁的"
+        },
+        {
+          "word": "certain",
+          "pos": "adj,pron",
+          "phonetic_us": "/ˈsɜːrtn/",
+          "phonetic_uk": "/ˈsɜːtn/",
+          "cn": "确定的；某些；某个"
+        },
+        {
+          "word": "cold",
+          "pos": "n,adj,adv",
+          "phonetic_us": "/koʊld/",
+          "phonetic_uk": "/kəʊld/",
+          "cn": "寒冷；感冒；冷的"
+        },
+        {
+          "word": "complete",
+          "pos": "adj,v",
+          "phonetic_us": "/kəmˈpliːt/",
+          "phonetic_uk": "/kəmˈpliːt/",
+          "cn": "完整的；完成的；完成"
+        },
+        {
+          "word": "cruel",
+          "pos": "adj",
+          "phonetic_us": "/ˈkruːəl/",
+          "phonetic_uk": "/ˈkruːəl/",
+          "cn": "残忍的；残酷的"
+        },
+        {
+          "word": "dark",
+          "pos": "n,adj",
+          "phonetic_us": "/dɑːrk/",
+          "phonetic_uk": "/dɑːk/",
+          "cn": "黑暗；暗的；深色的"
+        },
+        {
+          "word": "dead",
+          "pos": "adj,n,adv",
+          "phonetic_us": "/ded/",
+          "phonetic_uk": "/ded/",
+          "cn": "死的；无生命的；完全地"
+        },
+        {
+          "word": "dear",
+          "pos": "adj,n,adv,int",
+          "phonetic_us": "/dɪr/",
+          "phonetic_uk": "/dɪə/",
+          "cn": "亲爱的；可爱的人；高价地"
+        },
+        {
+          "word": "delicate",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈdelɪkət/",
+          "phonetic_uk": "/ˈdelɪkət/",
+          "cn": "精致的；脆弱的；精美的物品"
+        },
+        {
+          "word": "different",
+          "pos": "adj",
+          "phonetic_us": "/ˈdɪfrənt/",
+          "phonetic_uk": "/ˈdɪfrənt/",
+          "cn": "不同的；各种各样的"
+        },
+        {
+          "word": "dirty",
+          "pos": "adj,v",
+          "phonetic_us": "/ˈdɜːrti/",
+          "phonetic_uk": "/ˈdɜːti/",
+          "cn": "脏的；下流的；弄脏"
+        },
+        {
+          "word": "dry",
+          "pos": "adj,v,n",
+          "phonetic_us": "/draɪ/",
+          "phonetic_uk": "/draɪ/",
+          "cn": "干的；干燥的；弄干"
+        },
+        {
+          "word": "false",
+          "pos": "adj,adv",
+          "phonetic_us": "/fɔːls/",
+          "phonetic_uk": "/fɔːls/",
+          "cn": "假的；错误的；欺诈地"
+        },
+        {
+          "word": "feeble",
+          "pos": "adj",
+          "phonetic_us": "/ˈfiːbl/",
+          "phonetic_uk": "/ˈfiːbl/",
+          "cn": "虚弱的；无力的"
+        },
+        {
+          "word": "female",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈfiːmeɪl/",
+          "phonetic_uk": "/ˈfiːmeɪl/",
+          "cn": "女性；雌性动物；女性的"
+        },
+        {
+          "word": "foolish",
+          "pos": "adj",
+          "phonetic_us": "/ˈfuːlɪʃ/",
+          "phonetic_uk": "/ˈfuːlɪʃ/",
+          "cn": "愚蠢的；傻的"
+        },
+        {
+          "word": "future",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈfjuːtʃər/",
+          "phonetic_uk": "/ˈfjuːtʃə/",
+          "cn": "未来；前途；将来的"
+        },
+        {
+          "word": "green",
+          "pos": "n,adj,v",
+          "phonetic_us": "/ɡriːn/",
+          "phonetic_uk": "/ɡriːn/",
+          "cn": "绿色；绿色的；绿色植物；使变绿"
+        },
+        {
+          "word": "ill",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/ɪl/",
+          "phonetic_uk": "/ɪl/",
+          "cn": "病的；坏的；恶劣地；不幸"
+        },
+        {
+          "word": "last",
+          "pos": "ord,adj,adv,v,n",
+          "phonetic_us": "/læst/",
+          "phonetic_uk": "/lɑːst/",
+          "cn": "最后的；上一个；最后；持续"
+        },
+        {
+          "word": "late",
+          "pos": "adj,adv",
+          "phonetic_us": "/leɪt/",
+          "phonetic_uk": "/leɪt/",
+          "cn": "迟的；晚的；已故的"
+        },
+        {
+          "word": "left",
+          "pos": "n,adj,adv,v",
+          "phonetic_us": "/left/",
+          "phonetic_uk": "/left/",
+          "cn": "左边；左边的；向左；离开（leave过去式）"
+        },
+        {
+          "word": "loose",
+          "pos": "adj,v,n",
+          "phonetic_us": "/luːs/",
+          "phonetic_uk": "/luːs/",
+          "cn": "松的；宽松的；释放"
+        },
+        {
+          "word": "loud",
+          "pos": "adj,adv",
+          "phonetic_us": "/laʊd/",
+          "phonetic_uk": "/laʊd/",
+          "cn": "大声的；响亮的；吵闹地"
+        },
+        {
+          "word": "low",
+          "pos": "adj,adv,n,v",
+          "phonetic_us": "/loʊ/",
+          "phonetic_uk": "/ləʊ/",
+          "cn": "低的；矮的；低声地；哞叫"
+        },
+        {
+          "word": "mixed",
+          "pos": "adj",
+          "phonetic_us": "/mɪkst/",
+          "phonetic_uk": "/mɪkst/",
+          "cn": "混合的；混杂的"
+        },
+        {
+          "word": "narrow",
+          "pos": "adj,v,n",
+          "phonetic_us": "/ˈnæroʊ/",
+          "phonetic_uk": "/ˈnærəʊ/",
+          "cn": "窄的；狭隘的；变窄"
+        },
+        {
+          "word": "old",
+          "pos": "adj,n",
+          "phonetic_us": "/oʊld/",
+          "phonetic_uk": "/əʊld/",
+          "cn": "老的；旧的；古时的"
+        },
+        {
+          "word": "opposite",
+          "pos": "n,adj,adv,prep",
+          "phonetic_us": "/ˈɑːpəzət/",
+          "phonetic_uk": "/ˈɒpəzɪt/",
+          "cn": "对立面；对面的；在对面"
+        },
+        {
+          "word": "public",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈpʌblɪk/",
+          "phonetic_uk": "/ˈpʌblɪk/",
+          "cn": "公众；公共的；公开的"
+        },
+        {
+          "word": "rough",
+          "pos": "adj,n,v,adv",
+          "phonetic_us": "/rʌf/",
+          "phonetic_uk": "/rʌf/",
+          "cn": "粗糙的；粗略的；粗暴地"
+        },
+        {
+          "word": "sad",
+          "pos": "adj",
+          "phonetic_us": "/sæd/",
+          "phonetic_uk": "/sæd/",
+          "cn": "悲伤的；令人难过的"
+        },
+        {
+          "word": "safe",
+          "pos": "adj,n",
+          "phonetic_us": "/seɪf/",
+          "phonetic_uk": "/seɪf/",
+          "cn": "安全的；保险箱"
+        },
+        {
+          "word": "secret",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈsiːkrət/",
+          "phonetic_uk": "/ˈsiːkrət/",
+          "cn": "秘密；机密；秘密的"
+        },
+        {
+          "word": "short",
+          "pos": "adj,adv,n,v",
+          "phonetic_us": "/ʃɔːrt/",
+          "phonetic_uk": "/ʃɔːt/",
+          "cn": "短的；矮的；简短地"
+        },
+        {
+          "word": "shut",
+          "pos": "adj,v,n",
+          "phonetic_us": "/ʃʌt/",
+          "phonetic_uk": "/ʃʌt/",
+          "cn": "关着的；关闭；闭合"
+        },
+        {
+          "word": "simple",
+          "pos": "adj,n",
+          "phonetic_us": "/ˈsɪmpl/",
+          "phonetic_uk": "/ˈsɪmpl/",
+          "cn": "简单的；朴素的；单纯的人"
+        },
+        {
+          "word": "slow",
+          "pos": "adj,adv,v",
+          "phonetic_us": "/sloʊ/",
+          "phonetic_uk": "/sləʊ/",
+          "cn": "慢的；迟钝的；减速"
+        },
+        {
+          "word": "small",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/smɔːl/",
+          "phonetic_uk": "/smɔːl/",
+          "cn": "小的；少的；小件物品"
+        },
+        {
+          "word": "soft",
+          "pos": "adj,adv,n",
+          "phonetic_us": "/sɔːft/",
+          "phonetic_uk": "/sɒft/",
+          "cn": "软的；柔和的；柔软地"
+        },
+        {
+          "word": "solid",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈsɑːlɪd/",
+          "phonetic_uk": "/ˈsɒlɪd/",
+          "cn": "固体；固体的；坚固的"
+        },
+        {
+          "word": "special",
+          "pos": "n,adj",
+          "phonetic_us": "/ˈspeʃl/",
+          "phonetic_uk": "/ˈspeʃl/",
+          "cn": "特别的东西；特别的；专门的"
+        },
+        {
+          "word": "strange",
+          "pos": "adj",
+          "phonetic_us": "/streɪndʒ/",
+          "phonetic_uk": "/streɪndʒ/",
+          "cn": "奇怪的；陌生的；外地的"
+        },
+        {
+          "word": "thin",
+          "pos": "adj,adv,v,n",
+          "phonetic_us": "/θɪn/",
+          "phonetic_uk": "/θɪn/",
+          "cn": "薄的；瘦的；稀的；变薄"
+        },
+        {
+          "word": "white",
+          "pos": "n,adj,v",
+          "phonetic_us": "/waɪt/",
+          "phonetic_uk": "/waɪt/",
+          "cn": "白色；白色的；变白"
+        },
+        {
+          "word": "wrong",
+          "pos": "adj,adv,n,v",
+          "phonetic_us": "/rɔːŋ/",
+          "phonetic_uk": "/rɒŋ/",
+          "cn": "错的；错误的；错误；冤枉"
+        }
+      ]
+    }
+  ]
+}

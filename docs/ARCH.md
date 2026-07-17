@@ -1,0 +1,171 @@
+# 系统架构
+
+## 1. 架构原则
+
+- **内容先于 AI**：已审核内容是主路径，AI 是候选内容和辅助解释的生产工具。
+- **本地优先、可迁移**：匿名用户可学习；注册后可将进度迁移到账号。
+- **异步处理重任务**：PDF 解析和 AI 内容加工不可阻塞上传请求。
+- **可追溯**：学习内容、题目、译文与 AI 结果都保留来源、版本和审核状态。
+- **最小化隐私暴露**：用户材料和模型调用仅在必要范围内处理。
+- **单人可维护**：不为假设中的规模拆分服务；MVP 只有静态应用，后端阶段也保持单机、单实例和一个代码仓库。
+- **静态优先**：MVP 不依赖 API、数据库或运行时 AI，内容与应用一起版本化发布。
+
+## 1.1 已确定的技术决策
+
+| 领域 | 选择 | 说明 |
+|---|---|---|
+| MVP 运行形态 | Vue 静态应用 + IndexedDB | 可免费部署，运行时不依赖 LLM 或服务端。 |
+| Web API（可选） | Hono + Node.js | 只有账号、同步或 PDF 需要时启用。 |
+| 数据库（可选） | PostgreSQL + Drizzle ORM | 启用后端时使用版本化迁移。 |
+| 校验 | Zod；后端阶段再加 Hono Zod Validator | IndexedDB、内容包、LLM 结构化输出和未来 API 共用 schema。 |
+| 认证 | Better Auth（后续阶段） | 采用 Drizzle Adapter 和 Cookie Session；MVP 先使用匿名本地模式。 |
+| 后台任务 | API 包中的独立命令 + PostgreSQL 任务表 | 不维护独立服务代码；仅在真实需要时再引入队列。 |
+| 离线能力 | PWA Service Worker | 首次成功加载后缓存应用外壳和已发布内容包。 |
+| 前端服务端状态（可选） | TanStack Query for Vue | 只有启用 API 后才加入，避免 MVP 的无效依赖。 |
+| 测试 | Vitest + Playwright | MVP 覆盖学习规则、内容 schema、离线缓存与浏览器主路径。 |
+
+匿名 MVP 的学习状态存储在 IndexedDB，公共内容随静态构建发布。内容与 `DailySession` 等模型先在单包 `src` 中定义；出现第二个真实运行单元后再抽取共享包。账号阶段才持久化到 PostgreSQL。详细规则见 [学习与复习规则](LEARNING-RULES.md)。
+
+## 2. 逻辑架构图
+
+```mermaid
+flowchart TB
+  subgraph Build["开发阶段 · 不随应用运行"]
+    Spec["850 词 + 场景规格 + Schema"]
+    Gen["离线生成与独立 AI 审核脚本"]
+    Check["Zod / 去重 / 覆盖率 / 题目校验"]
+    LLM["LLM API"]
+    Pack["版本化 JSON 内容包"]
+    Spec --> Gen
+    Gen --> LLM
+    LLM --> Gen
+    Gen --> Check
+    Check --> Pack
+  end
+
+  subgraph Client["静态 MVP · Vue 3 PWA"]
+    UI["学习页面"]
+    Store["Pinia 状态"]
+    Local[("IndexedDB 本地进度")]
+    Cache["Service Worker 缓存"]
+    TTS["浏览器朗读"]
+    Pack --> Cache
+    Cache --> UI
+    UI --> Store
+    Store --> Local
+    UI --> TTS
+  end
+
+  subgraph Online["后续可选在线能力"]
+    API["Hono / Node.js"]
+    Auth["Better Auth（账号阶段）\n与匿名迁移"]
+    DB[("PostgreSQL")]
+    PDF["PDF / 私有内容任务"]
+    API --> Auth
+    Auth --> DB
+    API --> PDF
+    PDF --> DB
+  end
+
+  UI -. "仅启用在线功能后" .-> API
+```
+
+## 3. 核心数据模型
+
+### 3.1 静态 MVP
+
+```mermaid
+erDiagram
+  CATEGORY ||--o{ WORD : contains
+  SENTENCE ||--o{ SENTENCE_WORD : maps
+  WORD ||--o{ SENTENCE_WORD : appears_in
+  DAILY_SESSION ||--o{ DAILY_ITEM : contains
+  SENTENCE ||--o{ DAILY_ITEM : scheduled_as
+  WORD ||--o{ WORD_PROGRESS : has_state
+  WORD ||--o{ REVIEW_LOG : reviewed
+```
+
+| 实体 | 关键字段 | 存储与说明 |
+|---|---|---|
+| `Word` | word、pos、phonetics、cn、category | 静态 JSON；850 词基础数据，保留导入版本。 |
+| `Sentence` | text、text_zh、level、source、rights、review_status | 静态 JSON；学习内容的最小单元。 |
+| `SentenceWord` | sentence_id、word_id、offset、is_target | 静态 JSON；解决一句多词关联。 |
+| `DailySession` | local_date、timezone、goal、status | IndexedDB；同日任务稳定。 |
+| `DailyItem` | session_id、sentence_id、mode、order、completed_at | IndexedDB；新学、复习、听辨或输出任务。 |
+| `WordProgress` | word、box、next_review、stats | IndexedDB；五盒复习状态。 |
+| `ReviewLog` | item、result、quality、created_at | IndexedDB；可审计的本地学习事件。 |
+
+### 3.2 后续在线扩展
+
+启用账号和 PDF 后才增加 `User`、`LearningProfile`、`Book` 与 `ProcessingJob`，并为学习记录增加服务端用户归属。MVP 不为这些实体创建数据库表。
+
+## 4. 关键流程
+
+### 4.1 创建每日任务
+
+```mermaid
+sequenceDiagram
+  participant U as 用户
+  participant W as Web
+  participant I as IndexedDB
+
+  U->>W: 打开“今日”
+  W->>I: 查询当日 DailySession
+  alt 已存在
+    I-->>W: 返回既有任务
+  else 不存在
+    W->>I: 读取到期复习与内容进度
+    W->>W: 稳定规则生成今日任务
+    W->>I: 写入 DailySession 与 DailyItem
+  end
+  W-->>U: 展示固定任务
+```
+
+### 4.2 PDF 内容管线（后续阶段）
+
+```mermaid
+sequenceDiagram
+  participant U as 用户
+  participant A as API
+  participant S as 私有存储
+  participant J as 任务执行器
+  participant L as LLM
+  participant D as 数据库
+
+  U->>A: 上传文字型英文 PDF
+  A->>S: 保存原文件
+  A->>D: 创建 Book 与 ProcessingJob
+  A-->>U: 返回处理中状态
+  J->>S: 读取文件并提取文本
+  J->>J: 清洗、拆句、过滤噪声
+  J->>L: 请求候选句、翻译、分级
+  L-->>J: 结构化候选内容
+  J->>J: 校验、去重、标记审核状态
+  J->>D: 保存 Sentence / SentenceWord
+  J->>D: 更新 Book 状态
+```
+
+## 5. 接口边界
+
+以下接口不属于 MVP，只是启用后端阶段的候选边界：
+
+- `GET /api/words`：词库与分类筛选；
+- `GET /api/content`：公开句子、对话或短读；
+- `GET /api/today`：获取或创建当日稳定任务；
+- `POST /api/learning/complete`：完成学习项；
+- `POST /api/reviews/rate`：提交复习评分；
+- `POST /api/quiz/generate`：生成或读取缓存题，必须有模板兜底；
+- `POST /api/auth/migrate-anonymous`：匿名进度迁移；
+- `POST /api/books`、`GET /api/books/:id`、`DELETE /api/books/:id`：后续个人材料流程。
+
+## 6. 安全与可靠性底线
+
+- 上传 API 做大小、页数、MIME、文件签名和速率限制。
+- 用户私有服务端写接口做认证、授权、schema 校验和审计日志；MVP 本地学习写入不经过 API。
+- MVP 的 AI 只由本地离线脚本调用，不向浏览器发布密钥或原始响应；若未来加入运行时 AI，只能在服务端执行并提供失败回退。
+- 删除用户材料时删除原始文件、衍生内容和任务记录。
+- 不在日志中记录原始 PDF、认证令牌、提示词密钥或完整敏感输入。
+
+## 7. 部署基线
+
+MVP 优先免费静态托管。若启用在线能力，演示和正式环境再采用单机 Docker Compose：Caddy、Web 静态文件、Hono API 与 PostgreSQL。详细方案见 [本地与免费部署](DEPLOYMENT.md)。
