@@ -23,7 +23,25 @@
     "pattern": "I'm + name / I'm from + place",
     "explanationZh": "用 I'm 加姓名介绍自己；用 I'm from 加地点说明自己来自哪里。"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "ai_reviewed",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-greeting-review-v1",
+    "checks": {
+      "grammar": "pass",
+      "naturalness": "pass",
+      "translation": "uncertain",
+      "difficulty": "uncertain",
+      "scenarioMatch": "pass",
+      "answerUniqueness": "fail"
+    },
+    "issues": [
+      "greeting-003 | severity=low | translation | 中文“今天是你第一天来这里吗？”可理解但略生硬；建议改为“今天是你来这里的第一天吗？”。",
+      "greeting-007 | severity=medium | difficulty | 当前标为 L0，但 MVP-CONTENT 将简单提问和地点表达归入 L1；建议改为 L1，或明确固定问句归入 L0 的客观标准。",
+      "greeting-comprehension-first-day | severity=low | translation | 中文题干沿用略生硬的句式；建议改为自然、等义的问法。",
+      "greeting-fill-from | severity=high | answerUniqueness | “Where are you ___?”除 from 外还可填 now、going、at 等；应增加明确语境或受限选项。"
+    ]
+  },
   "expressions": [
     {
       "id": "greeting-001",
