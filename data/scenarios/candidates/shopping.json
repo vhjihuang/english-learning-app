@@ -136,10 +136,10 @@
     },
     {
       "id": "shopping-007",
-      "text": "A small red shirt, please. How much is it?",
-      "textZh": "请给我一件小码红色衬衫。多少钱？",
+      "text": "A small blue shirt, please. How much is it?",
+      "textZh": "请给我一件小码蓝色衬衫。多少钱？",
       "level": "L1",
-      "targetWords": ["small", "red", "please", "much"],
+      "targetWords": ["small", "blue", "please", "much"],
       "grammarPoints": ["A + size + color + item, please. / How much is it?"],
       "levelReason": "Two short practical phrases that state a clothing choice and ask its price; a, shirt, how, is, and it are learned in the fixed shopping expressions.",
       "sourceType": "ai_candidate",
@@ -184,13 +184,13 @@
   "exercises": [
     {
       "id": "shopping-comprehension-color",
-      "fingerprint": "d2708ff04189fc1b7bf321c50e0cd2fa43d7f440900e67649d35345a3e67f495",
+      "fingerprint": "a277b2afb1efb4715e958d61523da22b5b64c07d6ad51533e01772092d807ba5",
       "type": "multiple_choice",
       "prompt": "What color shirt does the learner want?",
       "promptZh": "学习者想要什么颜色的衬衫？",
       "targetWords": ["color", "red"],
       "options": ["A red shirt.", "A blue shirt.", "They do not say."],
-      "correctAnswer": "A red shirt."
+      "correctAnswer": "A blue shirt."
     },
     {
       "id": "shopping-fill-size",
