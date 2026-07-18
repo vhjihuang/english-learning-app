@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "help-v1",
   "generatedAt": "2026-07-18T10:30:00.000Z",
-  "changeNote": "Initial AI-generated Alpha candidate awaiting independent review.",
+  "changeNote": "Initial Alpha content independently reviewed for local release.",
   "id": "help",
   "title": "Asking for help and repetition",
   "titleZh": "请求帮助",
@@ -26,7 +26,20 @@
     "pattern": "I do not understand. / Please say that again.",
     "explanationZh": "用 I do not understand 说明自己没听懂；用 Please say that again 礼貌地请求对方重复。understand 作为固定求助表达整体学习。"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-help-v1-review-v1",
+    "checks": {
+      "grammar": "pass",
+      "naturalness": "pass",
+      "translation": "pass",
+      "difficulty": "pass",
+      "scenarioMatch": "pass",
+      "answerUniqueness": "pass"
+    },
+    "issues": []
+  },
   "expressions": [
     {
       "id": "help-001",
@@ -43,7 +56,7 @@
         "promptVersion": "alpha-help-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -61,7 +74,7 @@
         "promptVersion": "alpha-help-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -79,7 +92,7 @@
         "promptVersion": "alpha-help-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -97,7 +110,7 @@
         "promptVersion": "alpha-help-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -115,7 +128,7 @@
         "promptVersion": "alpha-help-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -133,7 +146,7 @@
         "promptVersion": "alpha-help-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -151,7 +164,7 @@
         "promptVersion": "alpha-help-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -169,7 +182,7 @@
         "promptVersion": "alpha-help-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     }
   ],

@@ -123,15 +123,16 @@ function validScenario() {
 }
 
 describe("Alpha course schemas", () => {
-  it("registers the published dining and greeting content", () => {
-    expect(publishedScenarios.map(({ id }) => id)).toEqual(["dining", "greeting"]);
+  it("registers the published Alpha content", () => {
+    expect(publishedScenarios.map(({ id }) => id)).toEqual(["dining", "greeting", "help"]);
     expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
     expect(defaultScenario.id).toBe("dining");
-    expect(publishedExpressionById.size).toBe(16);
+    expect(publishedExpressionById.size).toBe(24);
   });
 
   it("selects a published scenario by ID and falls back to the default", () => {
     expect(scenarioById("greeting").id).toBe("greeting");
+    expect(scenarioById("help").id).toBe("help");
     expect(scenarioById("unknown")).toBe(defaultScenario);
   });
 
@@ -272,6 +273,31 @@ describe("Alpha course schemas", () => {
       true,
     );
     expect(publishedScenarios.map(({ id }) => id)).toContain("dining");
+  });
+
+  it("validates the independently reviewed help content", () => {
+    const wordLibrary = JSON.parse(
+      readFileSync("data/words/basic-english-850.json", "utf8"),
+    ) as { words: Array<{ id: string }> };
+    const candidate = JSON.parse(
+      readFileSync("data/scenarios/help.json", "utf8"),
+    ) as unknown;
+
+    const scenario = validateScenario(
+      candidate,
+      new Set(wordLibrary.words.map(({ id }) => id)),
+    );
+
+    expect(scenario.contentVersion).toBe("help-v1");
+    expect(scenario.reviewStatus).toBe("published");
+    expect(
+      Object.values(scenario.review?.checks ?? {}).every((verdict) => verdict === "pass"),
+    ).toBe(true);
+    expect(scenario.review?.issues).toEqual([]);
+    expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "published")).toBe(
+      true,
+    );
+    expect(publishedScenarios.map(({ id }) => id)).toContain("help");
   });
 
   it("ships static audio for every greeting expression and read-aloud sample", () => {
