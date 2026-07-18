@@ -15,7 +15,14 @@ import greetingData from "../data/scenarios/greeting.json";
 import type { Exercise, Scenario } from "./content/course.ts";
 import { answersMatch } from "./learning/answers.ts";
 import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
-import { createInitialReviewCards, ensureReviewCards } from "./learning/review-store.ts";
+import {
+  createInitialReviewCards,
+  ensureReviewCards,
+  listDueReviewCards,
+  recordReview,
+  type ReviewCard,
+} from "./learning/review-store.ts";
+import { localDateForInstant, type ReviewGrade } from "./learning/review.ts";
 
 const scenario = greetingData as unknown as Scenario;
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
@@ -34,12 +41,36 @@ const completedAt = ref<string>();
 const restoringProgress = ref(true);
 const progressMessage = ref("");
 const reviewMessage = ref("");
+const reviewQueueMessage = ref("");
+const dueReviewCards = ref<ReviewCard[]>([]);
+const reviewQueue = ref<Array<{ card: ReviewCard; retry: boolean }>>([]);
+const reviewIndex = ref(0);
+const reviewing = ref(false);
+const reviewRevealed = ref(false);
+const reviewSaving = ref(false);
 const ttsMessage = ref("");
 let activeAudio: HTMLAudioElement | undefined;
 
 const isIntro = computed(() => position.value === 0);
 const isDone = computed(() => position.value > totalItems);
 const isDialogue = computed(() => position.value === 1);
+const currentReview = computed(() => reviewQueue.value[reviewIndex.value]);
+const currentReviewExpression = computed(() =>
+  currentReview.value ? expressionById.get(currentReview.value.card.expressionId) : undefined,
+);
+const reviewFinished = computed(
+  () => reviewing.value && reviewIndex.value >= reviewQueue.value.length,
+);
+const reviewProgressLabel = computed(() =>
+  reviewFinished.value
+    ? "完成"
+    : `${Math.min(reviewIndex.value + 1, reviewQueue.value.length)} / ${reviewQueue.value.length}`,
+);
+const reviewProgressPercent = computed(() =>
+  reviewQueue.value.length === 0
+    ? 100
+    : Math.round((reviewIndex.value / reviewQueue.value.length) * 100),
+);
 const selectedExpression = computed(() =>
   selectedExpressionId.value ? expressionById.get(selectedExpressionId.value) : undefined,
 );
@@ -82,10 +113,15 @@ onMounted(async () => {
         exerciseIds.has(id),
       );
       completedAt.value = saved.completedAt;
-      if (saved.completedAt) void ensureScenarioReviewCards(saved.completedAt);
+      if (saved.completedAt) await ensureScenarioReviewCards(saved.completedAt);
     }
   } catch {
     progressMessage.value = "无法使用本地进度；本页仍可继续学习，刷新后可能丢失。";
+  }
+  try {
+    dueReviewCards.value = await listDueReviewCards(localDateForInstant(new Date()));
+  } catch {
+    reviewQueueMessage.value = "暂时无法读取今日复习；你仍可继续场景学习。";
   } finally {
     restoringProgress.value = false;
   }
@@ -125,6 +161,46 @@ async function ensureScenarioReviewCards(completedAt: string) {
   } catch {
     reviewMessage.value = "学习已完成，但复习安排暂未保存；稍后重新打开页面会再次尝试。";
   }
+}
+
+function startReview() {
+  reviewQueue.value = dueReviewCards.value
+    .filter(({ expressionId }) => expressionById.has(expressionId))
+    .map((card) => ({ card, retry: false }));
+  if (reviewQueue.value.length === 0) return;
+  reviewIndex.value = 0;
+  reviewRevealed.value = false;
+  reviewing.value = true;
+}
+
+async function gradeReview(grade: ReviewGrade) {
+  const item = currentReview.value;
+  if (!item || reviewSaving.value) return;
+  reviewSaving.value = true;
+  try {
+    const updatedCard = await recordReview(item.card.id, grade, new Date().toISOString());
+    dueReviewCards.value = dueReviewCards.value.filter(({ id }) => id !== item.card.id);
+    const remainingCards = reviewQueue.value.length - reviewIndex.value - 1;
+    if (grade === "again" && !item.retry && remainingCards >= 3) {
+      reviewQueue.value.splice(reviewIndex.value + 4, 0, {
+        card: updatedCard,
+        retry: true,
+      });
+    }
+    reviewIndex.value += 1;
+    reviewRevealed.value = false;
+    reviewQueueMessage.value = "";
+  } catch {
+    reviewQueueMessage.value = "复习结果暂未保存，请再试一次。";
+  } finally {
+    reviewSaving.value = false;
+  }
+}
+
+function finishReview() {
+  reviewing.value = false;
+  reviewQueue.value = [];
+  reviewIndex.value = 0;
 }
 
 function resetStepState() {
@@ -263,9 +339,9 @@ function choiceClasses(option: string) {
       </section>
 
       <template v-else>
-        <header v-if="!isIntro" class="mb-8 flex items-center gap-4" aria-label="学习进度">
+        <header v-if="reviewing || !isIntro" class="mb-8 flex items-center gap-4" aria-label="学习进度">
         <button
-          v-if="!isDone"
+          v-if="!reviewing && !isDone"
           class="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface transition hover:border-ink"
           type="button"
           aria-label="返回上一步"
@@ -275,13 +351,13 @@ function choiceClasses(option: string) {
         </button>
         <div class="flex-1">
           <div class="mb-2 flex items-center justify-between text-xs font-semibold text-muted">
-            <span>{{ scenario.titleZh }}</span>
-            <span>{{ progressLabel }}</span>
+            <span>{{ reviewing ? "今日复习" : scenario.titleZh }}</span>
+            <span>{{ reviewing ? reviewProgressLabel : progressLabel }}</span>
           </div>
           <div class="h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
             <div
               class="h-full rounded-full bg-accent transition-[width] duration-300"
-              :style="{ width: `${progressPercent}%` }"
+              :style="{ width: `${reviewing ? reviewProgressPercent : progressPercent}%` }"
             />
           </div>
         </div>
@@ -303,7 +379,88 @@ function choiceClasses(option: string) {
           {{ reviewMessage }}
         </p>
 
-        <Transition name="step" mode="out-in">
+        <p
+          v-if="reviewQueueMessage"
+          class="mb-6 rounded-2xl bg-error-soft px-4 py-3 text-sm leading-6 text-error"
+          role="status"
+        >
+          {{ reviewQueueMessage }}
+        </p>
+
+        <section v-if="reviewing" class="flex flex-1 flex-col justify-center py-8">
+          <template v-if="reviewFinished">
+            <div class="grid size-16 place-items-center rounded-full bg-success-soft text-success">
+              <CircleCheck :size="32" aria-hidden="true" />
+            </div>
+            <p class="eyebrow mt-8">今日复习完成</p>
+            <h1 class="mt-4 text-5xl leading-[1.05] font-semibold tracking-[-0.045em] sm:text-6xl">
+              到期表达已经处理完了。
+            </h1>
+            <p class="mt-6 max-w-lg text-lg leading-8 text-muted">
+              下一次复习日期已根据你的选择安排。
+            </p>
+            <button class="primary-button mt-10 sm:max-w-xs" type="button" @click="finishReview">
+              返回场景
+              <ArrowRight :size="19" aria-hidden="true" />
+            </button>
+          </template>
+
+          <template v-else-if="currentReviewExpression">
+            <p class="eyebrow">核心表达 · 第 {{ currentReview.card.box }} 盒</p>
+            <h1
+              class="sentence-type mt-6 text-4xl leading-tight sm:text-5xl"
+              lang="en"
+            >
+              {{ currentReviewExpression.text }}
+            </h1>
+            <p class="mt-5 text-sm leading-6 text-muted">
+              先回想它的意思，再查看中文。
+            </p>
+
+            <button
+              v-if="!reviewRevealed"
+              class="secondary-button mt-10 sm:max-w-xs"
+              type="button"
+              @click="reviewRevealed = true"
+            >
+              <Eye :size="18" aria-hidden="true" />
+              显示中文
+            </button>
+
+            <div v-else class="mt-10 border-y border-line py-7">
+              <p class="text-xl leading-8" lang="zh-CN">{{ currentReviewExpression.textZh }}</p>
+              <p class="mt-6 text-sm font-semibold text-muted">这次感觉如何？</p>
+              <div class="mt-4 grid gap-3 sm:grid-cols-3">
+                <button
+                  class="secondary-button"
+                  type="button"
+                  :disabled="reviewSaving"
+                  @click="gradeReview('again')"
+                >
+                  再练一次
+                </button>
+                <button
+                  class="secondary-button"
+                  type="button"
+                  :disabled="reviewSaving"
+                  @click="gradeReview('hard')"
+                >
+                  有点难
+                </button>
+                <button
+                  class="primary-button"
+                  type="button"
+                  :disabled="reviewSaving"
+                  @click="gradeReview('good')"
+                >
+                  记住了
+                </button>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <Transition v-else name="step" mode="out-in">
         <section v-if="isIntro" key="intro" class="flex flex-1 flex-col justify-between py-3">
           <div>
             <p class="eyebrow">Basic English · 场景 01</p>
@@ -341,7 +498,21 @@ function choiceClasses(option: string) {
               <CircleCheck :size="17" class="text-success" aria-hidden="true" />
               AI 辅助生成，六项独立审核通过
             </p>
-            <button class="primary-button sm:max-w-xs" type="button" @click="start">
+            <button
+              v-if="dueReviewCards.length"
+              class="primary-button mb-3 sm:max-w-xs"
+              type="button"
+              @click="startReview"
+            >
+              先复习 {{ dueReviewCards.length }} 张
+              <ArrowRight :size="19" aria-hidden="true" />
+            </button>
+            <button
+              :class="dueReviewCards.length ? 'secondary-button' : 'primary-button'"
+              class="sm:max-w-xs"
+              type="button"
+              @click="start"
+            >
               开始学习
               <ArrowRight :size="19" aria-hidden="true" />
             </button>
@@ -588,7 +759,21 @@ function choiceClasses(option: string) {
             <p class="text-sm font-semibold text-muted">本课核心句型</p>
             <p class="sentence-type mt-2 text-2xl" lang="en">{{ scenario.corePattern.pattern }}</p>
           </div>
-          <button class="primary-button mt-10 sm:max-w-xs" type="button" @click="restart">
+          <button
+            v-if="dueReviewCards.length"
+            class="primary-button mt-10 sm:max-w-xs"
+            type="button"
+            @click="startReview"
+          >
+            开始今日复习 · {{ dueReviewCards.length }} 张
+            <ArrowRight :size="19" aria-hidden="true" />
+          </button>
+          <button
+            :class="dueReviewCards.length ? 'secondary-button mt-3' : 'primary-button mt-10'"
+            class="sm:max-w-xs"
+            type="button"
+            @click="restart"
+          >
             <RotateCcw :size="18" aria-hidden="true" />
             重新学习
           </button>

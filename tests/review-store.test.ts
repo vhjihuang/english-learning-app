@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  applyReviewGrade,
   createInitialReviewCards,
   listDueReviewCards,
   reviewCardSchema,
@@ -34,6 +35,43 @@ describe("review card storage model", () => {
 
     expect(() => reviewCardSchema.parse({ ...card, nextReviewDate: "2026-02-30" })).toThrow();
     expect(() => reviewCardSchema.parse({ ...card, box: 6 })).toThrow();
+  });
+
+  it("updates the card and creates an auditable review log", () => {
+    const [card] = createInitialReviewCards({
+      scenarioId: "greeting",
+      contentVersion: "greeting-v2",
+      expressionIds: ["hello"],
+      completedAt: "2026-07-18T05:00:00.000Z",
+    });
+    const review = applyReviewGrade(card, "good", "2026-07-19T05:00:00.000Z");
+
+    expect(review.card).toMatchObject({
+      box: 2,
+      nextReviewDate: "2026-07-22",
+      lastReviewedAt: "2026-07-19T05:00:00.000Z",
+    });
+    expect(review.log).toMatchObject({
+      reviewCardId: "greeting:hello",
+      grade: "good",
+      previousBox: 1,
+      nextBox: 2,
+      previousNextReviewDate: "2026-07-19",
+      nextReviewDate: "2026-07-22",
+    });
+  });
+
+  it("rejects a review older than the saved card state", () => {
+    const [card] = createInitialReviewCards({
+      scenarioId: "greeting",
+      contentVersion: "greeting-v2",
+      expressionIds: ["hello"],
+      completedAt: "2026-07-18T05:00:00.000Z",
+    });
+
+    expect(() => applyReviewGrade(card, "good", card.lastReviewedAt)).toThrow(
+      "Review time must be newer",
+    );
   });
 
   it("fails clearly when IndexedDB is unavailable", async () => {

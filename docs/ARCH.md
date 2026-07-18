@@ -101,7 +101,7 @@ erDiagram
 | `DailySession` | local_date、timezone、goal、status | IndexedDB；同日任务稳定。 |
 | `DailyItem` | session_id、sentence_id、mode、order、completed_at | IndexedDB；新学、复习、听辨或输出任务。 |
 | `ReviewCard` | scenario_id、expression_id、content_version、box、next_review_date、last_reviewed_at | IndexedDB；完成场景时按表达幂等创建，保存五盒状态和当地到期日期。 |
-| `ReviewLog` | review_card_id、grade、reviewed_at、previous_box、next_box | IndexedDB；可审计的评分与盒子变化事件。 |
+| `ReviewLog` | review_card_id、grade、reviewed_at、previous_box、next_box、previous_next_review_date、next_review_date | IndexedDB；与复习卡在同一事务写入，保留可审计的评分与调度变化。 |
 
 ### 3.2 后续在线扩展
 
