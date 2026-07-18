@@ -1,8 +1,11 @@
 import { z } from "zod";
 
-const DATABASE_NAME = "english-learning-app";
-const DATABASE_VERSION = 1;
-const STORE_NAME = "scenario-progress";
+import {
+  openDatabase,
+  requestResult,
+  SCENARIO_PROGRESS_STORE,
+  transactionComplete,
+} from "./database.ts";
 
 export const scenarioProgressSchema = z
   .object({
@@ -25,37 +28,8 @@ export const scenarioProgressSchema = z
 
 export type ScenarioProgress = z.infer<typeof scenarioProgressSchema>;
 
-let databasePromise: Promise<IDBDatabase> | undefined;
-
 function progressKey(scenarioId: string, contentVersion: string) {
   return `${scenarioId}:${contentVersion}`;
-}
-
-function openDatabase(): Promise<IDBDatabase> {
-  if (!("indexedDB" in globalThis)) {
-    return Promise.reject(new Error("IndexedDB is unavailable"));
-  }
-
-  databasePromise ??= new Promise((resolve, reject) => {
-    const request = indexedDB.open(DATABASE_NAME, DATABASE_VERSION);
-    request.onupgradeneeded = () => {
-      if (!request.result.objectStoreNames.contains(STORE_NAME)) {
-        request.result.createObjectStore(STORE_NAME, { keyPath: "key" });
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error("Could not open IndexedDB"));
-    request.onblocked = () => reject(new Error("IndexedDB upgrade is blocked"));
-  });
-
-  return databasePromise;
-}
-
-function requestResult<T>(request: IDBRequest<T>): Promise<T> {
-  return new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error ?? new Error("IndexedDB request failed"));
-  });
 }
 
 export async function loadScenarioProgress(
@@ -64,8 +38,8 @@ export async function loadScenarioProgress(
 ): Promise<ScenarioProgress | undefined> {
   const database = await openDatabase();
   const request = database
-    .transaction(STORE_NAME, "readonly")
-    .objectStore(STORE_NAME)
+    .transaction(SCENARIO_PROGRESS_STORE, "readonly")
+    .objectStore(SCENARIO_PROGRESS_STORE)
     .get(progressKey(scenarioId, contentVersion));
   const stored = await requestResult<unknown>(request);
   return stored === undefined ? undefined : scenarioProgressSchema.parse(stored);
@@ -74,17 +48,10 @@ export async function loadScenarioProgress(
 export async function saveScenarioProgress(progress: ScenarioProgress): Promise<void> {
   const validated = scenarioProgressSchema.parse(progress);
   const database = await openDatabase();
-
-  await new Promise<void>((resolve, reject) => {
-    const transaction = database.transaction(STORE_NAME, "readwrite");
-    transaction.objectStore(STORE_NAME).put({
-      ...validated,
-      key: progressKey(validated.scenarioId, validated.contentVersion),
-    });
-    transaction.oncomplete = () => resolve();
-    transaction.onerror = () =>
-      reject(transaction.error ?? new Error("Could not save learning progress"));
-    transaction.onabort = () =>
-      reject(transaction.error ?? new Error("Learning progress save was aborted"));
+  const transaction = database.transaction(SCENARIO_PROGRESS_STORE, "readwrite");
+  transaction.objectStore(SCENARIO_PROGRESS_STORE).put({
+    ...validated,
+    key: progressKey(validated.scenarioId, validated.contentVersion),
   });
+  await transactionComplete(transaction);
 }

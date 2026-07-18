@@ -15,6 +15,7 @@ import greetingData from "../data/scenarios/greeting.json";
 import type { Exercise, Scenario } from "./content/course.ts";
 import { answersMatch } from "./learning/answers.ts";
 import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
+import { createInitialReviewCards, ensureReviewCards } from "./learning/review-store.ts";
 
 const scenario = greetingData as unknown as Scenario;
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
@@ -32,6 +33,7 @@ const completedExerciseIds = ref<string[]>([]);
 const completedAt = ref<string>();
 const restoringProgress = ref(true);
 const progressMessage = ref("");
+const reviewMessage = ref("");
 const ttsMessage = ref("");
 let activeAudio: HTMLAudioElement | undefined;
 
@@ -80,6 +82,7 @@ onMounted(async () => {
         exerciseIds.has(id),
       );
       completedAt.value = saved.completedAt;
+      if (saved.completedAt) void ensureScenarioReviewCards(saved.completedAt);
     }
   } catch {
     progressMessage.value = "无法使用本地进度；本页仍可继续学习，刷新后可能丢失。";
@@ -108,6 +111,22 @@ async function persistProgress() {
   }
 }
 
+async function ensureScenarioReviewCards(completedAt: string) {
+  try {
+    await ensureReviewCards(
+      createInitialReviewCards({
+        scenarioId: scenario.id,
+        contentVersion: scenario.contentVersion,
+        expressionIds: scenario.expressions.map(({ id }) => id),
+        completedAt,
+      }),
+    );
+    reviewMessage.value = "";
+  } catch {
+    reviewMessage.value = "学习已完成，但复习安排暂未保存；稍后重新打开页面会再次尝试。";
+  }
+}
+
 function resetStepState() {
   stopPlayback();
   selectedExpressionId.value = undefined;
@@ -131,6 +150,7 @@ function advance() {
   }
   if (exerciseNumber.value === scenario.exercises.length) {
     completedAt.value ??= new Date().toISOString();
+    void ensureScenarioReviewCards(completedAt.value);
   }
   resetStepState();
   position.value += 1;
@@ -273,6 +293,14 @@ function choiceClasses(option: string) {
           role="status"
         >
           {{ progressMessage }}
+        </p>
+
+        <p
+          v-if="reviewMessage"
+          class="mb-6 rounded-2xl bg-error-soft px-4 py-3 text-sm leading-6 text-error"
+          role="status"
+        >
+          {{ reviewMessage }}
         </p>
 
         <Transition name="step" mode="out-in">
