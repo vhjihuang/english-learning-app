@@ -323,6 +323,23 @@ describe("Alpha course schemas", () => {
     expect(publishedScenarios.map(({ id }) => id)).toContain("directions");
   });
 
+  it("validates the travel candidate without publishing it", () => {
+    const wordLibrary = JSON.parse(
+      readFileSync("data/words/basic-english-850.json", "utf8"),
+    ) as { words: Array<{ id: string }> };
+    const candidate = JSON.parse(
+      readFileSync("data/scenarios/candidates/travel.json", "utf8"),
+    ) as unknown;
+    const scenario = validateScenario(
+      candidate,
+      new Set(wordLibrary.words.map(({ id }) => id)),
+    );
+
+    expect(scenario.contentVersion).toBe("travel-v1");
+    expect(scenario.reviewStatus).toBe("draft");
+    expect(publishedScenarios.map(({ id }) => id)).not.toContain("travel");
+  });
+
   it("validates the independently reviewed dining content", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
