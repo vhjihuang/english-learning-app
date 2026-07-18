@@ -14,15 +14,14 @@
     "blue",
     "size",
     "small",
-    "red",
-    "color",
+    "good",
     "please",
     "much",
     "price"
   ],
   "corePattern": {
-    "pattern": "Do you have + item in + color? / What color + items do you have?",
-    "explanationZh": "用 Do you have 加商品和 in 加颜色询问是否有某种颜色的商品；用 What color 加商品复数 do you have? 询问有哪些颜色可选。do、you、in、what 和 shirts 在本场景中作为固定购物表达整体学习。ten 和 dollars 仅作为可识别、可跟读的价格标签，不作为本课目标词。"
+    "pattern": "Do you have + item in + color? / What size is it? / How much is it?",
+    "explanationZh": "用 Do you have 加商品和 in 加颜色询问是否有某种颜色的商品；用 What size is it? 询问尺码；用 How much is it? 询问价格。do、you、in、what、is、it、how 和 shirt 在本场景中作为固定购物表达整体学习。ten 和 dollars 仅作为可识别、可跟读的价格标签，不作为本课目标词。"
   },
   "reviewStatus": "draft",
   "expressions": [
@@ -46,12 +45,12 @@
     },
     {
       "id": "shopping-002",
-      "text": "Yes. This shirt is blue.",
-      "textZh": "有。这款衬衫是蓝色的。",
+      "text": "Yes. We have it in blue.",
+      "textZh": "有。我们有蓝色的。",
       "level": "L0",
-      "targetWords": ["this", "blue"],
-      "grammarPoints": ["This + item is + color."],
-      "levelReason": "Two short linked sentences that identify one concrete item and its color; shirt and is are learned in the fixed description pattern.",
+      "targetWords": ["have", "blue"],
+      "grammarPoints": ["We have it in + color."],
+      "levelReason": "Two short linked sentences that directly confirm a color is available; we, it, and in are learned in the fixed shop response.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-shopping-candidate-v1",
       "generation": {
@@ -82,12 +81,12 @@
     },
     {
       "id": "shopping-004",
-      "text": "It is small.",
+      "text": "It is a small.",
       "textZh": "它是小码。",
       "level": "L0",
       "targetWords": ["small"],
-      "grammarPoints": ["It is + size."],
-      "levelReason": "A three-word answer that gives the requested clothing size; it and is are learned in the fixed answer pattern.",
+      "grammarPoints": ["It is a + size."],
+      "levelReason": "A short answer that gives the requested clothing size; it, is, and a are learned in the fixed answer pattern.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-shopping-candidate-v1",
       "generation": {
@@ -100,12 +99,12 @@
     },
     {
       "id": "shopping-005",
-      "text": "What color shirts do you have?",
-      "textZh": "你们有哪些颜色的衬衫？",
+      "text": "Good. I want this shirt, please.",
+      "textZh": "好的，请给我这件衬衫。",
       "level": "L1",
-      "targetWords": ["color", "have"],
-      "grammarPoints": ["What color + item do you have?"],
-      "levelReason": "A short stock question about the available colors of one concrete product; what, do, you, and shirts are learned in the fixed shopping pattern.",
+      "targetWords": ["good", "this", "please"],
+      "grammarPoints": ["I want this + item, please."],
+      "levelReason": "Two short linked sentences that select the confirmed item politely; I, want, and shirt are learned in the fixed shopping request.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-shopping-candidate-v1",
       "generation": {
@@ -118,12 +117,12 @@
     },
     {
       "id": "shopping-006",
-      "text": "We have red and blue shirts.",
-      "textZh": "我们有红色和蓝色的衬衫。",
+      "text": "How much is it?",
+      "textZh": "多少钱？",
       "level": "L1",
-      "targetWords": ["have", "red", "blue"],
-      "grammarPoints": ["We have + color + and + color + item."],
-      "levelReason": "A short stock statement naming two available colors; we, and, and shirts are learned in the fixed shop response.",
+      "targetWords": ["much"],
+      "grammarPoints": ["How much is it?"],
+      "levelReason": "A four-word fixed price question about the selected item; how, is, and it are learned as part of the whole expression.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-shopping-candidate-v1",
       "generation": {
@@ -136,12 +135,12 @@
     },
     {
       "id": "shopping-007",
-      "text": "A small blue shirt, please. How much is it?",
-      "textZh": "请给我一件小码蓝色衬衫。多少钱？",
+      "text": "The price is ten dollars.",
+      "textZh": "价格是十美元。",
       "level": "L1",
-      "targetWords": ["small", "blue", "please", "much"],
-      "grammarPoints": ["A + size + color + item, please. / How much is it?"],
-      "levelReason": "Two short practical phrases that state a clothing choice and ask its price; a, shirt, how, is, and it are learned in the fixed shopping expressions.",
+      "targetWords": ["price"],
+      "grammarPoints": ["The price is + amount."],
+      "levelReason": "A short price statement with one concrete noun; ten and dollars are fixed price labels, not target words.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-shopping-candidate-v1",
       "generation": {
@@ -154,12 +153,12 @@
     },
     {
       "id": "shopping-008",
-      "text": "The price is ten dollars.",
-      "textZh": "价格是十美元。",
-      "level": "L1",
-      "targetWords": ["price"],
-      "grammarPoints": ["The price is + amount."],
-      "levelReason": "A short price statement with one concrete noun; ten and dollars are fixed price labels, not target words.",
+      "text": "Thank you.",
+      "textZh": "谢谢。",
+      "level": "L0",
+      "targetWords": [],
+      "grammarPoints": ["Thank you."],
+      "levelReason": "A short fixed closing after receiving the price information.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-shopping-candidate-v1",
       "generation": {
@@ -183,14 +182,14 @@
   ],
   "exercises": [
     {
-      "id": "shopping-comprehension-color",
-      "fingerprint": "a277b2afb1efb4715e958d61523da22b5b64c07d6ad51533e01772092d807ba5",
+      "id": "shopping-comprehension-blue",
+      "fingerprint": "812fa07e89ccd3543eb4e339dd4f07486ff790eb4f004725c74787ee9abae4aa",
       "type": "multiple_choice",
-      "prompt": "What color shirt does the learner want?",
-      "promptZh": "学习者想要什么颜色的衬衫？",
-      "targetWords": ["color", "red"],
-      "options": ["A red shirt.", "A blue shirt.", "They do not say."],
-      "correctAnswer": "A blue shirt."
+      "prompt": "Does the shop have the shirt in blue?",
+      "promptZh": "商店有这件蓝色衬衫吗？",
+      "targetWords": ["blue"],
+      "options": ["Yes.", "No.", "The dialogue does not say."],
+      "correctAnswer": "Yes."
     },
     {
       "id": "shopping-fill-size",
@@ -214,13 +213,13 @@
     },
     {
       "id": "shopping-response-red",
-      "fingerprint": "03a6166dbee53a17af615b849f20d4905a9dd8d4bd43c0e2f9e741e1e303941c",
+      "fingerprint": "8c45ed27980cdf8b8e6de3a299faec0bccf2f061250be489794a3527a4505cd9",
       "type": "output",
       "mode": "situational_response",
-      "prompt": "You want to know the colors of the shirts. Ask the shop.",
-      "promptZh": "你想知道衬衫有哪些颜色。请询问商店。",
-      "targetWords": ["color", "have"],
-      "sampleAnswer": "What color shirts do you have?"
+      "prompt": "You want a blue shirt. Ask the shop if it has one.",
+      "promptZh": "你想要一件蓝色衬衫。请询问商店是否有。",
+      "targetWords": ["have", "this", "blue"],
+      "sampleAnswer": "Do you have this shirt in blue?"
     }
   ]
 }
