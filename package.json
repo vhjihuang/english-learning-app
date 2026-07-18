@@ -8,18 +8,28 @@
     "node": ">=22.6"
   },
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "content:build": "node --experimental-strip-types scripts/build-words.ts",
     "content:check": "node --experimental-strip-types scripts/build-words.ts --check",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && vue-tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
-    "check": "node --experimental-strip-types scripts/build-words.ts --check && tsc --noEmit && vitest run"
+    "check": "node --experimental-strip-types scripts/build-words.ts --check && pnpm typecheck && vitest run && vite build"
   },
   "dependencies": {
+    "@lucide/vue": "^1.24.0",
+    "vue": "^3.5.40",
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.1.1",
-    "typescript": "^7.0.2",
-    "vitest": "^4.1.10"
+    "@vitejs/plugin-vue": "^6.0.8",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10",
+    "vue-tsc": "^3.3.7"
   }
 }
