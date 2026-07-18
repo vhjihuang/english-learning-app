@@ -3,6 +3,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { validateScenario } from "../src/content/course.ts";
+import {
+  defaultScenario,
+  publishedExpressionById,
+  publishedScenarios,
+} from "../src/content/scenarios.ts";
 
 const knownWordIds = new Set([
   "be",
@@ -117,6 +122,13 @@ function validScenario() {
 }
 
 describe("Alpha course schemas", () => {
+  it("registers only the published greeting content", () => {
+    expect(publishedScenarios.map(({ id }) => id)).toEqual(["greeting"]);
+    expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
+    expect(defaultScenario.id).toBe("greeting");
+    expect(publishedExpressionById.size).toBe(8);
+  });
+
   it("accepts a complete reviewed scenario", () => {
     const scenario = validateScenario(validScenario(), knownWordIds);
 

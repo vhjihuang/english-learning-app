@@ -11,8 +11,8 @@ import {
 } from "@lucide/vue";
 import { computed, onMounted, ref, watch } from "vue";
 
-import greetingData from "../data/scenarios/greeting.json";
-import type { Exercise, Scenario } from "./content/course.ts";
+import type { Exercise } from "./content/course.ts";
+import { defaultScenario, publishedExpressionById } from "./content/scenarios.ts";
 import { answersMatch } from "./learning/answers.ts";
 import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
 import {
@@ -24,7 +24,7 @@ import {
 } from "./learning/review-store.ts";
 import { localDateForInstant, type ReviewGrade } from "./learning/review.ts";
 
-const scenario = greetingData as unknown as Scenario;
+const scenario = defaultScenario;
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
 const totalItems = 1 + scenario.exercises.length;
 const targetWordsLabel = scenario.targetWords.map((word) => (word === "i" ? "I" : word)).join(" · ");
@@ -56,7 +56,9 @@ const isDone = computed(() => position.value > totalItems);
 const isDialogue = computed(() => position.value === 1);
 const currentReview = computed(() => reviewQueue.value[reviewIndex.value]);
 const currentReviewExpression = computed(() =>
-  currentReview.value ? expressionById.get(currentReview.value.card.expressionId) : undefined,
+  currentReview.value
+    ? publishedExpressionById.get(currentReview.value.card.expressionId)
+    : undefined,
 );
 const reviewFinished = computed(
   () => reviewing.value && reviewIndex.value >= reviewQueue.value.length,
@@ -165,7 +167,7 @@ async function ensureScenarioReviewCards(completedAt: string) {
 
 function startReview() {
   reviewQueue.value = dueReviewCards.value
-    .filter(({ expressionId }) => expressionById.has(expressionId))
+    .filter(({ expressionId }) => publishedExpressionById.has(expressionId))
     .map((card) => ({ card, retry: false }));
   if (reviewQueue.value.length === 0) return;
   reviewIndex.value = 0;
