@@ -124,14 +124,15 @@ function validScenario() {
 
 describe("Alpha course schemas", () => {
   it("registers the published Alpha content", () => {
-    expect(publishedScenarios.map(({ id }) => id)).toEqual(["dining", "greeting", "help"]);
+    expect(publishedScenarios.map(({ id }) => id)).toEqual(["dining", "greeting", "time", "help"]);
     expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
     expect(defaultScenario.id).toBe("dining");
-    expect(publishedExpressionById.size).toBe(24);
+    expect(publishedExpressionById.size).toBe(32);
   });
 
   it("selects a published scenario by ID and falls back to the default", () => {
     expect(scenarioById("greeting").id).toBe("greeting");
+    expect(scenarioById("time").id).toBe("time");
     expect(scenarioById("help").id).toBe("help");
     expect(scenarioById("unknown")).toBe(defaultScenario);
   });
@@ -300,12 +301,12 @@ describe("Alpha course schemas", () => {
     expect(publishedScenarios.map(({ id }) => id)).toContain("help");
   });
 
-  it("validates the time candidate without publishing it", () => {
+  it("validates the independently reviewed time content", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
     ) as { words: Array<{ id: string }> };
     const candidate = JSON.parse(
-      readFileSync("data/scenarios/candidates/time.json", "utf8"),
+      readFileSync("data/scenarios/time.json", "utf8"),
     ) as unknown;
 
     const scenario = validateScenario(
@@ -314,10 +315,15 @@ describe("Alpha course schemas", () => {
     );
 
     expect(scenario.contentVersion).toBe("time-v1");
-    expect(scenario.reviewStatus).toBe("draft");
-    expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "draft")).toBe(
+    expect(scenario.reviewStatus).toBe("published");
+    expect(
+      Object.values(scenario.review?.checks ?? {}).every((verdict) => verdict === "pass"),
+    ).toBe(true);
+    expect(scenario.review?.issues).toEqual([]);
+    expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "published")).toBe(
       true,
     );
+    expect(publishedScenarios.map(({ id }) => id)).toContain("time");
   });
 
   it("ships static audio for every greeting expression and read-aloud sample", () => {

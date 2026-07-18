@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "time-v1",
   "generatedAt": "2026-07-19T18:00:00.000+08:00",
-  "changeNote": "Clarified fixed clock-time labels and made the place fill-in answer unambiguous before independent re-review.",
+  "changeNote": "Initial MVP content independently reviewed for local release.",
   "id": "time",
   "title": "Time and plans",
   "titleZh": "时间与日程",
@@ -23,7 +23,20 @@
     "pattern": "Can you come at + time? / We can meet at + place.",
     "explanationZh": "用 Can you come at 加时间询问对方能否在某时到；用 We can meet at 加地点约定见面地点。can 和 meet 在本场景中作为固定安排表达整体学习。nine 和 o'clock 仅作为可识别、可跟读的固定时间标签，不作为本课目标词。"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-time-v1-review-v2",
+    "checks": {
+      "grammar": "pass",
+      "naturalness": "pass",
+      "translation": "pass",
+      "difficulty": "pass",
+      "scenarioMatch": "pass",
+      "answerUniqueness": "pass"
+    },
+    "issues": []
+  },
   "expressions": [
     {
       "id": "time-001",
@@ -40,7 +53,7 @@
         "promptVersion": "mvp-time-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -58,7 +71,7 @@
         "promptVersion": "mvp-time-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -76,7 +89,7 @@
         "promptVersion": "mvp-time-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -94,7 +107,7 @@
         "promptVersion": "mvp-time-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -112,7 +125,7 @@
         "promptVersion": "mvp-time-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -130,7 +143,7 @@
         "promptVersion": "mvp-time-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -148,7 +161,7 @@
         "promptVersion": "mvp-time-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -166,7 +179,7 @@
         "promptVersion": "mvp-time-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     }
   ],
