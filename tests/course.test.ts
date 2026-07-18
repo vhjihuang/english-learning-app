@@ -131,11 +131,12 @@ describe("Alpha course schemas", () => {
       "time",
       "price",
       "shopping",
+      "travel",
       "help",
     ]);
     expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
     expect(defaultScenario.id).toBe("dining");
-    expect(publishedExpressionById.size).toBe(56);
+    expect(publishedExpressionById.size).toBe(64);
   });
 
   it("selects a published scenario by ID and falls back to the default", () => {
@@ -144,6 +145,7 @@ describe("Alpha course schemas", () => {
     expect(scenarioById("time").id).toBe("time");
     expect(scenarioById("price").id).toBe("price");
     expect(scenarioById("shopping").id).toBe("shopping");
+    expect(scenarioById("travel").id).toBe("travel");
     expect(scenarioById("help").id).toBe("help");
     expect(scenarioById("unknown")).toBe(defaultScenario);
   });
@@ -323,12 +325,12 @@ describe("Alpha course schemas", () => {
     expect(publishedScenarios.map(({ id }) => id)).toContain("directions");
   });
 
-  it("validates the travel candidate without publishing it", () => {
+  it("validates the independently reviewed travel content", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
     ) as { words: Array<{ id: string }> };
     const candidate = JSON.parse(
-      readFileSync("data/scenarios/candidates/travel.json", "utf8"),
+      readFileSync("data/scenarios/travel.json", "utf8"),
     ) as unknown;
     const scenario = validateScenario(
       candidate,
@@ -336,8 +338,9 @@ describe("Alpha course schemas", () => {
     );
 
     expect(scenario.contentVersion).toBe("travel-v1");
-    expect(scenario.reviewStatus).toBe("draft");
-    expect(publishedScenarios.map(({ id }) => id)).not.toContain("travel");
+    expect(scenario.reviewStatus).toBe("published");
+    expect(scenario.review?.issues).toEqual([]);
+    expect(publishedScenarios.map(({ id }) => id)).toContain("travel");
   });
 
   it("validates the independently reviewed dining content", () => {

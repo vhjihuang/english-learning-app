@@ -5,6 +5,7 @@ import helpData from "../../data/scenarios/help.json" with { type: "json" };
 import priceData from "../../data/scenarios/price.json" with { type: "json" };
 import shoppingData from "../../data/scenarios/shopping.json" with { type: "json" };
 import timeData from "../../data/scenarios/time.json" with { type: "json" };
+import travelData from "../../data/scenarios/travel.json" with { type: "json" };
 
 import type { Scenario } from "./course.ts";
 
@@ -15,6 +16,7 @@ export const publishedScenarios = [
   timeData,
   priceData,
   shoppingData,
+  travelData,
   helpData,
 ] as unknown as Scenario[];
 export const defaultScenario = publishedScenarios[0];
