@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "shopping-v1",
   "generatedAt": "2026-07-20T09:00:00.000+08:00",
-  "changeNote": "Initial MVP candidate for independent review.",
+  "changeNote": "Initial MVP content independently reviewed for local release.",
   "id": "shopping",
   "title": "Shopping for clothes",
   "titleZh": "购买衣物",
@@ -23,7 +23,20 @@
     "pattern": "Do you have + item in + color? / What size is it? / How much is it?",
     "explanationZh": "用 Do you have 加商品和 in 加颜色询问是否有某种颜色的商品；用 What size is it? 询问尺码；用 How much is it? 询问价格。do、you、in、what、is、it、how 和 shirt 在本场景中作为固定购物表达整体学习。ten 和 dollars 仅作为可识别、可跟读的价格标签，不作为本课目标词。"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-shopping-v1-review-v4",
+    "checks": {
+      "grammar": "pass",
+      "naturalness": "pass",
+      "translation": "pass",
+      "difficulty": "pass",
+      "scenarioMatch": "pass",
+      "answerUniqueness": "pass"
+    },
+    "issues": []
+  },
   "expressions": [
     {
       "id": "shopping-001",
@@ -40,7 +53,7 @@
         "promptVersion": "mvp-shopping-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -58,7 +71,7 @@
         "promptVersion": "mvp-shopping-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -76,7 +89,7 @@
         "promptVersion": "mvp-shopping-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -94,7 +107,7 @@
         "promptVersion": "mvp-shopping-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -112,7 +125,7 @@
         "promptVersion": "mvp-shopping-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -130,7 +143,7 @@
         "promptVersion": "mvp-shopping-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -148,7 +161,7 @@
         "promptVersion": "mvp-shopping-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -166,7 +179,7 @@
         "promptVersion": "mvp-shopping-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     }
   ],
