@@ -124,15 +124,22 @@ function validScenario() {
 
 describe("Alpha course schemas", () => {
   it("registers the published Alpha content", () => {
-    expect(publishedScenarios.map(({ id }) => id)).toEqual(["dining", "greeting", "time", "help"]);
+    expect(publishedScenarios.map(({ id }) => id)).toEqual([
+      "dining",
+      "greeting",
+      "time",
+      "price",
+      "help",
+    ]);
     expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
     expect(defaultScenario.id).toBe("dining");
-    expect(publishedExpressionById.size).toBe(32);
+    expect(publishedExpressionById.size).toBe(40);
   });
 
   it("selects a published scenario by ID and falls back to the default", () => {
     expect(scenarioById("greeting").id).toBe("greeting");
     expect(scenarioById("time").id).toBe("time");
+    expect(scenarioById("price").id).toBe("price");
     expect(scenarioById("help").id).toBe("help");
     expect(scenarioById("unknown")).toBe(defaultScenario);
   });
@@ -251,12 +258,12 @@ describe("Alpha course schemas", () => {
     );
   });
 
-  it("validates the price candidate without publishing it", () => {
+  it("validates the independently reviewed price content", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
     ) as { words: Array<{ id: string }> };
     const candidate = JSON.parse(
-      readFileSync("data/scenarios/candidates/price.json", "utf8"),
+      readFileSync("data/scenarios/price.json", "utf8"),
     ) as unknown;
 
     const scenario = validateScenario(
@@ -265,8 +272,15 @@ describe("Alpha course schemas", () => {
     );
 
     expect(scenario.contentVersion).toBe("price-v1");
-    expect(scenario.reviewStatus).toBe("draft");
-    expect(publishedScenarios.map(({ id }) => id)).not.toContain("price");
+    expect(scenario.reviewStatus).toBe("published");
+    expect(
+      Object.values(scenario.review?.checks ?? {}).every((verdict) => verdict === "pass"),
+    ).toBe(true);
+    expect(scenario.review?.issues).toEqual([]);
+    expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "published")).toBe(
+      true,
+    );
+    expect(publishedScenarios.map(({ id }) => id)).toContain("price");
   });
 
   it("validates the independently reviewed dining content", () => {
