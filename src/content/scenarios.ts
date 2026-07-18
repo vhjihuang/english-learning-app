@@ -1,4 +1,5 @@
 import diningData from "../../data/scenarios/dining.json" with { type: "json" };
+import directionsData from "../../data/scenarios/directions.json" with { type: "json" };
 import greetingData from "../../data/scenarios/greeting.json" with { type: "json" };
 import helpData from "../../data/scenarios/help.json" with { type: "json" };
 import priceData from "../../data/scenarios/price.json" with { type: "json" };
@@ -9,6 +10,7 @@ import type { Scenario } from "./course.ts";
 
 export const publishedScenarios = [
   diningData,
+  directionsData,
   greetingData,
   timeData,
   priceData,

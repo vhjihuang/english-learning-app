@@ -126,6 +126,7 @@ describe("Alpha course schemas", () => {
   it("registers the published Alpha content", () => {
     expect(publishedScenarios.map(({ id }) => id)).toEqual([
       "dining",
+      "directions",
       "greeting",
       "time",
       "price",
@@ -134,11 +135,12 @@ describe("Alpha course schemas", () => {
     ]);
     expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
     expect(defaultScenario.id).toBe("dining");
-    expect(publishedExpressionById.size).toBe(48);
+    expect(publishedExpressionById.size).toBe(56);
   });
 
   it("selects a published scenario by ID and falls back to the default", () => {
     expect(scenarioById("greeting").id).toBe("greeting");
+    expect(scenarioById("directions").id).toBe("directions");
     expect(scenarioById("time").id).toBe("time");
     expect(scenarioById("price").id).toBe("price");
     expect(scenarioById("shopping").id).toBe("shopping");
@@ -310,14 +312,15 @@ describe("Alpha course schemas", () => {
     expect(publishedScenarios.map(({ id }) => id)).toContain("shopping");
   });
 
-  it("validates the directions candidate without publishing it", () => {
+  it("validates the independently reviewed directions content", () => {
     const wordLibrary = JSON.parse(readFileSync("data/words/basic-english-850.json", "utf8")) as { words: Array<{ id: string }> };
-    const candidate = JSON.parse(readFileSync("data/scenarios/candidates/directions.json", "utf8")) as unknown;
+    const candidate = JSON.parse(readFileSync("data/scenarios/directions.json", "utf8")) as unknown;
     const scenario = validateScenario(candidate, new Set(wordLibrary.words.map(({ id }) => id)));
 
     expect(scenario.contentVersion).toBe("directions-v1");
-    expect(scenario.reviewStatus).toBe("draft");
-    expect(publishedScenarios.map(({ id }) => id)).not.toContain("directions");
+    expect(scenario.reviewStatus).toBe("published");
+    expect(scenario.review?.issues).toEqual([]);
+    expect(publishedScenarios.map(({ id }) => id)).toContain("directions");
   });
 
   it("validates the independently reviewed dining content", () => {
