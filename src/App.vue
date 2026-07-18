@@ -28,6 +28,7 @@ const fillAnswer = ref("");
 const submitted = ref(false);
 const outputCompleted = ref(false);
 const ttsMessage = ref("");
+let activeAudio: HTMLAudioElement | undefined;
 
 const isIntro = computed(() => position.value === 0);
 const isDone = computed(() => position.value > totalItems);
@@ -118,10 +119,12 @@ function selectExpression(expressionId: string) {
 }
 
 function stopPlayback() {
+  activeAudio?.pause();
+  activeAudio = undefined;
   window.speechSynthesis?.cancel();
 }
 
-function speak(text: string) {
+function speakWithBrowser(text: string) {
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
     ttsMessage.value = "当前浏览器不支持朗读，请直接阅读英文。";
     return;
@@ -139,6 +142,27 @@ function speak(text: string) {
   };
   ttsMessage.value = "正在朗读…";
   window.speechSynthesis.speak(utterance);
+}
+
+function speak(text: string, audioName: string) {
+  stopPlayback();
+  ttsMessage.value = "正在朗读…";
+
+  const audio = new Audio(`${import.meta.env.BASE_URL}audio/greeting/${audioName}.mp3`);
+  let fallbackStarted = false;
+  activeAudio = audio;
+  audio.onended = () => {
+    if (activeAudio === audio) activeAudio = undefined;
+    ttsMessage.value = "";
+  };
+  const fallback = () => {
+    if (fallbackStarted || activeAudio !== audio) return;
+    fallbackStarted = true;
+    activeAudio = undefined;
+    speakWithBrowser(text);
+  };
+  audio.onerror = fallback;
+  void audio.play().catch(fallback);
 }
 
 function choiceClasses(option: string) {
@@ -274,7 +298,7 @@ function choiceClasses(option: string) {
                       class="icon-button"
                       type="button"
                       aria-label="播放当前英文"
-                      @click.stop="speak(selectedExpression.text)"
+                      @click.stop="speak(selectedExpression.text, selectedExpression.id)"
                     >
                       <Volume2 :size="18" aria-hidden="true" />
                     </button>
@@ -385,7 +409,7 @@ function choiceClasses(option: string) {
                 v-if="currentExercise.mode === 'read_aloud'"
                 class="secondary-button mt-6"
                 type="button"
-                @click="speak(currentExercise.sampleAnswer)"
+                @click="speak(currentExercise.sampleAnswer, 'greeting-read-introduction')"
               >
                 <Volume2 :size="18" aria-hidden="true" />
                 先听一遍

@@ -20,6 +20,7 @@
 | 数据库（可选） | PostgreSQL + Drizzle ORM | 启用后端时使用版本化迁移。 |
 | 校验 | Zod；后端阶段再加 Hono Zod Validator | IndexedDB、内容包、LLM 结构化输出和未来 API 共用 schema。 |
 | 认证 | Better Auth（后续阶段） | 采用 Drizzle Adapter 和 Cookie Session；MVP 先使用匿名本地模式。 |
+| 语音 | Kokoro ONNX 离线生成 MP3；Web Speech API 兜底 | 模型只在开发环境运行，浏览器和部署环境只加载静态文件。 |
 | 后台任务 | API 包中的独立命令 + PostgreSQL 任务表 | 不维护独立服务代码；仅在真实需要时再引入队列。 |
 | 离线能力 | PWA Service Worker | 首次成功加载后缓存应用外壳和已发布内容包。 |
 | 前端服务端状态（可选） | TanStack Query for Vue | 只有启用 API 后才加入，避免 MVP 的无效依赖。 |
@@ -37,11 +38,15 @@ flowchart TB
     Check["Zod / 去重 / 覆盖率 / 题目校验"]
     LLM["LLM API"]
     Pack["版本化 JSON 内容包"]
+    Voice["Kokoro ONNX 离线生成"]
+    Audio["静态 MP3 语音包"]
     Spec --> Gen
     Gen --> LLM
     LLM --> Gen
     Gen --> Check
     Check --> Pack
+    Pack --> Voice
+    Voice --> Audio
   end
 
   subgraph Client["静态 MVP · Vue 3 PWA"]
@@ -49,8 +54,9 @@ flowchart TB
     Store["Pinia 状态"]
     Local[("IndexedDB 本地进度")]
     Cache["Service Worker 缓存"]
-    TTS["浏览器朗读"]
+    TTS["静态语音 + 浏览器兜底"]
     Pack --> Cache
+    Audio --> Cache
     Cache --> UI
     UI --> Store
     Store --> Local

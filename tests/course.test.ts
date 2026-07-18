@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { describe, expect, it } from "vitest";
 
@@ -229,5 +229,19 @@ describe("Alpha course schemas", () => {
     expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "published")).toBe(
       true,
     );
+  });
+
+  it("ships static audio for every greeting expression and read-aloud sample", () => {
+    const candidate = JSON.parse(
+      readFileSync("data/scenarios/greeting.json", "utf8"),
+    ) as { expressions: Array<{ id: string }> };
+    const audioNames = [
+      ...candidate.expressions.map(({ id }) => id),
+      "greeting-read-introduction",
+    ];
+
+    expect(
+      audioNames.every((name) => existsSync(`public/audio/greeting/${name}.mp3`)),
+    ).toBe(true);
   });
 });
