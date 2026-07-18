@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "contentVersion": "dining-v1",
   "generatedAt": "2026-07-18T07:50:55.000Z",
-  "changeNote": "Initial AI-generated Alpha candidate awaiting independent review.",
+  "changeNote": "Initial Alpha content independently reviewed for local release.",
   "id": "dining",
   "title": "Ordering food and asking for the check",
   "titleZh": "餐饮",
-  "realTask": "Order food and water, answer a server, and ask for the check.",
+  "realTask": "Order fish and water, answer a server, and ask for the check after eating.",
   "realTaskZh": "点餐和要水，回应服务员，并在用餐后请求结账。",
   "targetWords": [
     "be",
@@ -23,9 +23,22 @@
   ],
   "corePattern": {
     "pattern": "I'd like + item / Could I have + item, please?",
-    "explanationZh": "用 I'd like 加餐点说明想要什么；用 Could I have 加物品并带 please，礼貌地提出请求。"
+    "explanationZh": "把 I'd like + item 和 Could I have + item, please? 作为点餐和结账的礼貌固定表达整体使用；其中 I'd、could 和 check 不要求在本场景中逐词拆分掌握。"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-dining-v1-review-v1",
+    "checks": {
+      "grammar": "pass",
+      "naturalness": "pass",
+      "translation": "pass",
+      "difficulty": "pass",
+      "scenarioMatch": "pass",
+      "answerUniqueness": "pass"
+    },
+    "issues": []
+  },
   "expressions": [
     {
       "id": "dining-001",
@@ -34,7 +47,7 @@
       "level": "L1",
       "targetWords": ["be", "ready", "order"],
       "grammarPoints": ["Are you ready to + verb?"],
-      "levelReason": "Two short service phrases followed by a simple yes-or-no question.",
+      "levelReason": "A fixed greeting plus a short yes-or-no service question; evening is learned as part of the greeting chunk.",
       "sourceType": "ai_candidate",
       "sourceRef": "alpha-dining-candidate-v1",
       "generation": {
@@ -42,7 +55,7 @@
         "promptVersion": "alpha-dining-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -52,7 +65,7 @@
       "level": "L1",
       "targetWords": ["like", "fish", "please"],
       "grammarPoints": ["I'd like + item, please."],
-      "levelReason": "A short answer followed by one common polite ordering pattern.",
+      "levelReason": "A short answer followed by a common fixed polite ordering pattern; I'd is learned as part of the chunk.",
       "sourceType": "ai_candidate",
       "sourceRef": "alpha-dining-candidate-v1",
       "generation": {
@@ -60,7 +73,7 @@
         "promptVersion": "alpha-dining-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -70,7 +83,7 @@
       "level": "L1",
       "targetWords": ["like", "bread"],
       "grammarPoints": ["Would you like + item?"],
-      "levelReason": "A single polite question with one food item and a clear referent.",
+      "levelReason": "A single polite question with one food item and a clear referent; would you like is learned as one service chunk.",
       "sourceType": "ai_candidate",
       "sourceRef": "alpha-dining-candidate-v1",
       "generation": {
@@ -78,13 +91,13 @@
         "promptVersion": "alpha-dining-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
       "id": "dining-004",
       "text": "Yes, and some water, please.",
-      "textZh": "好的，再来些水，谢谢。",
+      "textZh": "好的，要面包；再来些水，谢谢。",
       "level": "L0",
       "targetWords": ["some", "water", "please"],
       "grammarPoints": ["some + uncountable noun"],
@@ -96,17 +109,17 @@
         "promptVersion": "alpha-dining-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
       "id": "dining-005",
-      "text": "Is that all?",
-      "textZh": "就这些吗？",
-      "level": "L0",
+      "text": "Is everything all right?",
+      "textZh": "用餐还顺利吗？",
+      "level": "L1",
       "targetWords": ["be", "all"],
-      "grammarPoints": ["Is that all?"],
-      "levelReason": "A three-word service question with a direct contextual meaning.",
+      "grammarPoints": ["Is everything all right?"],
+      "levelReason": "A short meal-service check using be; everything all right is learned as one service chunk.",
       "sourceType": "ai_candidate",
       "sourceRef": "alpha-dining-candidate-v1",
       "generation": {
@@ -114,7 +127,7 @@
         "promptVersion": "alpha-dining-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -124,7 +137,7 @@
       "level": "L0",
       "targetWords": [],
       "grammarPoints": ["Yes, thank you."],
-      "levelReason": "A short fixed response with no clause expansion.",
+      "levelReason": "A short fixed polite response with no clause expansion; thank you is learned as one chunk.",
       "sourceType": "ai_candidate",
       "sourceRef": "alpha-dining-candidate-v1",
       "generation": {
@@ -132,7 +145,7 @@
         "promptVersion": "alpha-dining-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -142,7 +155,7 @@
       "level": "L1",
       "targetWords": ["have", "please"],
       "grammarPoints": ["Could I have + item, please?"],
-      "levelReason": "One polite request pattern with a concrete restaurant item.",
+      "levelReason": "A common fixed polite request for a concrete restaurant item; could and check are learned as part of the chunk.",
       "sourceType": "ai_candidate",
       "sourceRef": "alpha-dining-candidate-v1",
       "generation": {
@@ -150,7 +163,7 @@
         "promptVersion": "alpha-dining-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -160,7 +173,7 @@
       "level": "L0",
       "targetWords": [],
       "grammarPoints": ["Of course."],
-      "levelReason": "A two-word fixed response used to accept a request.",
+      "levelReason": "A two-word fixed response used to accept a request; of course is learned as one chunk.",
       "sourceType": "ai_candidate",
       "sourceRef": "alpha-dining-candidate-v1",
       "generation": {
@@ -168,7 +181,7 @@
         "promptVersion": "alpha-dining-candidate-v1"
       },
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     }
   ],
@@ -195,12 +208,12 @@
     },
     {
       "id": "dining-fill-all",
-      "fingerprint": "7a669d0153ae11756a9b75640d02db02902e8172de37be4684b44eb85e9b8a62",
+      "fingerprint": "b87ea7e50ebaa1d0974caa5a890fa8f0631b1e477a7fd7bd4417bd1f8cc67ae3",
       "type": "fill_blank",
-      "prompt": "Complete the server's question meaning 'Is that everything?'",
-      "promptZh": "补全服务员表示“就这些吗”的问题。",
+      "prompt": "Use ‘all’ to complete the server's question.",
+      "promptZh": "使用 all 补全服务员的问题。",
       "targetWords": ["all"],
-      "text": "Is that ___?",
+      "text": "Is everything ___ right?",
       "correctAnswer": "all"
     },
     {
@@ -219,7 +232,7 @@
       "type": "output",
       "mode": "situational_response",
       "prompt": "You have finished eating. Ask for the check.",
-      "promptZh": "你已经用餐完毕，请请求结账。",
+      "promptZh": "你已经用餐完毕，请向服务员索要账单。",
       "targetWords": ["have", "please"],
       "sampleAnswer": "Could I have the check, please?"
     }

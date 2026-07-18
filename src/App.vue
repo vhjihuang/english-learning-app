@@ -298,7 +298,7 @@ function speak(text: string, audioName: string) {
   stopPlayback();
   ttsMessage.value = "正在朗读…";
 
-  const audio = new Audio(`${import.meta.env.BASE_URL}audio/greeting/${audioName}.mp3`);
+  const audio = new Audio(`${import.meta.env.BASE_URL}audio/${scenario.id}/${audioName}.mp3`);
   let fallbackStarted = false;
   activeAudio = audio;
   audio.onended = () => {
@@ -465,7 +465,7 @@ function choiceClasses(option: string) {
         <Transition v-else name="step" mode="out-in">
         <section v-if="isIntro" key="intro" class="flex flex-1 flex-col justify-between py-3">
           <div>
-            <p class="eyebrow">Basic English · 场景 01</p>
+            <p class="eyebrow">Basic English · 场景学习</p>
             <h1 class="mt-5 max-w-xl text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-ink sm:text-6xl">
               {{ scenario.titleZh }}
             </h1>
@@ -525,12 +525,12 @@ function choiceClasses(option: string) {
           <div>
             <p class="eyebrow">完整对话 · {{ scenario.dialogue.length }} 句</p>
             <h1 class="mt-4 text-4xl leading-tight font-semibold tracking-[-0.04em] sm:text-5xl">
-              先听懂见面的节奏
+              先听懂对话的节奏
             </h1>
             <p class="mt-3 text-sm leading-6 text-muted">点击任意一句，查看中文、句型并听发音。</p>
           </div>
 
-          <ol class="my-9 space-y-5 sm:my-12" aria-label="问候与自我介绍完整对话">
+          <ol class="my-9 space-y-5 sm:my-12" :aria-label="`${scenario.titleZh}完整对话`">
             <li
               v-for="turn in scenario.dialogue"
               :key="turn.id"
@@ -551,7 +551,7 @@ function choiceClasses(option: string) {
                   class="text-[0.68rem] font-bold tracking-[0.14em] uppercase"
                   :class="turn.speaker === 'learner' ? 'text-white/60' : 'text-muted'"
                 >
-                  {{ turn.speaker === "learner" ? "你 · Mei" : "Daniel" }}
+                  {{ turn.speaker === "learner" ? "你" : "对方" }}
                 </span>
                 <span class="sentence-type mt-1.5 block text-xl leading-snug sm:text-2xl" lang="en">
                   {{ expressionById.get(turn.expressionId)?.text }}
@@ -680,7 +680,7 @@ function choiceClasses(option: string) {
                 v-if="currentExercise.mode === 'read_aloud'"
                 class="secondary-button mt-6"
                 type="button"
-                @click="speak(currentExercise.sampleAnswer, 'greeting-read-introduction')"
+                @click="speak(currentExercise.sampleAnswer, currentExercise.id)"
               >
                 <Volume2 :size="18" aria-hidden="true" />
                 先听一遍

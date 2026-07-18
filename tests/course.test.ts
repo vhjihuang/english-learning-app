@@ -122,11 +122,11 @@ function validScenario() {
 }
 
 describe("Alpha course schemas", () => {
-  it("registers only the published greeting content", () => {
-    expect(publishedScenarios.map(({ id }) => id)).toEqual(["greeting"]);
+  it("registers the published dining and greeting content", () => {
+    expect(publishedScenarios.map(({ id }) => id)).toEqual(["dining", "greeting"]);
     expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
-    expect(defaultScenario.id).toBe("greeting");
-    expect(publishedExpressionById.size).toBe(8);
+    expect(defaultScenario.id).toBe("dining");
+    expect(publishedExpressionById.size).toBe(16);
   });
 
   it("accepts a complete reviewed scenario", () => {
@@ -243,12 +243,12 @@ describe("Alpha course schemas", () => {
     );
   });
 
-  it("validates the dining draft without publishing it", () => {
+  it("validates the independently reviewed dining content", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
     ) as { words: Array<{ id: string }> };
     const candidate = JSON.parse(
-      readFileSync("data/scenarios/candidates/dining.json", "utf8"),
+      readFileSync("data/scenarios/dining.json", "utf8"),
     ) as unknown;
 
     const scenario = validateScenario(
@@ -257,10 +257,15 @@ describe("Alpha course schemas", () => {
     );
 
     expect(scenario.contentVersion).toBe("dining-v1");
-    expect(scenario.reviewStatus).toBe("draft");
-    expect(scenario.review).toBeUndefined();
-    expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "draft")).toBe(true);
-    expect(publishedScenarios.map(({ id }) => id)).not.toContain("dining");
+    expect(scenario.reviewStatus).toBe("published");
+    expect(
+      Object.values(scenario.review?.checks ?? {}).every((verdict) => verdict === "pass"),
+    ).toBe(true);
+    expect(scenario.review?.issues).toEqual([]);
+    expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "published")).toBe(
+      true,
+    );
+    expect(publishedScenarios.map(({ id }) => id)).toContain("dining");
   });
 
   it("ships static audio for every greeting expression and read-aloud sample", () => {
