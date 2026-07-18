@@ -97,6 +97,7 @@ erDiagram
 | `Word` | word、pos、phonetics、cn、category | 静态 JSON；850 词基础数据，保留导入版本。 |
 | `Sentence` | text、text_zh、level、source、rights、review_status | 静态 JSON；学习内容的最小单元。 |
 | `SentenceWord` | sentence_id、word_id、offset、is_target | 静态 JSON；解决一句多词关联。 |
+| `ScenarioProgress` | scenario_id、content_version、position、completed_exercise_ids、completed_at | IndexedDB；恢复场景位置并保留已完成练习，内容版本变化时使用新记录。 |
 | `DailySession` | local_date、timezone、goal、status | IndexedDB；同日任务稳定。 |
 | `DailyItem` | session_id、sentence_id、mode、order、completed_at | IndexedDB；新学、复习、听辨或输出任务。 |
 | `WordProgress` | word、box、next_review、stats | IndexedDB；五盒复习状态。 |

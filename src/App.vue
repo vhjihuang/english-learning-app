@@ -9,11 +9,12 @@ import {
   RotateCcw,
   Volume2,
 } from "@lucide/vue";
-import { computed, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 
 import greetingData from "../data/scenarios/greeting.json";
 import type { Exercise, Scenario } from "./content/course.ts";
 import { answersMatch } from "./learning/answers.ts";
+import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
 
 const scenario = greetingData as unknown as Scenario;
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
@@ -27,6 +28,10 @@ const selectedAnswer = ref("");
 const fillAnswer = ref("");
 const submitted = ref(false);
 const outputCompleted = ref(false);
+const completedExerciseIds = ref<string[]>([]);
+const completedAt = ref<string>();
+const restoringProgress = ref(true);
+const progressMessage = ref("");
 const ttsMessage = ref("");
 let activeAudio: HTMLAudioElement | undefined;
 
@@ -61,8 +66,47 @@ const canAdvance = computed(() => {
   if (isDialogue.value) return true;
   const exercise = currentExercise.value;
   if (!exercise) return false;
+  if (completedExerciseIds.value.includes(exercise.id)) return true;
   return exercise.type === "output" ? outputCompleted.value : submitted.value;
 });
+
+onMounted(async () => {
+  try {
+    const saved = await loadScenarioProgress(scenario.id, scenario.contentVersion);
+    if (saved) {
+      const exerciseIds = new Set(scenario.exercises.map(({ id }) => id));
+      position.value = Math.min(saved.position, totalItems + 1);
+      completedExerciseIds.value = saved.completedExerciseIds.filter((id) =>
+        exerciseIds.has(id),
+      );
+      completedAt.value = saved.completedAt;
+    }
+  } catch {
+    progressMessage.value = "无法使用本地进度；本页仍可继续学习，刷新后可能丢失。";
+  } finally {
+    restoringProgress.value = false;
+  }
+});
+
+watch(position, () => {
+  if (!restoringProgress.value) void persistProgress();
+});
+
+async function persistProgress() {
+  try {
+    await saveScenarioProgress({
+      scenarioId: scenario.id,
+      contentVersion: scenario.contentVersion,
+      position: position.value,
+      completedExerciseIds: completedExerciseIds.value,
+      completedAt: completedAt.value,
+      updatedAt: new Date().toISOString(),
+    });
+    progressMessage.value = "";
+  } catch {
+    progressMessage.value = "无法使用本地进度；本页仍可继续学习，刷新后可能丢失。";
+  }
+}
 
 function resetStepState() {
   stopPlayback();
@@ -81,6 +125,13 @@ function start() {
 
 function advance() {
   if (!canAdvance.value) return;
+  const exercise = currentExercise.value;
+  if (exercise && !completedExerciseIds.value.includes(exercise.id)) {
+    completedExerciseIds.value = [...completedExerciseIds.value, exercise.id];
+  }
+  if (exerciseNumber.value === scenario.exercises.length) {
+    completedAt.value ??= new Date().toISOString();
+  }
   resetStepState();
   position.value += 1;
 }
@@ -95,6 +146,7 @@ function goBack() {
 }
 
 function restart() {
+  completedExerciseIds.value = [];
   position.value = 0;
   resetStepState();
 }
@@ -181,7 +233,17 @@ function choiceClasses(option: string) {
 <template>
   <main class="min-h-svh bg-paper px-4 py-5 sm:px-6 sm:py-8">
     <div class="mx-auto flex min-h-[calc(100svh-2.5rem)] max-w-2xl flex-col sm:min-h-[calc(100svh-4rem)]">
-      <header v-if="!isIntro" class="mb-8 flex items-center gap-4" aria-label="学习进度">
+      <section
+        v-if="restoringProgress"
+        class="flex flex-1 flex-col justify-center py-12"
+        role="status"
+      >
+        <p class="eyebrow">本地进度</p>
+        <p class="mt-4 text-2xl font-semibold">正在恢复学习进度…</p>
+      </section>
+
+      <template v-else>
+        <header v-if="!isIntro" class="mb-8 flex items-center gap-4" aria-label="学习进度">
         <button
           v-if="!isDone"
           class="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface transition hover:border-ink"
@@ -203,9 +265,17 @@ function choiceClasses(option: string) {
             />
           </div>
         </div>
-      </header>
+        </header>
 
-      <Transition name="step" mode="out-in">
+        <p
+          v-if="progressMessage"
+          class="mb-6 rounded-2xl bg-error-soft px-4 py-3 text-sm leading-6 text-error"
+          role="status"
+        >
+          {{ progressMessage }}
+        </p>
+
+        <Transition name="step" mode="out-in">
         <section v-if="isIntro" key="intro" class="flex flex-1 flex-col justify-between py-3">
           <div>
             <p class="eyebrow">Basic English · 场景 01</p>
@@ -495,7 +565,8 @@ function choiceClasses(option: string) {
             重新学习
           </button>
         </section>
-      </Transition>
+        </Transition>
+      </template>
     </div>
   </main>
 </template>
