@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "price-v1",
+  "generatedAt": "2026-07-19T20:00:00.000+08:00",
+  "changeNote": "Initial MVP candidate for independent review.",
+  "id": "price",
+  "title": "Numbers and prices",
+  "titleZh": "数字与价格",
+  "realTask": "Ask for a price, understand the amount, make a simple payment, and receive change.",
+  "realTaskZh": "询问价格，理解金额，完成一次简单付款并收取找零。",
+  "targetWords": [
+    "much",
+    "this",
+    "price",
+    "have",
+    "give",
+    "change",
+    "good",
+    "with",
+    "please",
+    "money"
+  ],
+  "corePattern": {
+    "pattern": "How much is this? / Can I pay with this?",
+    "explanationZh": "用 How much is this? 询问某件物品的价格；用 Can I pay with this? 询问能否用手上的钱付款。how、is、can 和 pay 在本场景中作为固定购物表达整体学习。ten、twenty 和 dollars 仅作为可识别、可跟读的数字与货币标签，不作为本课目标词。"
+  },
+  "reviewStatus": "draft",
+  "expressions": [
+    {
+      "id": "price-001",
+      "text": "How much is this?",
+      "textZh": "这个多少钱？",
+      "level": "L0",
+      "targetWords": ["much", "this"],
+      "grammarPoints": ["How much is this?"],
+      "levelReason": "A four-word fixed price question with one concrete object reference; how and is are learned as part of the whole expression.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-price-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-price-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "price-002",
+      "text": "The price is ten dollars.",
+      "textZh": "价格是十美元。",
+      "level": "L1",
+      "targetWords": ["price"],
+      "grammarPoints": ["The price is + amount."],
+      "levelReason": "A short present-tense price statement with one concrete noun; ten and dollars are fixed amount labels, not target words.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-price-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-price-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "price-003",
+      "text": "I have twenty dollars.",
+      "textZh": "我有二十美元。",
+      "level": "L0",
+      "targetWords": ["have"],
+      "grammarPoints": ["I have + amount."],
+      "levelReason": "A short present-tense statement of the money available; twenty and dollars are fixed amount labels, not target words.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-price-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-price-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "price-004",
+      "text": "I can give you change.",
+      "textZh": "我可以找零给你。",
+      "level": "L1",
+      "targetWords": ["give", "change"],
+      "grammarPoints": ["I can give you + thing."],
+      "levelReason": "A short service statement that explains what happens when the customer pays more than the price; can is learned in the fixed offer pattern.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-price-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-price-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "price-005",
+      "text": "Good. Can I pay with this?",
+      "textZh": "好的。我可以用这个付款吗？",
+      "level": "L1",
+      "targetWords": ["good", "with", "this"],
+      "grammarPoints": ["Can I pay with + thing?"],
+      "levelReason": "Two short linked sentences that ask whether the money in hand is accepted; can and pay are learned in the fixed payment question.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-price-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-price-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "price-006",
+      "text": "Yes, please.",
+      "textZh": "可以，请付吧。",
+      "level": "L0",
+      "targetWords": ["please"],
+      "grammarPoints": ["Yes, please."],
+      "levelReason": "A short fixed acceptance used directly after a payment question.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-price-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-price-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "price-007",
+      "text": "Here is the money.",
+      "textZh": "钱在这里。",
+      "level": "L0",
+      "targetWords": ["money"],
+      "grammarPoints": ["Here is + thing."],
+      "levelReason": "A short fixed handover phrase with one concrete noun; here and is are learned as part of the whole expression.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-price-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-price-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "price-008",
+      "text": "Thank you. Here is your change.",
+      "textZh": "谢谢。这是找给你的零钱。",
+      "level": "L1",
+      "targetWords": ["change"],
+      "grammarPoints": ["Here is your change."],
+      "levelReason": "Two short linked sentences that finish a cash payment; thank, you, here, is, and your are learned in the fixed service closing.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-price-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-price-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    }
+  ],
+  "dialogue": [
+    { "id": "price-turn-001", "speaker": "learner", "expressionId": "price-001" },
+    { "id": "price-turn-002", "speaker": "partner", "expressionId": "price-002" },
+    { "id": "price-turn-003", "speaker": "learner", "expressionId": "price-003" },
+    { "id": "price-turn-004", "speaker": "partner", "expressionId": "price-004" },
+    { "id": "price-turn-005", "speaker": "learner", "expressionId": "price-005" },
+    { "id": "price-turn-006", "speaker": "partner", "expressionId": "price-006" },
+    { "id": "price-turn-007", "speaker": "learner", "expressionId": "price-007" },
+    { "id": "price-turn-008", "speaker": "partner", "expressionId": "price-008" }
+  ],
+  "exercises": [
+    {
+      "id": "price-comprehension-amount",
+      "fingerprint": "2f8f2eac77fe5952c56e7b5dd07ca7c8dd8bdcffc7ec5ced32e113b2b29fe6f9",
+      "type": "multiple_choice",
+      "prompt": "What is the price?",
+      "promptZh": "价格是多少？",
+      "targetWords": ["price"],
+      "options": ["Ten dollars.", "Twenty dollars.", "They do not say."],
+      "correctAnswer": "Ten dollars."
+    },
+    {
+      "id": "price-fill-ten",
+      "fingerprint": "d08f415f28c333b9d3f47f711801299e9b1a6b64e6d58f6db60fdc7c523b5d8a",
+      "type": "fill_blank",
+      "prompt": "Complete the stated price from the dialogue.",
+      "promptZh": "根据对话中说明的价格补全句子。",
+      "targetWords": ["price"],
+      "text": "The price is ___ dollars.",
+      "correctAnswer": "ten"
+    },
+    {
+      "id": "price-read-question",
+      "fingerprint": "4c8da5ba6cb4d584353b0c711662318d75a0cbfb49b7de5e3fc20d6f6c4a5f02",
+      "type": "output",
+      "mode": "read_aloud",
+      "prompt": "Read the price question aloud.",
+      "promptZh": "大声朗读询问价格的句子。",
+      "targetWords": ["much", "this"],
+      "sampleAnswer": "How much is this?"
+    },
+    {
+      "id": "price-response-payment",
+      "fingerprint": "0bdeba8fe0cc7d7ccb397d8c2c3a7e236d748e1d203b2c3dba82ec44099e5773",
+      "type": "output",
+      "mode": "situational_response",
+      "prompt": "You have a twenty-dollar note. Ask whether you can pay with it.",
+      "promptZh": "你有一张二十美元的纸币。请询问能否用它付款。",
+      "targetWords": ["with", "this"],
+      "sampleAnswer": "Can I pay with this?"
+    }
+  ]
+}

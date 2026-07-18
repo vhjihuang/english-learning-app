@@ -251,6 +251,24 @@ describe("Alpha course schemas", () => {
     );
   });
 
+  it("validates the price candidate without publishing it", () => {
+    const wordLibrary = JSON.parse(
+      readFileSync("data/words/basic-english-850.json", "utf8"),
+    ) as { words: Array<{ id: string }> };
+    const candidate = JSON.parse(
+      readFileSync("data/scenarios/candidates/price.json", "utf8"),
+    ) as unknown;
+
+    const scenario = validateScenario(
+      candidate,
+      new Set(wordLibrary.words.map(({ id }) => id)),
+    );
+
+    expect(scenario.contentVersion).toBe("price-v1");
+    expect(scenario.reviewStatus).toBe("draft");
+    expect(publishedScenarios.map(({ id }) => id)).not.toContain("price");
+  });
+
   it("validates the independently reviewed dining content", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
