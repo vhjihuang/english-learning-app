@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "time-v1",
+  "generatedAt": "2026-07-19T18:00:00.000+08:00",
+  "changeNote": "Initial candidate for independent review.",
+  "id": "time",
+  "title": "Time and plans",
+  "titleZh": "时间与日程",
+  "realTask": "Ask about a meeting time, agree on a time and place, and confirm the plan.",
+  "realTaskZh": "询问见面时间，约定时间和地点，并确认安排。",
+  "targetWords": [
+    "will",
+    "come",
+    "tomorrow",
+    "morning",
+    "time",
+    "at",
+    "good",
+    "station",
+    "see"
+  ],
+  "corePattern": {
+    "pattern": "Can you come at + time? / We can meet at + place.",
+    "explanationZh": "用 Can you come at 加时间询问对方能否在某时到；用 We can meet at 加地点约定见面地点。can 和 meet 在本场景中作为固定安排表达整体学习。"
+  },
+  "reviewStatus": "draft",
+  "expressions": [
+    {
+      "id": "time-001",
+      "text": "Will you come tomorrow morning?",
+      "textZh": "你明天上午会来吗？",
+      "level": "L1",
+      "targetWords": ["will", "come", "tomorrow", "morning"],
+      "grammarPoints": ["Will you + verb ...?"],
+      "levelReason": "A short future-time question with one common time phrase and a direct concrete purpose.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-time-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-time-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "time-002",
+      "text": "Yes. What time?",
+      "textZh": "好。几点？",
+      "level": "L0",
+      "targetWords": ["time"],
+      "grammarPoints": ["What time?"],
+      "levelReason": "A two-word fixed follow-up question used directly after accepting a plan; what is learned as part of the whole expression.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-time-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-time-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "time-003",
+      "text": "Can you come at nine o'clock?",
+      "textZh": "你九点能来吗？",
+      "level": "L1",
+      "targetWords": ["come", "at"],
+      "grammarPoints": ["Can you come at + time?"],
+      "levelReason": "A short practical question using one fixed modal pattern and a specific clock time.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-time-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-time-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "time-004",
+      "text": "Yes, I can come at nine.",
+      "textZh": "可以，我九点能来。",
+      "level": "L1",
+      "targetWords": ["come", "at"],
+      "grammarPoints": ["Yes, I can come at + time."],
+      "levelReason": "A direct answer to a time question with one short arrangement phrase.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-time-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-time-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "time-005",
+      "text": "Good. We can meet at the station.",
+      "textZh": "好的。我们可以在车站见面。",
+      "level": "L1",
+      "targetWords": ["good", "at", "station"],
+      "grammarPoints": ["We can meet at + place."],
+      "levelReason": "Two linked short sentences that set one concrete meeting place; meet is learned in the fixed plan pattern.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-time-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-time-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "time-006",
+      "text": "At the station?",
+      "textZh": "在车站吗？",
+      "level": "L0",
+      "targetWords": ["at", "station"],
+      "grammarPoints": ["At + place?"],
+      "levelReason": "A short echo question that checks the immediately stated meeting place.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-time-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-time-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "time-007",
+      "text": "Yes. I will see you there.",
+      "textZh": "好，到时在那里见。",
+      "level": "L1",
+      "targetWords": ["will", "see"],
+      "grammarPoints": ["I will see you there."],
+      "levelReason": "Two short linked sentences that confirm a future meeting; there refers directly to the station in the prior turn.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-time-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-time-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "time-008",
+      "text": "Good. See you tomorrow.",
+      "textZh": "好的，明天见。",
+      "level": "L0",
+      "targetWords": ["good", "see", "tomorrow"],
+      "grammarPoints": ["See you + time."],
+      "levelReason": "A common short closing formula with one clear future-time word.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "mvp-time-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "mvp-time-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    }
+  ],
+  "dialogue": [
+    { "id": "time-turn-001", "speaker": "partner", "expressionId": "time-001" },
+    { "id": "time-turn-002", "speaker": "learner", "expressionId": "time-002" },
+    { "id": "time-turn-003", "speaker": "partner", "expressionId": "time-003" },
+    { "id": "time-turn-004", "speaker": "learner", "expressionId": "time-004" },
+    { "id": "time-turn-005", "speaker": "partner", "expressionId": "time-005" },
+    { "id": "time-turn-006", "speaker": "learner", "expressionId": "time-006" },
+    { "id": "time-turn-007", "speaker": "partner", "expressionId": "time-007" },
+    { "id": "time-turn-008", "speaker": "learner", "expressionId": "time-008" }
+  ],
+  "exercises": [
+    {
+      "id": "time-comprehension-meeting",
+      "fingerprint": "a3521658cf77d317e3fdfa1ecfc54ff855881b68bec1c3d864e1ab382178faba",
+      "type": "multiple_choice",
+      "prompt": "When will they meet?",
+      "promptZh": "他们什么时候见面？",
+      "targetWords": ["tomorrow", "morning"],
+      "options": ["Tomorrow morning at nine.", "This morning at nine.", "Tomorrow evening at nine."],
+      "correctAnswer": "Tomorrow morning at nine."
+    },
+    {
+      "id": "time-fill-at",
+      "fingerprint": "7a07bc2f3197f52ed387b186970daf0269a5d6e6cff03059aab68979d06b4bc9",
+      "type": "fill_blank",
+      "prompt": "Complete the question about a meeting time.",
+      "promptZh": "补全询问见面时间的句子。",
+      "targetWords": ["at"],
+      "text": "Can you come ___ nine?",
+      "correctAnswer": "at"
+    },
+    {
+      "id": "time-read-meeting",
+      "fingerprint": "814533b5f180a66726c35af0e7d663f99e3991a5a7e74c748b5a913cf9b6e743",
+      "type": "output",
+      "mode": "read_aloud",
+      "prompt": "Read the meeting question aloud.",
+      "promptZh": "大声朗读这句约见时间的话。",
+      "targetWords": ["come", "tomorrow", "morning"],
+      "sampleAnswer": "Will you come tomorrow morning?"
+    },
+    {
+      "id": "time-response-nine",
+      "fingerprint": "064c6fa64251910ad65cb6df716685eaecd38166df68e58415474c368e832018",
+      "type": "output",
+      "mode": "situational_response",
+      "prompt": "Your friend asks what time you can come. Say that you can come at nine.",
+      "promptZh": "朋友问你几点能来。请说你九点能来。",
+      "targetWords": ["come", "at"],
+      "sampleAnswer": "Yes, I can come at nine."
+    }
+  ]
+}
