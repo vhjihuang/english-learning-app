@@ -194,13 +194,13 @@
     },
     {
       "id": "price-fill-ten",
-      "fingerprint": "d08f415f28c333b9d3f47f711801299e9b1a6b64e6d58f6db60fdc7c523b5d8a",
+      "fingerprint": "f7c5b0964300724c511fcec0e7d615ff99d4eac1cd8ae9fb44da4a6174f96d14",
       "type": "fill_blank",
-      "prompt": "Complete the stated price from the dialogue.",
-      "promptZh": "根据对话中说明的价格补全句子。",
+      "prompt": "Use 'price' to complete the sentence.",
+      "promptZh": "使用 price 补全句子。",
       "targetWords": ["price"],
-      "text": "The price is ___ dollars.",
-      "correctAnswer": "ten"
+      "text": "The ___ is ten dollars.",
+      "correctAnswer": "price"
     },
     {
       "id": "price-read-question",
