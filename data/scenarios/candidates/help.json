@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "help-v1",
+  "generatedAt": "2026-07-18T10:30:00.000Z",
+  "changeNote": "Initial AI-generated Alpha candidate awaiting independent review.",
+  "id": "help",
+  "title": "Asking for help and repetition",
+  "titleZh": "请求帮助",
+  "realTask": "Say you do not understand, ask for help or repetition, and confirm a simple explanation.",
+  "realTaskZh": "说明自己没听懂，请求帮助或重复，并确认一个简单解释。",
+  "targetWords": [
+    "be",
+    "train",
+    "late",
+    "i",
+    "not",
+    "help",
+    "you",
+    "please",
+    "say",
+    "that",
+    "again",
+    "time"
+  ],
+  "corePattern": {
+    "pattern": "I do not understand. / Please say that again.",
+    "explanationZh": "用 I do not understand 说明自己没听懂；用 Please say that again 礼貌地请求对方重复。understand 作为固定求助表达整体学习。"
+  },
+  "reviewStatus": "draft",
+  "expressions": [
+    {
+      "id": "help-001",
+      "text": "The train is late.",
+      "textZh": "火车晚点了。",
+      "level": "L1",
+      "targetWords": ["be", "train", "late"],
+      "grammarPoints": ["The + noun + is + adjective."],
+      "levelReason": "A short present-tense statement with one concrete travel item and one common time-related adjective.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-help-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-help-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "help-002",
+      "text": "I do not understand.",
+      "textZh": "我没听懂。",
+      "level": "L1",
+      "targetWords": ["i", "not"],
+      "grammarPoints": ["I do not understand."],
+      "levelReason": "A short fixed help-seeking statement; understand is learned as part of the whole expression.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-help-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-help-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "help-003",
+      "text": "Can I help you?",
+      "textZh": "需要我帮你吗？",
+      "level": "L1",
+      "targetWords": ["help", "you"],
+      "grammarPoints": ["Can I help you?"],
+      "levelReason": "A common fixed offer of help; can is learned as part of the whole service expression.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-help-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-help-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "help-004",
+      "text": "Yes, please. What does 'late' mean?",
+      "textZh": "好的，谢谢。late 是什么意思？",
+      "level": "L1",
+      "targetWords": ["please", "late"],
+      "grammarPoints": ["What does + word + mean?"],
+      "levelReason": "Two short linked requests; what does ... mean is learned as a fixed clarification pattern.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-help-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-help-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "help-005",
+      "text": "It means not on time.",
+      "textZh": "它的意思是“不准时”。",
+      "level": "L1",
+      "targetWords": ["not", "time"],
+      "grammarPoints": ["It means + phrase."],
+      "levelReason": "A short explanation using one negative phrase; it means is learned as a fixed explanation pattern.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-help-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-help-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "help-006",
+      "text": "Please say that again.",
+      "textZh": "请再说一遍。",
+      "level": "L1",
+      "targetWords": ["please", "say", "that", "again"],
+      "grammarPoints": ["Please + verb + that again."],
+      "levelReason": "A short polite request with a direct conversational purpose.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-help-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-help-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "help-007",
+      "text": "Not on time.",
+      "textZh": "不准时。",
+      "level": "L0",
+      "targetWords": ["not", "time"],
+      "grammarPoints": ["Not on time."],
+      "levelReason": "A three-word fixed phrase that repeats the explanation without a new clause.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-help-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-help-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "help-008",
+      "text": "Thank you. I understand now.",
+      "textZh": "谢谢，我现在明白了。",
+      "level": "L1",
+      "targetWords": ["i"],
+      "grammarPoints": ["I understand now."],
+      "levelReason": "Two short linked sentences that close a help exchange; understand now is learned as a fixed response.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-help-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-help-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    }
+  ],
+  "dialogue": [
+    { "id": "help-turn-001", "speaker": "partner", "expressionId": "help-001" },
+    { "id": "help-turn-002", "speaker": "learner", "expressionId": "help-002" },
+    { "id": "help-turn-003", "speaker": "partner", "expressionId": "help-003" },
+    { "id": "help-turn-004", "speaker": "learner", "expressionId": "help-004" },
+    { "id": "help-turn-005", "speaker": "partner", "expressionId": "help-005" },
+    { "id": "help-turn-006", "speaker": "learner", "expressionId": "help-006" },
+    { "id": "help-turn-007", "speaker": "partner", "expressionId": "help-007" },
+    { "id": "help-turn-008", "speaker": "learner", "expressionId": "help-008" }
+  ],
+  "exercises": [
+    {
+      "id": "help-comprehension-late",
+      "fingerprint": "02b9e6de299eef4963d143584ad1e9d23ac6a97af3d6c560df8bbdf0be17af29",
+      "type": "multiple_choice",
+      "prompt": "Does late mean on time?",
+      "promptZh": "late 的意思是“准时”吗？",
+      "targetWords": ["late", "time"],
+      "options": ["No.", "Yes.", "The dialogue does not say."],
+      "correctAnswer": "No."
+    },
+    {
+      "id": "help-fill-again",
+      "fingerprint": "3788a8c111d26264cb98895204384273057e491e932ff3dd0db19c831ea69176",
+      "type": "fill_blank",
+      "prompt": "Use 'again' to complete the request.",
+      "promptZh": "使用 again 补全请求。",
+      "targetWords": ["again"],
+      "text": "Please say that ___.",
+      "correctAnswer": "again"
+    },
+    {
+      "id": "help-read-understand",
+      "fingerprint": "9d7a6cf25e31c6a573726c63be7adf4571db562119e73153052c01e37b70f76e",
+      "type": "output",
+      "mode": "read_aloud",
+      "prompt": "Read the help-seeking sentence aloud.",
+      "promptZh": "大声朗读求助表达。",
+      "targetWords": ["i", "not"],
+      "sampleAnswer": "I do not understand."
+    },
+    {
+      "id": "help-response-repeat",
+      "fingerprint": "dd1081f1c92e95c67a29a663f6b2068b7f05312c2650f662b3798208ab7f14b8",
+      "type": "output",
+      "mode": "situational_response",
+      "prompt": "You did not catch what someone said. Ask them to repeat it.",
+      "promptZh": "你没听清对方说的话，请请求对方重复。",
+      "targetWords": ["please", "say", "that", "again"],
+      "sampleAnswer": "Please say that again."
+    }
+  ]
+}
