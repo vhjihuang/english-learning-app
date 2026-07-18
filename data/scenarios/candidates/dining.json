@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "dining-v1",
+  "generatedAt": "2026-07-18T07:50:55.000Z",
+  "changeNote": "Initial AI-generated Alpha candidate awaiting independent review.",
+  "id": "dining",
+  "title": "Ordering food and asking for the check",
+  "titleZh": "餐饮",
+  "realTask": "Order food and water, answer a server, and ask for the check.",
+  "realTaskZh": "点餐和要水，回应服务员，并在用餐后请求结账。",
+  "targetWords": [
+    "be",
+    "ready",
+    "order",
+    "like",
+    "fish",
+    "please",
+    "bread",
+    "some",
+    "water",
+    "all",
+    "have"
+  ],
+  "corePattern": {
+    "pattern": "I'd like + item / Could I have + item, please?",
+    "explanationZh": "用 I'd like 加餐点说明想要什么；用 Could I have 加物品并带 please，礼貌地提出请求。"
+  },
+  "reviewStatus": "draft",
+  "expressions": [
+    {
+      "id": "dining-001",
+      "text": "Good evening. Are you ready to order?",
+      "textZh": "晚上好。您准备好点餐了吗？",
+      "level": "L1",
+      "targetWords": ["be", "ready", "order"],
+      "grammarPoints": ["Are you ready to + verb?"],
+      "levelReason": "Two short service phrases followed by a simple yes-or-no question.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-dining-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-dining-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "dining-002",
+      "text": "Yes. I'd like the fish, please.",
+      "textZh": "好的。我想点鱼，谢谢。",
+      "level": "L1",
+      "targetWords": ["like", "fish", "please"],
+      "grammarPoints": ["I'd like + item, please."],
+      "levelReason": "A short answer followed by one common polite ordering pattern.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-dining-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-dining-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "dining-003",
+      "text": "Would you like bread with it?",
+      "textZh": "要配面包吗？",
+      "level": "L1",
+      "targetWords": ["like", "bread"],
+      "grammarPoints": ["Would you like + item?"],
+      "levelReason": "A single polite question with one food item and a clear referent.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-dining-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-dining-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "dining-004",
+      "text": "Yes, and some water, please.",
+      "textZh": "好的，再来些水，谢谢。",
+      "level": "L0",
+      "targetWords": ["some", "water", "please"],
+      "grammarPoints": ["some + uncountable noun"],
+      "levelReason": "A short coordinated request using a fixed polite ending.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-dining-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-dining-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "dining-005",
+      "text": "Is that all?",
+      "textZh": "就这些吗？",
+      "level": "L0",
+      "targetWords": ["be", "all"],
+      "grammarPoints": ["Is that all?"],
+      "levelReason": "A three-word service question with a direct contextual meaning.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-dining-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-dining-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "dining-006",
+      "text": "Yes, thank you.",
+      "textZh": "是的，谢谢。",
+      "level": "L0",
+      "targetWords": [],
+      "grammarPoints": ["Yes, thank you."],
+      "levelReason": "A short fixed response with no clause expansion.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-dining-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-dining-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "dining-007",
+      "text": "Could I have the check, please?",
+      "textZh": "可以把账单给我吗？",
+      "level": "L1",
+      "targetWords": ["have", "please"],
+      "grammarPoints": ["Could I have + item, please?"],
+      "levelReason": "One polite request pattern with a concrete restaurant item.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-dining-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-dining-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    },
+    {
+      "id": "dining-008",
+      "text": "Of course.",
+      "textZh": "当然可以。",
+      "level": "L0",
+      "targetWords": [],
+      "grammarPoints": ["Of course."],
+      "levelReason": "A two-word fixed response used to accept a request.",
+      "sourceType": "ai_candidate",
+      "sourceRef": "alpha-dining-candidate-v1",
+      "generation": {
+        "model": "gpt-5",
+        "promptVersion": "alpha-dining-candidate-v1"
+      },
+      "rightsStatus": "verified",
+      "reviewStatus": "draft",
+      "reviewMethod": "rules_and_ai"
+    }
+  ],
+  "dialogue": [
+    { "id": "dining-turn-001", "speaker": "partner", "expressionId": "dining-001" },
+    { "id": "dining-turn-002", "speaker": "learner", "expressionId": "dining-002" },
+    { "id": "dining-turn-003", "speaker": "partner", "expressionId": "dining-003" },
+    { "id": "dining-turn-004", "speaker": "learner", "expressionId": "dining-004" },
+    { "id": "dining-turn-005", "speaker": "partner", "expressionId": "dining-005" },
+    { "id": "dining-turn-006", "speaker": "learner", "expressionId": "dining-006" },
+    { "id": "dining-turn-007", "speaker": "learner", "expressionId": "dining-007" },
+    { "id": "dining-turn-008", "speaker": "partner", "expressionId": "dining-008" }
+  ],
+  "exercises": [
+    {
+      "id": "dining-comprehension-fish",
+      "fingerprint": "a10fe4583b11a0fbaac9513ee0dcbd5bf854700cfab7ee532e3852c0b5c8e6d3",
+      "type": "multiple_choice",
+      "prompt": "Does the learner order fish?",
+      "promptZh": "学习者点鱼了吗？",
+      "targetWords": ["order", "fish"],
+      "options": ["Yes.", "No.", "The dialogue does not say."],
+      "correctAnswer": "Yes."
+    },
+    {
+      "id": "dining-fill-all",
+      "fingerprint": "7a669d0153ae11756a9b75640d02db02902e8172de37be4684b44eb85e9b8a62",
+      "type": "fill_blank",
+      "prompt": "Complete the server's question meaning 'Is that everything?'",
+      "promptZh": "补全服务员表示“就这些吗”的问题。",
+      "targetWords": ["all"],
+      "text": "Is that ___?",
+      "correctAnswer": "all"
+    },
+    {
+      "id": "dining-read-order",
+      "fingerprint": "79e3481d9d64a041949a2989f01f4cdae1bb311dd771e594a91c308850fa9f69",
+      "type": "output",
+      "mode": "read_aloud",
+      "prompt": "Read the food request aloud.",
+      "promptZh": "大声朗读点餐请求。",
+      "targetWords": ["like", "fish", "please"],
+      "sampleAnswer": "I'd like the fish, please."
+    },
+    {
+      "id": "dining-response-check",
+      "fingerprint": "9f38d36cf248ba5843f195598c6cf7dbcb7880979de02ac82178401b710f9a09",
+      "type": "output",
+      "mode": "situational_response",
+      "prompt": "You have finished eating. Ask for the check.",
+      "promptZh": "你已经用餐完毕，请请求结账。",
+      "targetWords": ["have", "please"],
+      "sampleAnswer": "Could I have the check, please?"
+    }
+  ]
+}

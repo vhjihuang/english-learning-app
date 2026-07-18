@@ -243,6 +243,26 @@ describe("Alpha course schemas", () => {
     );
   });
 
+  it("validates the dining draft without publishing it", () => {
+    const wordLibrary = JSON.parse(
+      readFileSync("data/words/basic-english-850.json", "utf8"),
+    ) as { words: Array<{ id: string }> };
+    const candidate = JSON.parse(
+      readFileSync("data/scenarios/candidates/dining.json", "utf8"),
+    ) as unknown;
+
+    const scenario = validateScenario(
+      candidate,
+      new Set(wordLibrary.words.map(({ id }) => id)),
+    );
+
+    expect(scenario.contentVersion).toBe("dining-v1");
+    expect(scenario.reviewStatus).toBe("draft");
+    expect(scenario.review).toBeUndefined();
+    expect(scenario.expressions.every(({ reviewStatus }) => reviewStatus === "draft")).toBe(true);
+    expect(publishedScenarios.map(({ id }) => id)).not.toContain("dining");
+  });
+
   it("ships static audio for every greeting expression and read-aloud sample", () => {
     const candidate = JSON.parse(
       readFileSync("data/scenarios/greeting.json", "utf8"),
