@@ -12,7 +12,11 @@ import {
 import { computed, onMounted, ref, watch } from "vue";
 
 import type { Exercise } from "./content/course.ts";
-import { defaultScenario, publishedExpressionById } from "./content/scenarios.ts";
+import {
+  publishedExpressionById,
+  publishedScenarios,
+  scenarioById,
+} from "./content/scenarios.ts";
 import { answersMatch } from "./learning/answers.ts";
 import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
 import {
@@ -24,7 +28,7 @@ import {
 } from "./learning/review-store.ts";
 import { localDateForInstant, type ReviewGrade } from "./learning/review.ts";
 
-const scenario = defaultScenario;
+const scenario = scenarioById(new URLSearchParams(window.location.search).get("scenario"));
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
 const totalItems = 1 + scenario.exercises.length;
 const targetWordsLabel = scenario.targetWords.map((word) => (word === "i" ? "I" : word)).join(" · ");
@@ -364,6 +368,23 @@ function choiceClasses(option: string) {
           </div>
         </div>
         </header>
+
+        <nav
+          v-if="!reviewing"
+          class="mb-6 flex flex-wrap gap-2"
+          aria-label="选择学习场景"
+        >
+          <a
+            v-for="item in publishedScenarios"
+            :key="item.id"
+            :href="`?scenario=${item.id}`"
+            class="inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            :class="item.id === scenario.id ? 'border-ink bg-ink text-white' : 'border-line bg-surface hover:border-ink'"
+            :aria-current="item.id === scenario.id ? 'page' : undefined"
+          >
+            {{ item.titleZh }}
+          </a>
+        </nav>
 
         <p
           v-if="progressMessage"

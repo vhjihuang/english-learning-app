@@ -7,6 +7,7 @@ import {
   defaultScenario,
   publishedExpressionById,
   publishedScenarios,
+  scenarioById,
 } from "../src/content/scenarios.ts";
 
 const knownWordIds = new Set([
@@ -127,6 +128,11 @@ describe("Alpha course schemas", () => {
     expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
     expect(defaultScenario.id).toBe("dining");
     expect(publishedExpressionById.size).toBe(16);
+  });
+
+  it("selects a published scenario by ID and falls back to the default", () => {
+    expect(scenarioById("greeting").id).toBe("greeting");
+    expect(scenarioById("unknown")).toBe(defaultScenario);
   });
 
   it("accepts a complete reviewed scenario", () => {

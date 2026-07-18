@@ -5,6 +5,9 @@ import type { Scenario } from "./course.ts";
 
 export const publishedScenarios = [diningData, greetingData] as unknown as Scenario[];
 export const defaultScenario = publishedScenarios[0];
+export function scenarioById(id: string | null): Scenario {
+  return publishedScenarios.find((scenario) => scenario.id === id) ?? defaultScenario;
+}
 export const publishedExpressionById = new Map(
   publishedScenarios.flatMap(({ expressions }) =>
     expressions.map((expression) => [expression.id, expression] as const),
