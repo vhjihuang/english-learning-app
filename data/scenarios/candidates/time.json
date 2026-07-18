@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "time-v1",
   "generatedAt": "2026-07-19T18:00:00.000+08:00",
-  "changeNote": "Initial candidate for independent review.",
+  "changeNote": "Clarified fixed clock-time labels and made the place fill-in answer unambiguous before independent re-review.",
   "id": "time",
   "title": "Time and plans",
   "titleZh": "时间与日程",
@@ -21,7 +21,7 @@
   ],
   "corePattern": {
     "pattern": "Can you come at + time? / We can meet at + place.",
-    "explanationZh": "用 Can you come at 加时间询问对方能否在某时到；用 We can meet at 加地点约定见面地点。can 和 meet 在本场景中作为固定安排表达整体学习。"
+    "explanationZh": "用 Can you come at 加时间询问对方能否在某时到；用 We can meet at 加地点约定见面地点。can 和 meet 在本场景中作为固定安排表达整体学习。nine 和 o'clock 仅作为可识别、可跟读的固定时间标签，不作为本课目标词。"
   },
   "reviewStatus": "draft",
   "expressions": [
@@ -68,7 +68,7 @@
       "level": "L1",
       "targetWords": ["come", "at"],
       "grammarPoints": ["Can you come at + time?"],
-      "levelReason": "A short practical question using one fixed modal pattern and a specific clock time.",
+      "levelReason": "A short practical question using one fixed modal pattern and a specific clock-time label; nine and o'clock are fixed labels, not target words.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-time-candidate-v1",
       "generation": {
@@ -86,7 +86,7 @@
       "level": "L1",
       "targetWords": ["come", "at"],
       "grammarPoints": ["Yes, I can come at + time."],
-      "levelReason": "A direct answer to a time question with one short arrangement phrase.",
+      "levelReason": "A direct answer to a time question with one short arrangement phrase that repeats the fixed nine time label.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-time-candidate-v1",
       "generation": {
@@ -192,14 +192,14 @@
       "correctAnswer": "Tomorrow morning at nine."
     },
     {
-      "id": "time-fill-at",
-      "fingerprint": "7a07bc2f3197f52ed387b186970daf0269a5d6e6cff03059aab68979d06b4bc9",
+      "id": "time-fill-station",
+      "fingerprint": "56147f4a57841f2a7893c316d859606f7ea7bc2317e250f6f5776a7b8da97723",
       "type": "fill_blank",
-      "prompt": "Complete the question about a meeting time.",
-      "promptZh": "补全询问见面时间的句子。",
-      "targetWords": ["at"],
-      "text": "Can you come ___ nine?",
-      "correctAnswer": "at"
+      "prompt": "Complete the sentence with the meeting place confirmed in the dialogue.",
+      "promptZh": "根据对话中确认的见面地点，补全句子。",
+      "targetWords": ["station"],
+      "text": "We can meet at the ___.",
+      "correctAnswer": "station"
     },
     {
       "id": "time-read-meeting",
