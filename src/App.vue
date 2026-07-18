@@ -18,6 +18,12 @@ import {
   scenarioById,
 } from "./content/scenarios.ts";
 import { answersMatch } from "./learning/answers.ts";
+import {
+  buildDailySession,
+  getOrCreateDailySession,
+  selectNewSessionItems,
+  type DailySession,
+} from "./learning/daily-session.ts";
 import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
 import {
   createInitialReviewCards,
@@ -26,7 +32,11 @@ import {
   recordReview,
   type ReviewCard,
 } from "./learning/review-store.ts";
-import { localDateForInstant, type ReviewGrade } from "./learning/review.ts";
+import {
+  DEFAULT_TIME_ZONE,
+  localDateForInstant,
+  type ReviewGrade,
+} from "./learning/review.ts";
 
 const scenario = scenarioById(new URLSearchParams(window.location.search).get("scenario"));
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
@@ -47,6 +57,8 @@ const progressMessage = ref("");
 const reviewMessage = ref("");
 const reviewQueueMessage = ref("");
 const dueReviewCards = ref<ReviewCard[]>([]);
+const dailySession = ref<DailySession>();
+const dailySessionMessage = ref("");
 const reviewQueue = ref<Array<{ card: ReviewCard; retry: boolean }>>([]);
 const reviewIndex = ref(0);
 const reviewing = ref(false);
@@ -58,6 +70,26 @@ let activeAudio: HTMLAudioElement | undefined;
 const isIntro = computed(() => position.value === 0);
 const isDone = computed(() => position.value > totalItems);
 const isDialogue = computed(() => position.value === 1);
+const dailyReviewCardIds = computed(() => new Set(
+  dailySession.value?.items
+    .filter(({ kind }) => kind === "review")
+    .map(({ id }) => id.slice("review:".length)) ?? [],
+));
+const scheduledReviewCount = computed(() => dailyReviewCardIds.value.size);
+const remainingReviewCards = computed(() => dueReviewCards.value.filter(({ id }) =>
+  dailyReviewCardIds.value.has(id),
+));
+const dailyNewItems = computed(() =>
+  dailySession.value?.items.filter(({ kind }) => kind === "new") ?? [],
+);
+const dailyNewScenario = computed(() => {
+  const item = dailyNewItems.value[0];
+  return item
+    ? publishedScenarios.find(({ id, contentVersion }) =>
+      id === item.scenarioId && contentVersion === item.contentVersion,
+    )
+    : undefined;
+});
 const currentReview = computed(() => reviewQueue.value[reviewIndex.value]);
 const currentReviewExpression = computed(() =>
   currentReview.value
@@ -111,7 +143,12 @@ const canAdvance = computed(() => {
 
 onMounted(async () => {
   try {
-    const saved = await loadScenarioProgress(scenario.id, scenario.contentVersion);
+    const savedProgress = await Promise.all(publishedScenarios.map((item) =>
+      loadScenarioProgress(item.id, item.contentVersion),
+    ));
+    const saved = savedProgress.find((item) =>
+      item?.scenarioId === scenario.id && item.contentVersion === scenario.contentVersion,
+    );
     if (saved) {
       const exerciseIds = new Set(scenario.exercises.map(({ id }) => id));
       position.value = Math.min(saved.position, totalItems + 1);
@@ -121,13 +158,24 @@ onMounted(async () => {
       completedAt.value = saved.completedAt;
       if (saved.completedAt) await ensureScenarioReviewCards(saved.completedAt);
     }
+    const now = new Date();
+    const localDate = localDateForInstant(now, DEFAULT_TIME_ZONE);
+    dueReviewCards.value = await listDueReviewCards(localDate);
+    dailySession.value = await getOrCreateDailySession(buildDailySession({
+      localDate,
+      timeZone: DEFAULT_TIME_ZONE,
+      createdAt: now.toISOString(),
+      dueCards: dueReviewCards.value,
+      newItems: selectNewSessionItems({
+        scenarios: publishedScenarios,
+        progress: savedProgress.filter((item): item is NonNullable<typeof item> => Boolean(item)),
+        currentScenarioId: scenario.id,
+        dueCards: dueReviewCards.value,
+      }),
+    }));
   } catch {
     progressMessage.value = "无法使用本地进度；本页仍可继续学习，刷新后可能丢失。";
-  }
-  try {
-    dueReviewCards.value = await listDueReviewCards(localDateForInstant(new Date()));
-  } catch {
-    reviewQueueMessage.value = "暂时无法读取今日复习；你仍可继续场景学习。";
+    dailySessionMessage.value = "暂时无法保存今日任务；你仍可继续场景学习。";
   } finally {
     restoringProgress.value = false;
   }
@@ -170,7 +218,7 @@ async function ensureScenarioReviewCards(completedAt: string) {
 }
 
 function startReview() {
-  reviewQueue.value = dueReviewCards.value
+  reviewQueue.value = remainingReviewCards.value
     .filter(({ expressionId }) => publishedExpressionById.has(expressionId))
     .map((card) => ({ card, retry: false }));
   if (reviewQueue.value.length === 0) return;
@@ -410,6 +458,14 @@ function choiceClasses(option: string) {
           {{ reviewQueueMessage }}
         </p>
 
+        <p
+          v-if="dailySessionMessage"
+          class="mb-6 rounded-2xl bg-error-soft px-4 py-3 text-sm leading-6 text-error"
+          role="status"
+        >
+          {{ dailySessionMessage }}
+        </p>
+
         <section v-if="reviewing" class="flex flex-1 flex-col justify-center py-8">
           <template v-if="reviewFinished">
             <div class="grid size-16 place-items-center rounded-full bg-success-soft text-success">
@@ -486,13 +542,23 @@ function choiceClasses(option: string) {
         <Transition v-else name="step" mode="out-in">
         <section v-if="isIntro" key="intro" class="flex flex-1 flex-col justify-between py-3">
           <div>
-            <p class="eyebrow">Basic English · 场景学习</p>
+            <p class="eyebrow">{{ dailySession ? "今日任务" : "Basic English · 场景学习" }}</p>
             <h1 class="mt-5 max-w-xl text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-ink sm:text-6xl">
               {{ scenario.titleZh }}
             </h1>
             <p class="mt-6 max-w-lg text-lg leading-8 text-muted">
               {{ scenario.realTaskZh }}
             </p>
+
+            <div v-if="dailySession" class="mt-8 rounded-2xl border border-line bg-surface px-5 py-4">
+              <p class="text-sm font-semibold">今天约 15 分钟</p>
+              <p class="mt-2 text-sm leading-6 text-muted">
+                {{ scheduledReviewCount }} 张到期复习 · {{ dailyNewItems.length }} 条新表达；今天重新打开时任务不变。
+              </p>
+              <p v-if="dailyNewScenario" class="mt-2 text-sm leading-6 text-muted">
+                今日新学场景：{{ dailyNewScenario.titleZh }}
+              </p>
+            </div>
           </div>
 
           <div class="my-12 border-y border-line py-6">
@@ -522,16 +588,25 @@ function choiceClasses(option: string) {
               AI 辅助生成，六项独立审核通过
             </p>
             <button
-              v-if="dueReviewCards.length"
+              v-if="remainingReviewCards.length"
               class="primary-button mb-3 sm:max-w-xs"
               type="button"
               @click="startReview"
             >
-              先复习 {{ dueReviewCards.length }} 张
+              先复习 {{ remainingReviewCards.length }} 张
               <ArrowRight :size="19" aria-hidden="true" />
             </button>
+            <a
+              v-if="dailyNewScenario && dailyNewScenario.id !== scenario.id"
+              class="primary-button sm:max-w-xs"
+              :href="`?scenario=${dailyNewScenario.id}`"
+            >
+              学习今日场景
+              <ArrowRight :size="19" aria-hidden="true" />
+            </a>
             <button
-              :class="dueReviewCards.length ? 'secondary-button' : 'primary-button'"
+              v-else
+              :class="remainingReviewCards.length ? 'secondary-button' : 'primary-button'"
               class="sm:max-w-xs"
               type="button"
               @click="start"
@@ -783,16 +858,16 @@ function choiceClasses(option: string) {
             <p class="sentence-type mt-2 text-2xl" lang="en">{{ scenario.corePattern.pattern }}</p>
           </div>
           <button
-            v-if="dueReviewCards.length"
+            v-if="remainingReviewCards.length"
             class="primary-button mt-10 sm:max-w-xs"
             type="button"
             @click="startReview"
           >
-            开始今日复习 · {{ dueReviewCards.length }} 张
+            开始今日复习 · {{ remainingReviewCards.length }} 张
             <ArrowRight :size="19" aria-hidden="true" />
           </button>
           <button
-            :class="dueReviewCards.length ? 'secondary-button mt-3' : 'primary-button mt-10'"
+            :class="remainingReviewCards.length ? 'secondary-button mt-3' : 'primary-button mt-10'"
             class="sm:max-w-xs"
             type="button"
             @click="restart"
