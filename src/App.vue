@@ -1,5 +1,477 @@
+<script setup lang="ts">
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CircleCheck,
+  Eye,
+  EyeOff,
+  RotateCcw,
+  Volume2,
+} from "@lucide/vue";
+import { computed, ref } from "vue";
+
+import greetingData from "../data/scenarios/greeting.json";
+import type { Exercise, Scenario } from "./content/course.ts";
+import { answersMatch } from "./learning/answers.ts";
+
+const scenario = greetingData as unknown as Scenario;
+const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
+const totalItems = 1 + scenario.exercises.length;
+const targetWordsLabel = scenario.targetWords.map((word) => (word === "i" ? "I" : word)).join(" · ");
+
+const position = ref(0);
+const selectedExpressionId = ref<string>();
+const translationShown = ref(false);
+const selectedAnswer = ref("");
+const fillAnswer = ref("");
+const submitted = ref(false);
+const outputCompleted = ref(false);
+const ttsMessage = ref("");
+
+const isIntro = computed(() => position.value === 0);
+const isDone = computed(() => position.value > totalItems);
+const isDialogue = computed(() => position.value === 1);
+const selectedExpression = computed(() =>
+  selectedExpressionId.value ? expressionById.get(selectedExpressionId.value) : undefined,
+);
+const currentExercise = computed<Exercise | undefined>(() => {
+  const index = position.value - 2;
+  return index >= 0 && index < scenario.exercises.length ? scenario.exercises[index] : undefined;
+});
+const exerciseNumber = computed(() => position.value - 1);
+const progressPercent = computed(() => {
+  if (isDone.value) return 100;
+  return Math.round((Math.max(position.value, 0) / totalItems) * 100);
+});
+const progressLabel = computed(() => {
+  if (isIntro.value) return "准备";
+  if (isDone.value) return "完成";
+  if (isDialogue.value) return "完整对话";
+  return `${position.value} / ${totalItems}`;
+});
+const answerIsCorrect = computed(() => {
+  const exercise = currentExercise.value;
+  if (!exercise || exercise.type === "output") return false;
+  const answer = exercise.type === "multiple_choice" ? selectedAnswer.value : fillAnswer.value;
+  return answersMatch(answer, exercise.correctAnswer);
+});
+const canAdvance = computed(() => {
+  if (isDialogue.value) return true;
+  const exercise = currentExercise.value;
+  if (!exercise) return false;
+  return exercise.type === "output" ? outputCompleted.value : submitted.value;
+});
+
+function resetStepState() {
+  stopPlayback();
+  selectedExpressionId.value = undefined;
+  translationShown.value = false;
+  selectedAnswer.value = "";
+  fillAnswer.value = "";
+  submitted.value = false;
+  outputCompleted.value = false;
+  ttsMessage.value = "";
+}
+
+function start() {
+  position.value = 1;
+}
+
+function advance() {
+  if (!canAdvance.value) return;
+  resetStepState();
+  position.value += 1;
+}
+
+function goBack() {
+  if (position.value <= 1) {
+    position.value = 0;
+  } else {
+    position.value -= 1;
+  }
+  resetStepState();
+}
+
+function restart() {
+  position.value = 0;
+  resetStepState();
+}
+
+function submitAnswer() {
+  const exercise = currentExercise.value;
+  if (!exercise || exercise.type === "output") return;
+  const answer = exercise.type === "multiple_choice" ? selectedAnswer.value : fillAnswer.value;
+  if (answer.trim()) submitted.value = true;
+}
+
+function completeOutput() {
+  outputCompleted.value = true;
+}
+
+function selectExpression(expressionId: string) {
+  stopPlayback();
+  ttsMessage.value = "";
+  translationShown.value = false;
+  selectedExpressionId.value =
+    selectedExpressionId.value === expressionId ? undefined : expressionId;
+}
+
+function stopPlayback() {
+  window.speechSynthesis?.cancel();
+}
+
+function speak(text: string) {
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+    ttsMessage.value = "当前浏览器不支持朗读，请直接阅读英文。";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = 0.85;
+  utterance.onerror = () => {
+    ttsMessage.value = "朗读暂时不可用，但不影响继续学习。";
+  };
+  utterance.onend = () => {
+    ttsMessage.value = "";
+  };
+  ttsMessage.value = "正在朗读…";
+  window.speechSynthesis.speak(utterance);
+}
+
+function choiceClasses(option: string) {
+  if (!submitted.value) {
+    return selectedAnswer.value === option ? "border-ink bg-ink text-white" : "";
+  }
+
+  const exercise = currentExercise.value;
+  if (exercise?.type !== "multiple_choice") return "";
+  if (option === exercise.correctAnswer) return "border-success bg-success-soft text-success";
+  if (option === selectedAnswer.value) return "border-error bg-error-soft text-error";
+  return "opacity-55";
+}
+</script>
+
 <template>
-  <main>
-    <h1>English Learning App</h1>
+  <main class="min-h-svh bg-paper px-4 py-5 sm:px-6 sm:py-8">
+    <div class="mx-auto flex min-h-[calc(100svh-2.5rem)] max-w-2xl flex-col sm:min-h-[calc(100svh-4rem)]">
+      <header v-if="!isIntro" class="mb-8 flex items-center gap-4" aria-label="学习进度">
+        <button
+          v-if="!isDone"
+          class="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface transition hover:border-ink"
+          type="button"
+          aria-label="返回上一步"
+          @click="goBack"
+        >
+          <ArrowLeft :size="19" aria-hidden="true" />
+        </button>
+        <div class="flex-1">
+          <div class="mb-2 flex items-center justify-between text-xs font-semibold text-muted">
+            <span>{{ scenario.titleZh }}</span>
+            <span>{{ progressLabel }}</span>
+          </div>
+          <div class="h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true">
+            <div
+              class="h-full rounded-full bg-accent transition-[width] duration-300"
+              :style="{ width: `${progressPercent}%` }"
+            />
+          </div>
+        </div>
+      </header>
+
+      <Transition name="step" mode="out-in">
+        <section v-if="isIntro" key="intro" class="flex flex-1 flex-col justify-between py-3">
+          <div>
+            <p class="eyebrow">Basic English · 场景 01</p>
+            <h1 class="mt-5 max-w-xl text-5xl leading-[1.02] font-semibold tracking-[-0.045em] text-ink sm:text-6xl">
+              {{ scenario.titleZh }}
+            </h1>
+            <p class="mt-6 max-w-lg text-lg leading-8 text-muted">
+              {{ scenario.realTaskZh }}
+            </p>
+          </div>
+
+          <div class="my-12 border-y border-line py-6">
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <p class="text-xs font-bold tracking-wider text-muted uppercase">本课句型</p>
+                <p class="sentence-type mt-2 text-2xl leading-snug" lang="en">
+                  {{ scenario.corePattern.pattern }}
+                </p>
+                <p class="mt-2 text-sm leading-6 text-muted">
+                  {{ scenario.corePattern.explanationZh }}
+                </p>
+              </div>
+              <div>
+                <p class="text-xs font-bold tracking-wider text-muted uppercase">学习内容</p>
+                <p class="mt-2 text-base font-semibold">1 段完整对话 · 4 项练习</p>
+                <p class="mt-2 text-sm leading-6 text-muted">
+                  目标词：{{ targetWordsLabel }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-4 flex items-center gap-2 text-sm text-muted">
+              <CircleCheck :size="17" class="text-success" aria-hidden="true" />
+              AI 辅助生成，六项独立审核通过
+            </p>
+            <button class="primary-button sm:max-w-xs" type="button" @click="start">
+              开始学习
+              <ArrowRight :size="19" aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+
+        <section v-else-if="isDialogue" key="dialogue" class="flex flex-1 flex-col">
+          <div>
+            <p class="eyebrow">完整对话 · {{ scenario.dialogue.length }} 句</p>
+            <h1 class="mt-4 text-4xl leading-tight font-semibold tracking-[-0.04em] sm:text-5xl">
+              先听懂见面的节奏
+            </h1>
+            <p class="mt-3 text-sm leading-6 text-muted">点击任意一句，查看中文、句型并听发音。</p>
+          </div>
+
+          <ol class="my-9 space-y-5 sm:my-12" aria-label="问候与自我介绍完整对话">
+            <li
+              v-for="turn in scenario.dialogue"
+              :key="turn.id"
+              class="flex flex-col"
+              :class="turn.speaker === 'learner' ? 'items-end' : 'items-start'"
+            >
+              <button
+                class="dialogue-line group"
+                :class="[
+                  turn.speaker === 'learner' ? 'dialogue-line-learner' : 'dialogue-line-partner',
+                  selectedExpressionId === turn.expressionId ? 'dialogue-line-selected' : '',
+                ]"
+                type="button"
+                :aria-expanded="selectedExpressionId === turn.expressionId"
+                @click="selectExpression(turn.expressionId)"
+              >
+                <span
+                  class="text-[0.68rem] font-bold tracking-[0.14em] uppercase"
+                  :class="turn.speaker === 'learner' ? 'text-white/60' : 'text-muted'"
+                >
+                  {{ turn.speaker === "learner" ? "你 · Mei" : "Daniel" }}
+                </span>
+                <span class="sentence-type mt-1.5 block text-xl leading-snug sm:text-2xl" lang="en">
+                  {{ expressionById.get(turn.expressionId)?.text }}
+                </span>
+              </button>
+
+              <Transition name="reveal">
+                <div
+                  v-if="selectedExpressionId === turn.expressionId && selectedExpression"
+                  class="mt-3 w-full border-l-2 border-accent py-1 pl-4 sm:w-[92%]"
+                >
+                  <div class="flex items-center justify-between gap-4">
+                    <p class="text-sm font-semibold text-muted">{{ selectedExpression.level }} · 句子精学</p>
+                    <button
+                      class="icon-button"
+                      type="button"
+                      aria-label="播放当前英文"
+                      @click.stop="speak(selectedExpression.text)"
+                    >
+                      <Volume2 :size="18" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <button
+                    class="mt-3 inline-flex min-h-10 items-center gap-2 text-sm font-semibold"
+                    type="button"
+                    @click.stop="translationShown = !translationShown"
+                  >
+                    <component :is="translationShown ? EyeOff : Eye" :size="17" aria-hidden="true" />
+                    {{ translationShown ? "隐藏中文" : "显示中文" }}
+                  </button>
+
+                  <Transition name="reveal">
+                    <div v-if="translationShown" class="pb-2">
+                      <p class="text-base leading-7" lang="zh-CN">{{ selectedExpression.textZh }}</p>
+                      <p class="mt-1 text-sm leading-6 text-muted">
+                        {{ selectedExpression.grammarPoints.join(" · ") }}
+                      </p>
+                    </div>
+                  </Transition>
+
+                  <p v-if="ttsMessage" class="mt-2 text-sm text-muted" role="status">
+                    {{ ttsMessage }}
+                  </p>
+                </div>
+              </Transition>
+            </li>
+          </ol>
+
+          <button class="primary-button" type="button" @click="advance">
+            开始练习
+            <ArrowRight :size="19" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section
+          v-else-if="currentExercise"
+          :key="currentExercise.id"
+          class="flex flex-1 flex-col"
+        >
+          <div>
+            <p class="eyebrow">练习 {{ exerciseNumber }} / {{ scenario.exercises.length }}</p>
+            <h2 class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.03em] sm:text-4xl">
+              {{ currentExercise.promptZh }}
+            </h2>
+            <p class="mt-3 text-sm leading-6 text-muted" lang="en">{{ currentExercise.prompt }}</p>
+          </div>
+
+          <div class="my-auto py-9 sm:py-12">
+            <div v-if="currentExercise.type === 'multiple_choice'" class="space-y-3">
+              <button
+                v-for="option in currentExercise.options"
+                :key="option"
+                type="button"
+                class="choice-button"
+                :class="choiceClasses(option)"
+                :disabled="submitted"
+                @click="selectedAnswer = option"
+              >
+                <span lang="en">{{ option }}</span>
+                <Check
+                  v-if="selectedAnswer === option || (submitted && option === currentExercise.correctAnswer)"
+                  :size="19"
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+
+            <div v-else-if="currentExercise.type === 'fill_blank'">
+              <p class="sentence-type mb-7 text-4xl leading-tight sm:text-5xl" lang="en">
+                {{ currentExercise.text }}
+              </p>
+              <label class="block text-sm font-semibold" for="fill-answer">填写缺少的英文单词</label>
+              <input
+                id="fill-answer"
+                v-model="fillAnswer"
+                class="mt-3 min-h-13 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-lg transition focus:border-ink"
+                :class="submitted ? (answerIsCorrect ? 'border-success' : 'border-error') : ''"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                autocapitalize="none"
+                :disabled="submitted"
+                @keyup.enter="submitAnswer"
+              />
+            </div>
+
+            <div v-else class="border-y border-line py-7">
+              <Transition name="reveal" mode="out-in">
+                <div
+                  v-if="currentExercise.mode === 'read_aloud' || outputCompleted"
+                  :key="outputCompleted ? 'answer' : 'reading'"
+                >
+                  <p v-if="currentExercise.mode === 'situational_response'" class="eyebrow mb-3">
+                    参考表达
+                  </p>
+                  <p class="sentence-type text-3xl leading-snug sm:text-4xl" lang="en">
+                    {{ currentExercise.sampleAnswer }}
+                  </p>
+                </div>
+                <p v-else key="prompt" class="text-lg leading-8">
+                  先用英文介绍自己，不确定也可以先说出会的部分。
+                </p>
+              </Transition>
+              <button
+                v-if="currentExercise.mode === 'read_aloud'"
+                class="secondary-button mt-6"
+                type="button"
+                @click="speak(currentExercise.sampleAnswer)"
+              >
+                <Volume2 :size="18" aria-hidden="true" />
+                先听一遍
+              </button>
+              <p class="mt-5 text-sm leading-6 text-muted">
+                {{
+                  currentExercise.mode === "read_aloud"
+                    ? "请跟着读一遍。本版只记录完成，不评价发音。"
+                    : outputCompleted
+                      ? "这是参考表达，不要求逐字相同。"
+                      : "完成后再查看参考表达。"
+                }}
+              </p>
+              <button
+                class="secondary-button mt-5"
+                type="button"
+                :disabled="outputCompleted"
+                @click="completeOutput"
+              >
+                <Check :size="18" aria-hidden="true" />
+                {{
+                  outputCompleted
+                    ? "已完成"
+                    : currentExercise.mode === "read_aloud"
+                      ? "我已朗读"
+                      : "我已尝试回答"
+                }}
+              </button>
+              <p v-if="ttsMessage" class="mt-4 text-sm text-muted" role="status">
+                {{ ttsMessage }}
+              </p>
+            </div>
+
+            <div
+              v-if="submitted"
+              class="mt-6 rounded-2xl px-4 py-3 text-sm leading-6"
+              :class="answerIsCorrect ? 'bg-success-soft text-success' : 'bg-error-soft text-error'"
+              role="status"
+            >
+              <strong>{{ answerIsCorrect ? "回答正确。" : "再看一下正确答案。" }}</strong>
+              <span v-if="!answerIsCorrect && currentExercise.type !== 'output'" lang="en">
+                正确答案：{{ currentExercise.correctAnswer }}
+              </span>
+            </div>
+          </div>
+
+          <button
+            v-if="!canAdvance && currentExercise.type !== 'output'"
+            class="primary-button"
+            type="button"
+            :disabled="
+              currentExercise.type === 'multiple_choice'
+                ? !selectedAnswer
+                : !fillAnswer.trim()
+            "
+            @click="submitAnswer"
+          >
+            检查答案
+          </button>
+          <button v-else class="primary-button" type="button" :disabled="!canAdvance" @click="advance">
+            {{ exerciseNumber === scenario.exercises.length ? "完成学习" : "下一项" }}
+            <ArrowRight :size="19" aria-hidden="true" />
+          </button>
+        </section>
+
+        <section v-else key="done" class="flex flex-1 flex-col justify-center py-8">
+          <div class="grid size-16 place-items-center rounded-full bg-success-soft text-success">
+            <CircleCheck :size="32" aria-hidden="true" />
+          </div>
+          <p class="eyebrow mt-8">场景学习完成</p>
+          <h1 class="mt-4 text-5xl leading-[1.05] font-semibold tracking-[-0.045em] sm:text-6xl">
+            你完成了第一次见面的基础表达。
+          </h1>
+          <p class="mt-6 max-w-lg text-lg leading-8 text-muted">
+            你听读了完整对话，并完成理解、填空、朗读和情境回应练习。
+          </p>
+          <div class="mt-10 border-y border-line py-6">
+            <p class="text-sm font-semibold text-muted">本课核心句型</p>
+            <p class="sentence-type mt-2 text-2xl" lang="en">{{ scenario.corePattern.pattern }}</p>
+          </div>
+          <button class="primary-button mt-10 sm:max-w-xs" type="button" @click="restart">
+            <RotateCcw :size="18" aria-hidden="true" />
+            重新学习
+          </button>
+        </section>
+      </Transition>
+    </div>
   </main>
 </template>

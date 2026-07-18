@@ -15,6 +15,7 @@
 | 领域 | 选择 | 说明 |
 |---|---|---|
 | MVP 运行形态 | Vue 静态应用 + IndexedDB | 可免费部署，运行时不依赖 LLM 或服务端。 |
+| 前端界面 | Tailwind CSS v4 + Lucide | 使用少量项目组件，不引入完整 UI 组件库；需要复杂无障碍部件时再评估 Reka UI。 |
 | Web API（可选） | Hono + Node.js | 只有账号、同步或 PDF 需要时启用。 |
 | 数据库（可选） | PostgreSQL + Drizzle ORM | 启用后端时使用版本化迁移。 |
 | 校验 | Zod；后端阶段再加 Hono Zod Validator | IndexedDB、内容包、LLM 结构化输出和未来 API 共用 schema。 |

@@ -44,7 +44,7 @@ MVP 不创建 `apps/api`、`packages/shared` 或 `infra`。启用后端时再根
 
 ## 默认技术约定
 
-- 前端：Vue 3、Vite、TypeScript、Pinia、Tailwind CSS；使用 PWA 缓存支持首次加载后的离线学习。
+- 前端：Vue 3、Vite、TypeScript、Tailwind CSS v4、Lucide 图标；出现跨页面共享学习状态时再引入 Pinia，使用 PWA 缓存支持首次加载后的离线学习。
 - MVP：纯静态 Vue 应用 + IndexedDB，不引入运行时 API 或数据库。
 - 后端（可选阶段）：Node.js、TypeScript、Hono（`@hono/node-server`）。
 - 数据库（可选阶段）：PostgreSQL + Drizzle ORM + 版本化 Drizzle 迁移。
