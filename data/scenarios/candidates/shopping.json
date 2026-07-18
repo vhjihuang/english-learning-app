@@ -176,9 +176,9 @@
     { "id": "shopping-turn-003", "speaker": "learner", "expressionId": "shopping-003" },
     { "id": "shopping-turn-004", "speaker": "partner", "expressionId": "shopping-004" },
     { "id": "shopping-turn-005", "speaker": "learner", "expressionId": "shopping-005" },
-    { "id": "shopping-turn-006", "speaker": "partner", "expressionId": "shopping-006" },
-    { "id": "shopping-turn-007", "speaker": "learner", "expressionId": "shopping-007" },
-    { "id": "shopping-turn-008", "speaker": "partner", "expressionId": "shopping-008" }
+    { "id": "shopping-turn-006", "speaker": "learner", "expressionId": "shopping-006" },
+    { "id": "shopping-turn-007", "speaker": "partner", "expressionId": "shopping-007" },
+    { "id": "shopping-turn-008", "speaker": "learner", "expressionId": "shopping-008" }
   ],
   "exercises": [
     {
@@ -212,7 +212,7 @@
       "sampleAnswer": "Do you have this shirt in blue?"
     },
     {
-      "id": "shopping-response-red",
+      "id": "shopping-response-blue",
       "fingerprint": "8c45ed27980cdf8b8e6de3a299faec0bccf2f061250be489794a3527a4505cd9",
       "type": "output",
       "mode": "situational_response",
