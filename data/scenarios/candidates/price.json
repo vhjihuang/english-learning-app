@@ -137,7 +137,7 @@
     {
       "id": "price-007",
       "text": "Here is the money.",
-      "textZh": "钱在这里。",
+      "textZh": "给你，钱在这儿。",
       "level": "L0",
       "targetWords": ["money"],
       "grammarPoints": ["Here is + thing."],
