@@ -17,8 +17,7 @@
     "change",
     "good",
     "with",
-    "please",
-    "money"
+    "please"
   ],
   "corePattern": {
     "pattern": "How much is this? / Can I pay with this?",
@@ -136,12 +135,12 @@
     },
     {
       "id": "price-007",
-      "text": "Here is the money.",
-      "textZh": "给你，钱在这儿。",
+      "text": "Here is twenty dollars.",
+      "textZh": "给你二十美元。",
       "level": "L0",
-      "targetWords": ["money"],
-      "grammarPoints": ["Here is + thing."],
-      "levelReason": "A short fixed handover phrase with one concrete noun; here and is are learned as part of the whole expression.",
+      "targetWords": [],
+      "grammarPoints": ["Here is + amount."],
+      "levelReason": "A short fixed handover phrase for the amount named earlier; twenty and dollars are fixed amount labels, not target words.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-price-candidate-v1",
       "generation": {
