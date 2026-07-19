@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "social-v1",
   "generatedAt": "2026-07-19T17:16:46.000+08:00",
-  "changeNote": "Initial MVP candidate for independent review.",
+  "changeNote": "Initial MVP content independently reviewed for local release.",
   "id": "social",
   "title": "Invitations and social plans",
   "titleZh": "邀请与日常社交",
@@ -13,7 +13,13 @@
     "pattern": "Would you like to + activity + time?",
     "explanationZh": "用 Would you like to 加活动和时间发出礼貌邀请，例如：Would you like to have dinner together tomorrow night? 本场景把 would、you、to 和 dinner 作为固定邀请表达的一部分整体学习。"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-social-v1-review-v2",
+    "checks": {"grammar": "pass", "naturalness": "pass", "translation": "pass", "difficulty": "pass", "scenarioMatch": "pass", "answerUniqueness": "pass"},
+    "issues": []
+  },
   "expressions": [
     {
       "id": "social-001",
@@ -27,7 +33,7 @@
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -42,7 +48,7 @@
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -57,7 +63,7 @@
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -72,7 +78,7 @@
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -87,7 +93,7 @@
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -102,7 +108,7 @@
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -117,7 +123,7 @@
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -132,7 +138,7 @@
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     }
   ],
