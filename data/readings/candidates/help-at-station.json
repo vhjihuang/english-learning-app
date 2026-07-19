@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "help-at-station-v1",
+  "generatedAt": "2026-07-19T22:04:41.000+08:00",
+  "changeNote": "Initial micro-reading candidate for independent review.",
+  "id": "help-at-station",
+  "title": "Help at the station",
+  "titleZh": "车站里的求助",
+  "linkedScenarioIds": ["help", "health"],
+  "purpose": "Understand a short story about asking for repetition and getting help for head pain.",
+  "purposeZh": "理解一段关于请求重复并为头痛寻求帮助的短故事。",
+  "level": "L1",
+  "levelReason": "A 76-word present-tense help story in five chronological segments. Mei and Lin are names; she, her, he, it, me, they, and you are fixed pronoun forms. Is, feels, has, sees, says, speaks, asks, gets, and go are fixed present-tense forms. Hurts is part of the fixed body-pain pattern. Train station, quickly, understand, water, and together are concrete fixed help and travel words.",
+  "targetWords": ["ill", "pain", "head", "bad", "need", "help", "please", "say", "that", "again", "hospital", "with"],
+  "corePattern": {
+    "pattern": "Please say that again.",
+    "explanationZh": "没听懂时，可以用 Please say that again. 礼貌请求对方重复。本篇把这个句型作为完整求助表达学习。"
+  },
+  "sourceType": "ai_candidate",
+  "sourceRef": "mvp-reading-help-at-station-v1",
+  "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-help-at-station-v1"},
+  "rightsStatus": "verified",
+  "reviewStatus": "draft",
+  "reviewMethod": "rules_and_ai",
+  "segments": [
+    {
+      "id": "help-at-station-segment-001",
+      "text": "Mei is at the train station. She feels ill. She has pain in her head, and it is bad.",
+      "textZh": "梅在火车站。她觉得不舒服，头痛得很厉害。",
+      "targetWords": ["ill", "pain", "head", "bad"]
+    },
+    {
+      "id": "help-at-station-segment-002",
+      "text": "She sees Lin and says, \"I need help, please. My head hurts.\"",
+      "textZh": "她看到林，说：“请帮帮我。我的头很痛。”",
+      "targetWords": ["need", "help", "please", "head"]
+    },
+    {
+      "id": "help-at-station-segment-003",
+      "text": "Lin speaks quickly. Mei says, \"I do not understand. Please say that again.\"",
+      "textZh": "林说得很快。梅说：“我没听懂，请再说一遍。”",
+      "targetWords": ["please", "say", "that", "again"]
+    },
+    {
+      "id": "help-at-station-segment-004",
+      "text": "Lin says, \"You need to go to the hospital.\" Mei asks, \"Will you come with me?\"",
+      "textZh": "林说：“你需要去医院。”梅问：“你能陪我去吗？”",
+      "targetWords": ["need", "hospital", "with"]
+    },
+    {
+      "id": "help-at-station-segment-005",
+      "text": "Lin says yes. He gets some water for Mei, and they go to the hospital together.",
+      "textZh": "林答应了。他给梅拿了一些水，然后两人一起去了医院。",
+      "targetWords": ["hospital"]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "help-at-station-comprehension-hospital",
+      "fingerprint": "f0397265a0f0f4793266fc483bf14d6b7191f0e74945c2769a71f43280dfd722",
+      "type": "multiple_choice",
+      "prompt": "Where do Lin and Mei go?",
+      "promptZh": "林和梅去了哪里？",
+      "targetWords": ["hospital"],
+      "options": ["To the hospital.", "To an office.", "To a hotel."],
+      "correctAnswer": "To the hospital."
+    },
+    {
+      "id": "help-at-station-fill-again",
+      "fingerprint": "11f33d68a18f99a4b542569c8d001a3d07377f9f9ba42a6f292ff0cebe73b8d3",
+      "type": "fill_blank",
+      "prompt": "Complete the request with 'again'.",
+      "promptZh": "使用 again 补全请求。",
+      "targetWords": ["please", "say", "that", "again"],
+      "text": "Please say that ___.",
+      "correctAnswer": "again"
+    },
+    {
+      "id": "help-at-station-retell",
+      "fingerprint": "e8f289b69f5529148e5973f6f100387a6861a9f98888dfb1d94b273b7d790a50",
+      "type": "output",
+      "mode": "retell",
+      "prompt": "Tell how Mei asks for help and goes to the hospital.",
+      "promptZh": "复述梅如何求助并前往医院。",
+      "targetWords": ["ill", "pain", "head", "help", "say", "that", "again", "hospital", "with"],
+      "sampleAnswer": "Mei is ill. She has pain in her head and asks Lin for help. She asks him to say that again. Lin goes with her to the hospital."
+    }
+  ]
+}

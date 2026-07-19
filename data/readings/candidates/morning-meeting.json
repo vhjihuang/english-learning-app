@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "morning-meeting-v1",
+  "generatedAt": "2026-07-19T22:04:41.000+08:00",
+  "changeNote": "Initial micro-reading candidate for independent review.",
+  "id": "morning-meeting",
+  "title": "A meeting tomorrow morning",
+  "titleZh": "明早的会议",
+  "linkedScenarioIds": ["time", "work"],
+  "purpose": "Understand a short workplace story about confirming a meeting time and sharing a phone number.",
+  "purposeZh": "理解一段关于确认会议时间并留下电话号码的职场短故事。",
+  "level": "L1",
+  "levelReason": "An 88-word present-tense workplace story in five chronological segments. Mei and Lin are names; she, her, he, him, me, and you are fixed pronoun forms. Is, tells, says, asks, gives, changes, and comes are fixed present-tense forms. Nine, phone, call, if, and the next morning are concrete fixed work and schedule expressions.",
+  "targetWords": ["work", "at", "office", "manager", "meeting", "have", "tomorrow", "morning", "time", "come", "good", "number"],
+  "corePattern": {
+    "pattern": "Can you come at + time?",
+    "explanationZh": "用 Can you come at 加具体时间询问对方能否按时到场，例如：Can you come at nine? 本篇把 can、you 和 nine 作为固定安排表达的一部分整体学习。"
+  },
+  "sourceType": "ai_candidate",
+  "sourceRef": "mvp-reading-morning-meeting-v1",
+  "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-morning-meeting-v1"},
+  "rightsStatus": "verified",
+  "reviewStatus": "draft",
+  "reviewMethod": "rules_and_ai",
+  "segments": [
+    {
+      "id": "morning-meeting-segment-001",
+      "text": "Mei is at work in an office. Lin is her manager. He tells her about a meeting.",
+      "textZh": "梅在一间办公室上班。林是她的经理。他告诉梅有个会议。",
+      "targetWords": ["at", "work", "office", "manager", "meeting"]
+    },
+    {
+      "id": "morning-meeting-segment-002",
+      "text": "Lin says, \"We have a meeting tomorrow morning.\" Mei asks, \"What time is the meeting?\"",
+      "textZh": "林说：“我们明天上午有个会议。”梅问：“会议是几点？”",
+      "targetWords": ["have", "meeting", "tomorrow", "morning", "time"]
+    },
+    {
+      "id": "morning-meeting-segment-003",
+      "text": "He says, \"Can you come at nine?\" Mei says, \"Yes, nine is a good time for me.\"",
+      "textZh": "他说：“你九点能来吗？”梅说：“可以，九点对我来说很合适。”",
+      "targetWords": ["come", "at", "good", "time"]
+    },
+    {
+      "id": "morning-meeting-segment-004",
+      "text": "Lin asks for her number. Mei gives it to him. \"Please call me if the time changes,\" she says.",
+      "textZh": "林询问她的电话号码。梅把号码给了他。她说：“如果时间有变化，请给我打电话。”",
+      "targetWords": ["number", "time"]
+    },
+    {
+      "id": "morning-meeting-segment-005",
+      "text": "The next morning, Mei comes to the office at nine. Lin says, \"Good morning. You are ready for the meeting.\"",
+      "textZh": "第二天早上，梅九点来到办公室。林说：“早上好。你已经为会议做好准备了。”",
+      "targetWords": ["morning", "office", "at", "good", "meeting"]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "morning-meeting-comprehension-time",
+      "fingerprint": "e3a64c8910e8649afc964caa9f45bafce0936e1a7aab6b822673fbb14bd3b2f1",
+      "type": "multiple_choice",
+      "prompt": "What time is the meeting?",
+      "promptZh": "会议是几点？",
+      "targetWords": ["time", "at"],
+      "options": ["At nine.", "At ten.", "At twelve."],
+      "correctAnswer": "At nine."
+    },
+    {
+      "id": "morning-meeting-fill-morning",
+      "fingerprint": "bfdc9a6cd680031c76fd78ae95bbb747baaf831fb6fc68b51c7b3278a3ecd14d",
+      "type": "fill_blank",
+      "prompt": "Complete the meeting plan with 'morning'.",
+      "promptZh": "使用 morning 补全会议安排。",
+      "targetWords": ["have", "meeting", "tomorrow", "morning"],
+      "text": "We have a meeting tomorrow ___.",
+      "correctAnswer": "morning"
+    },
+    {
+      "id": "morning-meeting-retell",
+      "fingerprint": "810cafac6f028b8e7b7510cd0460e97eec18d8dbba70b388933a864d8be3ded7",
+      "type": "output",
+      "mode": "retell",
+      "prompt": "Tell the work plan in simple English.",
+      "promptZh": "用简单英语复述这次工作安排。",
+      "targetWords": ["work", "office", "manager", "meeting", "tomorrow", "morning", "number"],
+      "sampleAnswer": "Mei is at work in an office. Her manager tells her about a meeting tomorrow morning. The meeting is at nine. Mei gives him her number."
+    }
+  ]
+}
