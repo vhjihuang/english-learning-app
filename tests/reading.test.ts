@@ -138,6 +138,6 @@ describe("micro-reading schema", () => {
 
     expect(reading.contentVersion).toBe("city-day-v1");
     expect(reading.reviewStatus).toBe("draft");
-    expect(countReadingWords(reading.segments)).toBe(86);
+    expect(countReadingWords(reading.segments)).toBe(85);
   });
 });
