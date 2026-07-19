@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "city-day-v1",
+  "generatedAt": "2026-07-19T18:28:19.000+08:00",
+  "changeNote": "Initial micro-reading candidate for independent review.",
+  "id": "city-day",
+  "title": "A first day in the city",
+  "titleZh": "城市里的第一天",
+  "linkedScenarioIds": ["greeting", "directions"],
+  "purpose": "Understand a short story about asking for directions and meeting a new friend.",
+  "purposeZh": "理解一段关于问路和认识新朋友的短故事。",
+  "level": "L1",
+  "levelReason": "An 86-word present-tense story in five short chronological segments; city, long, way, bank, sees, hello, gives, too, kind, and first are concrete fixed story words.",
+  "targetWords": ["new", "morning", "street", "station", "where", "man", "go", "left", "near", "name", "from", "friend"],
+  "corePattern": {
+    "pattern": "Where is the + place, please?",
+    "explanationZh": "用 Where is the 加地点并在句尾使用 please 礼貌询问位置，例如：Where is the station, please? 本场景把 is、the 和 please 作为固定问路表达的一部分整体学习。"
+  },
+  "sourceType": "ai_candidate",
+  "sourceRef": "mvp-reading-city-day-v1",
+  "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-city-day-v1"},
+  "rightsStatus": "verified",
+  "reviewStatus": "draft",
+  "reviewMethod": "rules_and_ai",
+  "segments": [
+    {
+      "id": "city-day-segment-001",
+      "text": "Mei is new in the city. On her first morning, she walks down a long street.",
+      "textZh": "梅刚来到这座城市。第一天早上，她沿着一条长街往前走。",
+      "targetWords": ["new", "morning", "street"]
+    },
+    {
+      "id": "city-day-segment-002",
+      "text": "She needs the station but does not know the way. She asks a man, \"Where is the station, please?\"",
+      "textZh": "她要去车站，却不知道怎么走。她问一位男士：“请问车站在哪里？”",
+      "targetWords": ["station", "man", "where"]
+    },
+    {
+      "id": "city-day-segment-003",
+      "text": "He says, \"Go down this street and turn left. The station is near the bank.\"",
+      "textZh": "他说：“沿着这条街往前走，然后左转。车站就在银行附近。”",
+      "targetWords": ["go", "street", "left", "station", "near"]
+    },
+    {
+      "id": "city-day-segment-004",
+      "text": "At the station, Mei sees Lin. She says hello and gives her name. Lin gives his name too.",
+      "textZh": "在车站，梅见到了林。她向林问好并说出自己的名字，林也介绍了自己的名字。",
+      "targetWords": ["station", "name"]
+    },
+    {
+      "id": "city-day-segment-005",
+      "text": "Lin is from the city. He is kind, and Mei has a new friend on her first day.",
+      "textZh": "林来自这座城市。他很友善，梅在第一天就有了一位新朋友。",
+      "targetWords": ["from", "new", "friend"]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "city-day-comprehension-lin",
+      "fingerprint": "f4180af2a400f1cd85925fb7380d8824a95a4d57f4537b07f5cd08f2b83025e4",
+      "type": "multiple_choice",
+      "prompt": "Where does Mei meet Lin?",
+      "promptZh": "梅在哪里遇见林？",
+      "targetWords": ["where", "station"],
+      "options": ["At the station.", "At the bank.", "On the long street."],
+      "correctAnswer": "At the station."
+    },
+    {
+      "id": "city-day-fill-left",
+      "fingerprint": "8a13d70991523d4385b397e4a859a78e331da689c5036b04f8622fc5bbb754ff",
+      "type": "fill_blank",
+      "prompt": "Complete the direction with 'left'.",
+      "promptZh": "使用 left 补全方向指示。",
+      "targetWords": ["go", "street", "left"],
+      "text": "Go down this street and turn ___.",
+      "correctAnswer": "left"
+    },
+    {
+      "id": "city-day-retell",
+      "fingerprint": "83eec353e0d425d1799b1a8596512c06687052343f016a3cfbdd233f698f2079",
+      "type": "output",
+      "mode": "retell",
+      "prompt": "Retell how Mei finds the station and meets a new friend.",
+      "promptZh": "复述梅如何找到车站并认识新朋友。",
+      "targetWords": ["where", "station", "left", "new", "friend"],
+      "sampleAnswer": "Mei asks where the station is. She turns left, finds the station, and meets a new friend."
+    }
+  ]
+}

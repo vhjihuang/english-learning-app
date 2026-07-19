@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import { countReadingWords, validateReading } from "../src/content/reading.ts";
@@ -120,5 +122,22 @@ describe("micro-reading schema", () => {
     expect(() => validateReading(reading, knownWordIds)).toThrow(
       "Published reading content requires a complete passing review with no issues",
     );
+  });
+
+  it("validates the city-day candidate without publishing it", () => {
+    const wordLibrary = JSON.parse(
+      readFileSync("data/words/basic-english-850.json", "utf8"),
+    ) as { words: Array<{ id: string }> };
+    const candidate = JSON.parse(
+      readFileSync("data/readings/candidates/city-day.json", "utf8"),
+    ) as unknown;
+    const reading = validateReading(
+      candidate,
+      new Set(wordLibrary.words.map(({ id }) => id)),
+    );
+
+    expect(reading.contentVersion).toBe("city-day-v1");
+    expect(reading.reviewStatus).toBe("draft");
+    expect(countReadingWords(reading.segments)).toBe(86);
   });
 });
