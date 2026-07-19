@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "contentVersion": "health-v1",
-  "generatedAt": "2026-07-20T13:00:00.000+08:00",
+  "generatedAt": "2026-07-19T15:30:59.000+08:00",
   "changeNote": "Initial MVP candidate for independent review.",
   "id": "health",
   "title": "Health and urgent help",
@@ -11,7 +11,7 @@
   "targetWords": ["ill", "where", "pain", "head", "bad", "need", "help", "please", "go", "hospital", "come", "with"],
   "corePattern": {
     "pattern": "My + body part + hurts.",
-    "explanationZh": "用 My 加身体部位和 hurts 说明哪里疼，例如 My head hurts.。hurts 和 my 在本场景中作为固定症状表达整体学习。"
+    "explanationZh": "用 My + 单数身体部位 + hurts 表示哪里疼，例如 My head hurts.。本场景把 my 和 hurts 作为固定句型的一部分整体学习。"
   },
   "reviewStatus": "draft",
   "expressions": [
@@ -48,7 +48,7 @@
     {
       "id": "health-003",
       "text": "My head hurts.",
-      "textZh": "我的头疼。",
+      "textZh": "我头疼。",
       "level": "L0",
       "targetWords": ["head"],
       "grammarPoints": ["My + body part + hurts."],
