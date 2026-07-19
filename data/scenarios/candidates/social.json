@@ -6,8 +6,8 @@
   "id": "social",
   "title": "Invitations and social plans",
   "titleZh": "邀请与日常社交",
-  "realTask": "Invite someone to dinner, accept the invitation, politely decline a meeting place, and agree on a simple plan.",
-  "realTaskZh": "邀请别人吃晚饭，接受邀请，礼貌拒绝一个见面地点，并商定简单计划。",
+  "realTask": "Invite someone to dinner, accept the invitation, politely say one meeting place is too far, and agree on a simple plan.",
+  "realTaskZh": "邀请别人吃晚饭，接受邀请，礼貌说明一个见面地点太远，并商定简单计划。",
   "targetWords": ["like", "have", "together", "tomorrow", "night", "yes", "good", "time", "place", "far", "see", "there"],
   "corePattern": {
     "pattern": "Would you like to + activity + time?",
@@ -32,12 +32,12 @@
     },
     {
       "id": "social-002",
-      "text": "Yes, I'd like that.",
-      "textZh": "好啊，我愿意。",
+      "text": "Yes, I'd like to.",
+      "textZh": "好啊，我很乐意。",
       "level": "L1",
       "targetWords": ["yes", "like"],
-      "grammarPoints": ["I'd like + thing."],
-      "levelReason": "A short direct acceptance of the stated invitation; I'd and that are learned in the fixed response.",
+      "grammarPoints": ["I'd like to."],
+      "levelReason": "A short direct acceptance of the stated invitation; I'd and to are learned in the fixed response.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
@@ -107,12 +107,12 @@
     },
     {
       "id": "social-007",
-      "text": "We can have dinner at the restaurant.",
-      "textZh": "我们可以在餐厅吃晚饭。",
+      "text": "We can have dinner at my place.",
+      "textZh": "我们可以在我家吃晚饭。",
       "level": "L1",
-      "targetWords": ["have"],
+      "targetWords": ["have", "place"],
       "grammarPoints": ["We can have dinner at + place."],
-      "levelReason": "A short alternative plan with one concrete activity and location; we, can, dinner, at, the, and restaurant are learned in the fixed plan.",
+      "levelReason": "A short alternative plan with one concrete activity and location; we, can, dinner, at, and my are learned in the fixed plan.",
       "sourceType": "ai_candidate",
       "sourceRef": "mvp-social-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-social-candidate-v1"},
@@ -123,7 +123,7 @@
     {
       "id": "social-008",
       "text": "Good. See you there.",
-      "textZh": "好，到时见。",
+      "textZh": "好，那就在那里见。",
       "level": "L1",
       "targetWords": ["good", "see", "there"],
       "grammarPoints": ["See you there."],
@@ -147,9 +147,9 @@
     {"id": "social-turn-008", "speaker": "partner", "expressionId": "social-008"}
   ],
   "exercises": [
-    {"id": "social-comprehension-park", "fingerprint": "c7e86644d8d26e0e4a16a92cfc34d629edd9b9fa7ba75e7987876483b4159877", "type": "multiple_choice", "prompt": "According to the dialogue, why does the partner not want to meet at the park?", "promptZh": "根据对话，对方为什么不想在公园见面？", "targetWords": ["place", "far"], "options": ["The park is too far.", "The park is not good.", "The park is not open."], "correctAnswer": "The park is too far."},
-    {"id": "social-fill-tomorrow", "fingerprint": "3c122321616461ccda0150fdd0406303ed018088a1e512899eb68470d89ed525", "type": "fill_blank", "prompt": "Use 'tomorrow' to complete the dinner invitation.", "promptZh": "使用 tomorrow 补全晚餐邀请。", "targetWords": ["like", "have", "together", "tomorrow", "night"], "text": "Would you like to have dinner together ___ night?", "correctAnswer": "tomorrow"},
-    {"id": "social-read-invitation", "fingerprint": "b0438481e541fac6328708bbd0e9e240b6019644b35f7268ad83910ed80e7623", "type": "output", "mode": "read_aloud", "prompt": "Read the dinner invitation aloud.", "promptZh": "大声朗读晚餐邀请。", "targetWords": ["like", "have", "together", "tomorrow", "night"], "sampleAnswer": "Would you like to have dinner together tomorrow night?"},
-    {"id": "social-response-decline", "fingerprint": "71cfd428c224270c281903389a8f6667fe55a4ae4f08e4703b403fa60ba98afa", "type": "output", "mode": "situational_response", "prompt": "The suggested meeting place is too far. Decline the place politely.", "promptZh": "建议的见面地点太远。请礼貌拒绝这个地点。", "targetWords": ["place", "far"], "sampleAnswer": "I'm sorry. The place is too far."}
+    {"id": "social-comprehension-park", "fingerprint": "b94053eea885fad3667ae7abbe50649a5644f6de364ccd5f398bd413a7bce73a", "type": "multiple_choice", "prompt": "Why not the park?", "promptZh": "为什么不在公园见面？", "targetWords": ["far"], "options": ["The park is too far.", "The park is not good.", "The park is not open."], "correctAnswer": "The park is too far."},
+    {"id": "social-fill-tomorrow", "fingerprint": "c799acfb2c55f98b6497aee59a7a3897f44bec8e544259d496347ecf914d57ee", "type": "fill_blank", "prompt": "Complete the invitation with 'tomorrow'.", "promptZh": "使用 tomorrow 补全邀请。", "targetWords": ["like", "have", "together", "tomorrow", "night"], "text": "Would you like to have dinner together ___ night?", "correctAnswer": "tomorrow"},
+    {"id": "social-read-invitation", "fingerprint": "35529e593352b94f03bc08a6f54f9bf0d1f742c343391dea8ed6cdc91e8992e2", "type": "output", "mode": "read_aloud", "prompt": "Read the invitation aloud.", "promptZh": "大声朗读邀请。", "targetWords": ["like", "have", "together", "tomorrow", "night"], "sampleAnswer": "Would you like to have dinner together tomorrow night?"},
+    {"id": "social-response-decline", "fingerprint": "df9c176428533695b5c6217cb249082519329dcc9c7d2f881f4a8b95c1c16678", "type": "output", "mode": "situational_response", "prompt": "The park is too far. Say so politely.", "promptZh": "公园太远了。请礼貌说明。", "targetWords": ["far"], "sampleAnswer": "I'm sorry. The park is too far."}
   ]
 }
