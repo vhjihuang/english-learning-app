@@ -25,9 +25,11 @@ import {
   buildDailySession,
   getOrCreateDailySession,
   selectNewSessionItems,
+  selectReadingSessionItem,
   type DailySession,
 } from "./learning/daily-session.ts";
 import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
+import { loadReadingProgress } from "./learning/reading-progress.ts";
 import {
   createInitialReviewCards,
   ensureReviewCards,
@@ -84,7 +86,7 @@ const remainingReviewCards = computed(() => dueReviewCards.value.filter(({ id })
   dailyReviewCardIds.value.has(id),
 ));
 const dailyNewItems = computed(() =>
-  dailySession.value?.items.filter(({ kind }) => kind === "new") ?? [],
+  dailySession.value?.items.flatMap((item) => item.kind === "new" ? [item] : []) ?? [],
 );
 const dailyNewScenario = computed(() => {
   const item = dailyNewItems.value[0];
@@ -93,6 +95,14 @@ const dailyNewScenario = computed(() => {
       id === item.scenarioId && contentVersion === item.contentVersion,
     )
     : undefined;
+});
+const dailyReadingItem = computed(() =>
+  dailySession.value?.items.find((item) => item.kind === "reading"),
+);
+const dailyReading = computed(() => {
+  const item = dailyReadingItem.value;
+  const reading = item ? readingById(item.readingId) : undefined;
+  return reading?.contentVersion === item?.contentVersion ? reading : undefined;
 });
 const currentReview = computed(() => reviewQueue.value[reviewIndex.value]);
 const currentReviewExpression = computed(() =>
@@ -148,9 +158,14 @@ const canAdvance = computed(() => {
 onMounted(async () => {
   if (selectedReading) return;
   try {
-    const savedProgress = await Promise.all(publishedScenarios.map((item) =>
-      loadScenarioProgress(item.id, item.contentVersion),
-    ));
+    const [savedProgress, savedReadingProgress] = await Promise.all([
+      Promise.all(publishedScenarios.map((item) =>
+        loadScenarioProgress(item.id, item.contentVersion),
+      )),
+      Promise.all(publishedReadings.map((item) =>
+        loadReadingProgress(item.id, item.contentVersion),
+      )),
+    ]);
     const saved = savedProgress.find((item) =>
       item?.scenarioId === scenario.id && item.contentVersion === scenario.contentVersion,
     );
@@ -176,6 +191,16 @@ onMounted(async () => {
         progress: savedProgress.filter((item): item is NonNullable<typeof item> => Boolean(item)),
         currentScenarioId: scenario.id,
         dueCards: dueReviewCards.value,
+      }),
+      readingItem: selectReadingSessionItem({
+        readings: publishedReadings,
+        scenarios: publishedScenarios,
+        scenarioProgress: savedProgress.filter(
+          (item): item is NonNullable<typeof item> => Boolean(item),
+        ),
+        readingProgress: savedReadingProgress.filter(
+          (item): item is NonNullable<typeof item> => Boolean(item),
+        ),
       }),
     }));
   } catch {
@@ -574,7 +599,11 @@ function choiceClasses(option: string) {
             <div v-if="dailySession" class="mt-8 rounded-2xl border border-line bg-surface px-5 py-4">
               <p class="text-sm font-semibold">今天约 15 分钟</p>
               <p class="mt-2 text-sm leading-6 text-muted">
-                {{ scheduledReviewCount }} 张到期复习 · {{ dailyNewItems.length }} 条新表达；今天重新打开时任务不变。
+                {{ scheduledReviewCount }} 张到期复习 ·
+                {{ dailyReading ? "1 篇微阅读" : `${dailyNewItems.length} 条新表达` }}；今天重新打开时任务不变。
+              </p>
+              <p v-if="dailyReading" class="mt-2 text-sm leading-6 text-muted">
+                今日微阅读：{{ dailyReading.titleZh }}
               </p>
               <p v-if="dailyNewScenario" class="mt-2 text-sm leading-6 text-muted">
                 今日新学场景：{{ dailyNewScenario.titleZh }}
@@ -618,7 +647,15 @@ function choiceClasses(option: string) {
               <ArrowRight :size="19" aria-hidden="true" />
             </button>
             <a
-              v-if="dailyNewScenario && dailyNewScenario.id !== scenario.id"
+              v-if="dailyReading"
+              class="primary-button sm:max-w-xs"
+              :href="`?reading=${dailyReading.id}`"
+            >
+              阅读今日内容
+              <ArrowRight :size="19" aria-hidden="true" />
+            </a>
+            <a
+              v-else-if="dailyNewScenario && dailyNewScenario.id !== scenario.id"
               class="primary-button sm:max-w-xs"
               :href="`?scenario=${dailyNewScenario.id}`"
             >

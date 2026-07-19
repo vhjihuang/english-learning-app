@@ -7,17 +7,29 @@ import {
   transactionComplete,
 } from "./database.ts";
 import type { Scenario } from "../content/course.ts";
+import type { Reading } from "../content/reading.ts";
+import type { ReadingProgress } from "./reading-progress.ts";
 import type { ScenarioProgress } from "./progress.ts";
 import type { ReviewCard } from "./review-store.ts";
 
 const localDateSchema = z.iso.date();
-const itemSchema = z.object({
+const expressionItemSchema = z.object({
   id: z.string().trim().min(1),
   kind: z.enum(["review", "new"]),
   scenarioId: z.string().trim().min(1),
   expressionId: z.string().trim().min(1),
   contentVersion: z.string().trim().min(1),
 });
+const readingItemSchema = z.object({
+  id: z.string().trim().min(1),
+  kind: z.literal("reading"),
+  readingId: z.string().trim().min(1),
+  contentVersion: z.string().trim().min(1),
+});
+const itemSchema = z.discriminatedUnion("kind", [
+  expressionItemSchema,
+  readingItemSchema,
+]);
 
 export const dailySessionSchema = z.object({
   localDate: localDateSchema,
@@ -36,9 +48,12 @@ export const dailySessionSchema = z.object({
 
 export type DailySession = z.infer<typeof dailySessionSchema>;
 export type DailySessionItem = z.infer<typeof itemSchema>;
+export type DailyReadingSessionItem = z.infer<typeof readingItemSchema>;
 type NewSessionScenario = Pick<Scenario, "id" | "contentVersion"> & {
   expressions: Array<Pick<Scenario["expressions"][number], "id">>;
 };
+type SessionScenario = Pick<Scenario, "id" | "contentVersion">;
+type SessionReading = Pick<Reading, "id" | "contentVersion" | "linkedScenarioIds">;
 
 export function buildDailySession(input: {
   localDate: string;
@@ -46,6 +61,7 @@ export function buildDailySession(input: {
   createdAt: string;
   dueCards: ReviewCard[];
   newItems: DailySessionItem[];
+  readingItem?: DailyReadingSessionItem;
 }): DailySession {
   const reviews = input.dueCards.slice(0, 5).map((card) => ({
     id: `review:${card.id}`,
@@ -55,12 +71,51 @@ export function buildDailySession(input: {
     contentVersion: card.contentVersion,
   }));
   const newLimit = Math.min(4, Math.max(0, 5 - reviews.length));
+  const learningItems = input.readingItem && newLimit > 0
+    ? [input.readingItem]
+    : input.newItems.slice(0, newLimit);
   return dailySessionSchema.parse({
     localDate: input.localDate,
     timeZone: input.timeZone,
     createdAt: input.createdAt,
-    items: [...reviews, ...input.newItems.slice(0, newLimit)],
+    items: [...reviews, ...learningItems],
   });
+}
+
+export function selectReadingSessionItem(input: {
+  readings: SessionReading[];
+  scenarios: SessionScenario[];
+  scenarioProgress: ScenarioProgress[];
+  readingProgress: ReadingProgress[];
+}): DailyReadingSessionItem | undefined {
+  const completedScenarios = new Set(
+    input.scenarioProgress
+      .filter(({ completedAt }) => completedAt)
+      .map(({ scenarioId, contentVersion }) => `${scenarioId}:${contentVersion}`),
+  );
+  const completedReadings = new Set(
+    input.readingProgress
+      .filter(({ completedAt }) => completedAt)
+      .map(({ readingId, contentVersion }) => `${readingId}:${contentVersion}`),
+  );
+  const reading = input.readings.find((item) =>
+    !completedReadings.has(`${item.id}:${item.contentVersion}`)
+    && item.linkedScenarioIds.every((scenarioId) =>
+      input.scenarios.some((scenario) =>
+        scenario.id === scenarioId
+        && completedScenarios.has(`${scenario.id}:${scenario.contentVersion}`),
+      ),
+    ),
+  );
+
+  return reading
+    ? {
+        id: `reading:${reading.id}`,
+        kind: "reading",
+        readingId: reading.id,
+        contentVersion: reading.contentVersion,
+      }
+    : undefined;
 }
 
 export function selectNewSessionItems(input: {

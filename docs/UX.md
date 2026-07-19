@@ -14,12 +14,14 @@ flowchart TD
   Start["首次打开"] --> Onboarding["入门设置"]
   Onboarding --> Today["今日"]
   Today --> Learn["查看完整对话"]
+  Today --> Reading["完成今日微阅读"]
   Today --> Review["到期复习"]
   Learn --> Deepen["点击句子精学"]
   Deepen --> Practice["理解与填空"]
   Practice --> Output["朗读 / 复述 / 回应"]
   Output --> Done["今日完成"]
   Review --> Done
+  Reading --> Done
   Today --> Library["场景库"]
   Today --> Progress["进度"]
   Progress --> Settings["设置"]
@@ -67,6 +69,8 @@ flowchart TD
 │ [开始学习]                 │
 └──────────────────────────┘
 ```
+
+关联场景均已完成且存在未完成微阅读时，今日卡片将“今日场景”替换为“今日微阅读”，显示文章标题和“阅读今日内容”入口；同一天刷新仍保持原任务。
 
 ### 完整对话与句子精学
 

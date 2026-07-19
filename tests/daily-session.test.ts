@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildDailySession,
+  dailySessionSchema,
   selectNewSessionItems,
+  selectReadingSessionItem,
 } from "../src/learning/daily-session.ts";
 
 const card = (id: string, scenarioId = "dining") => ({
@@ -17,6 +19,35 @@ const card = (id: string, scenarioId = "dining") => ({
 });
 
 describe("daily session planning", () => {
+  it("keeps persisted expression-only sessions compatible", () => {
+    expect(dailySessionSchema.parse({
+      localDate: "2026-07-19",
+      timeZone: "Asia/Shanghai",
+      createdAt: "2026-07-19T01:00:00.000Z",
+      items: [{
+        id: "new:hello",
+        kind: "new",
+        scenarioId: "greeting",
+        expressionId: "hello",
+        contentVersion: "greeting-v1",
+      }],
+    }).items[0]?.kind).toBe("new");
+  });
+
+  it("accepts a reading item without expression fields", () => {
+    expect(dailySessionSchema.parse({
+      localDate: "2026-07-19",
+      timeZone: "Asia/Shanghai",
+      createdAt: "2026-07-19T01:00:00.000Z",
+      items: [{
+        id: "reading:city-day",
+        kind: "reading",
+        readingId: "city-day",
+        contentVersion: "city-day-v1",
+      }],
+    }).items[0]).toMatchObject({ kind: "reading", readingId: "city-day" });
+  });
+
   it("places due reviews before a stable, capped set of new expressions", () => {
     const session = buildDailySession({
       localDate: "2026-07-19",
@@ -79,5 +110,136 @@ describe("daily session planning", () => {
     });
 
     expect(session.items).toHaveLength(4);
+  });
+
+  it("uses one reading instead of new expressions when capacity remains", () => {
+    const readingItem = {
+      id: "reading:city-day",
+      kind: "reading" as const,
+      readingId: "city-day",
+      contentVersion: "city-day-v1",
+    };
+    const session = buildDailySession({
+      localDate: "2026-07-19",
+      timeZone: "Asia/Shanghai",
+      createdAt: "2026-07-19T01:00:00.000Z",
+      dueCards: [card("one"), card("two")],
+      newItems: [{
+        id: "new:three",
+        kind: "new",
+        scenarioId: "help",
+        expressionId: "three",
+        contentVersion: "help-v1",
+      }],
+      readingItem,
+    });
+
+    expect(session.items).toEqual([
+      expect.objectContaining({ kind: "review", id: "review:one" }),
+      expect.objectContaining({ kind: "review", id: "review:two" }),
+      readingItem,
+    ]);
+  });
+
+  it("does not schedule a reading when five reviews are due", () => {
+    const session = buildDailySession({
+      localDate: "2026-07-19",
+      timeZone: "Asia/Shanghai",
+      createdAt: "2026-07-19T01:00:00.000Z",
+      dueCards: ["one", "two", "three", "four", "five"].map((id) => card(id)),
+      newItems: [],
+      readingItem: {
+        id: "reading:city-day",
+        kind: "reading",
+        readingId: "city-day",
+        contentVersion: "city-day-v1",
+      },
+    });
+
+    expect(session.items).toHaveLength(5);
+    expect(session.items.every(({ kind }) => kind === "review")).toBe(true);
+  });
+
+  it("selects the first unlocked unfinished reading in stable order", () => {
+    const readings = [
+      {
+        id: "city-day",
+        contentVersion: "city-day-v1",
+        linkedScenarioIds: ["greeting", "directions"],
+      },
+      {
+        id: "blue-shirt",
+        contentVersion: "blue-shirt-v1",
+        linkedScenarioIds: ["shopping", "price"],
+      },
+    ];
+    const completeScenario = (scenarioId: string) => ({
+      scenarioId,
+      contentVersion: `${scenarioId}-v1`,
+      position: 6,
+      completedExerciseIds: [],
+      completedAt: "2026-07-18T05:00:00.000Z",
+      updatedAt: "2026-07-18T05:00:00.000Z",
+    });
+
+    expect(selectReadingSessionItem({
+      readings,
+      scenarios: ["greeting", "directions", "shopping", "price"].map((id) => ({
+        id,
+        contentVersion: `${id}-v1`,
+      })),
+      scenarioProgress: [
+        completeScenario("greeting"),
+        completeScenario("directions"),
+        completeScenario("shopping"),
+        completeScenario("price"),
+      ],
+      readingProgress: [],
+    })).toMatchObject({ readingId: "city-day" });
+
+    expect(selectReadingSessionItem({
+      readings,
+      scenarios: ["greeting", "directions", "shopping", "price"].map((id) => ({
+        id,
+        contentVersion: `${id}-v1`,
+      })),
+      scenarioProgress: [completeScenario("greeting")],
+      readingProgress: [],
+    })).toBeUndefined();
+
+    expect(selectReadingSessionItem({
+      readings,
+      scenarios: [
+        { id: "greeting", contentVersion: "greeting-v2" },
+        { id: "directions", contentVersion: "directions-v1" },
+      ],
+      scenarioProgress: [
+        completeScenario("greeting"),
+        completeScenario("directions"),
+      ],
+      readingProgress: [],
+    })).toBeUndefined();
+
+    expect(selectReadingSessionItem({
+      readings,
+      scenarios: ["greeting", "directions", "shopping", "price"].map((id) => ({
+        id,
+        contentVersion: `${id}-v1`,
+      })),
+      scenarioProgress: [
+        completeScenario("greeting"),
+        completeScenario("directions"),
+        completeScenario("shopping"),
+        completeScenario("price"),
+      ],
+      readingProgress: [{
+        readingId: "city-day",
+        contentVersion: "city-day-v1",
+        position: 5,
+        completedExerciseIds: [],
+        completedAt: "2026-07-18T05:00:00.000Z",
+        updatedAt: "2026-07-18T05:00:00.000Z",
+      }],
+    })).toMatchObject({ readingId: "blue-shirt" });
   });
 });

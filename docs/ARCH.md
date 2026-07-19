@@ -104,7 +104,7 @@ erDiagram
 | `ReadingProgress` | reading_id、content_version、position、completed_exercise_ids、completed_at | IndexedDB；独立恢复阅读位置，不混入场景进度。 |
 | `ScenarioProgress` | scenario_id、content_version、position、completed_exercise_ids、completed_at | IndexedDB；恢复场景位置并保留已完成练习，内容版本变化时使用新记录。 |
 | `DailySession` | local_date、timezone、goal、status | IndexedDB；同日任务稳定。 |
-| `DailyItem` | session_id、sentence_id、mode、order、completed_at | IndexedDB；新学、复习、听辨或输出任务。 |
+| `DailyItem` | kind、content_version、scenario_id/expression_id 或 reading_id | IndexedDB；用联合类型表示复习、新表达或微阅读，不为阅读伪造表达关联。 |
 | `ReviewCard` | scenario_id、expression_id、content_version、box、next_review_date、last_reviewed_at | IndexedDB；完成场景时按表达幂等创建，保存五盒状态和当地到期日期。 |
 | `ReviewLog` | review_card_id、grade、reviewed_at、previous_box、next_box、previous_next_review_date、next_review_date | IndexedDB；与复习卡在同一事务写入，保留可审计的评分与调度变化。 |
 
