@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "lodging-v1",
   "generatedAt": "2026-07-20T12:00:00.000+08:00",
-  "changeNote": "Initial MVP candidate for independent review.",
+  "changeNote": "Initial MVP content independently reviewed for local release.",
   "id": "lodging",
   "title": "Booking a room",
   "titleZh": "住宿与入住",
@@ -13,7 +13,13 @@
     "pattern": "I need to book + room. / Is the room + adjective? / My name is + name.",
     "explanationZh": "用 I need to book 加房间表达预订需求；用 Is the room 加形容词确认房间条件；用 My name is 加姓名办理入住。to、one、is、it、want、my、Lin 和 your 在本场景中作为固定住宿表达或标签整体学习。"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-lodging-v1-review-v1",
+    "checks": {"grammar": "pass", "naturalness": "pass", "translation": "pass", "difficulty": "pass", "scenarioMatch": "pass", "answerUniqueness": "pass"},
+    "issues": []
+  },
   "expressions": [
     {
       "id": "lodging-001",
@@ -27,7 +33,7 @@
       "sourceRef": "mvp-lodging-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-lodging-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -42,7 +48,7 @@
       "sourceRef": "mvp-lodging-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-lodging-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -57,7 +63,7 @@
       "sourceRef": "mvp-lodging-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-lodging-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -72,7 +78,7 @@
       "sourceRef": "mvp-lodging-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-lodging-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -87,7 +93,7 @@
       "sourceRef": "mvp-lodging-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-lodging-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -102,7 +108,7 @@
       "sourceRef": "mvp-lodging-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-lodging-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -117,7 +123,7 @@
       "sourceRef": "mvp-lodging-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-lodging-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     },
     {
@@ -132,7 +138,7 @@
       "sourceRef": "mvp-lodging-candidate-v1",
       "generation": {"model": "gpt-5", "promptVersion": "mvp-lodging-candidate-v1"},
       "rightsStatus": "verified",
-      "reviewStatus": "draft",
+      "reviewStatus": "published",
       "reviewMethod": "rules_and_ai"
     }
   ],

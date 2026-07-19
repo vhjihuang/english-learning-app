@@ -2,6 +2,7 @@ import diningData from "../../data/scenarios/dining.json" with { type: "json" };
 import directionsData from "../../data/scenarios/directions.json" with { type: "json" };
 import greetingData from "../../data/scenarios/greeting.json" with { type: "json" };
 import helpData from "../../data/scenarios/help.json" with { type: "json" };
+import lodgingData from "../../data/scenarios/lodging.json" with { type: "json" };
 import priceData from "../../data/scenarios/price.json" with { type: "json" };
 import shoppingData from "../../data/scenarios/shopping.json" with { type: "json" };
 import timeData from "../../data/scenarios/time.json" with { type: "json" };
@@ -17,6 +18,7 @@ export const publishedScenarios = [
   priceData,
   shoppingData,
   travelData,
+  lodgingData,
   helpData,
 ] as unknown as Scenario[];
 export const defaultScenario = publishedScenarios[0];
