@@ -86,6 +86,8 @@ describe("micro-reading schema", () => {
       "blue-shirt",
       "dinner-tomorrow",
       "late-train-room",
+      "morning-meeting",
+      "help-at-station",
     ]);
     expect(readingById("city-day")?.reviewStatus).toBe("published");
     expect(readingById("unknown")).toBeUndefined();
@@ -145,13 +147,13 @@ describe("micro-reading schema", () => {
     );
 
     expect(readings.map(({ reviewStatus }) => reviewStatus)).toEqual(
-      Array.from({ length: 4 }, () => "published"),
+      Array.from({ length: 6 }, () => "published"),
     );
     expect(readings.map(({ review }) => review?.issues)).toEqual(
-      Array.from({ length: 4 }, () => []),
+      Array.from({ length: 6 }, () => []),
     );
     expect(readings.map(({ segments }) => countReadingWords(segments))).toEqual([
-      85, 89, 89, 90,
+      85, 89, 89, 90, 88, 79,
     ]);
   });
 });

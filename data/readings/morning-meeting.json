@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "morning-meeting-v1",
   "generatedAt": "2026-07-19T22:04:41.000+08:00",
-  "changeNote": "Initial micro-reading candidate for independent review.",
+  "changeNote": "Initial micro-reading content independently reviewed for local release.",
   "id": "morning-meeting",
   "title": "A meeting tomorrow morning",
   "titleZh": "明早的会议",
@@ -20,8 +20,14 @@
   "sourceRef": "mvp-reading-morning-meeting-v1",
   "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-morning-meeting-v1"},
   "rightsStatus": "verified",
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
   "reviewMethod": "rules_and_ai",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-second-reading-batch-v1-review-v2",
+    "checks": {"grammar": "pass", "naturalness": "pass", "translation": "pass", "difficulty": "pass", "scenarioMatch": "pass", "answerUniqueness": "pass"},
+    "issues": []
+  },
   "segments": [
     {
       "id": "morning-meeting-segment-001",
