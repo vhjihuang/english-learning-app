@@ -1,11 +1,12 @@
 export const SCENARIO_PROGRESS_STORE = "scenario-progress";
+export const READING_PROGRESS_STORE = "reading-progress";
 export const REVIEW_CARDS_STORE = "review-cards";
 export const REVIEW_DATE_INDEX = "by-next-review-date";
 export const REVIEW_LOGS_STORE = "review-logs";
 export const DAILY_SESSIONS_STORE = "daily-sessions";
 
 const DATABASE_NAME = "english-learning-app";
-const DATABASE_VERSION = 4;
+const DATABASE_VERSION = 5;
 
 let databasePromise: Promise<IDBDatabase> | undefined;
 
@@ -19,6 +20,9 @@ export function openDatabase(): Promise<IDBDatabase> {
     request.onupgradeneeded = () => {
       if (!request.result.objectStoreNames.contains(SCENARIO_PROGRESS_STORE)) {
         request.result.createObjectStore(SCENARIO_PROGRESS_STORE, { keyPath: "key" });
+      }
+      if (!request.result.objectStoreNames.contains(READING_PROGRESS_STORE)) {
+        request.result.createObjectStore(READING_PROGRESS_STORE, { keyPath: "key" });
       }
 
       const reviewCards = request.result.objectStoreNames.contains(REVIEW_CARDS_STORE)

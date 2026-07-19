@@ -101,6 +101,7 @@ erDiagram
 | `SentenceWord` | sentence_id、word_id、offset、is_target | 静态 JSON；解决一句多词关联。 |
 | `Reading` | content_version、level、linked_scenario_ids、target_words、review_status | 静态 JSON；60–90 词的版本化微阅读内容包。 |
 | `ReadingSegment` | reading_id、text、text_zh、target_words、order | 静态 JSON；逐段展示、翻译和朗读，不重复存储全文。 |
+| `ReadingProgress` | reading_id、content_version、position、completed_exercise_ids、completed_at | IndexedDB；独立恢复阅读位置，不混入场景进度。 |
 | `ScenarioProgress` | scenario_id、content_version、position、completed_exercise_ids、completed_at | IndexedDB；恢复场景位置并保留已完成练习，内容版本变化时使用新记录。 |
 | `DailySession` | local_date、timezone、goal、status | IndexedDB；同日任务稳定。 |
 | `DailyItem` | session_id、sentence_id、mode、order、completed_at | IndexedDB；新学、复习、听辨或输出任务。 |

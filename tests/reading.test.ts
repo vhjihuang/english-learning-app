@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { countReadingWords, validateReading } from "../src/content/reading.ts";
+import { publishedReadings, readingById } from "../src/content/readings.ts";
 
 const knownWordIds = new Set(["be", "from", "good", "hello", "i", "name", "what", "you"]);
 
@@ -79,6 +80,12 @@ function validReading() {
 }
 
 describe("micro-reading schema", () => {
+  it("registers the published micro-readings", () => {
+    expect(publishedReadings.map(({ id }) => id)).toEqual(["city-day"]);
+    expect(readingById("city-day")?.reviewStatus).toBe("published");
+    expect(readingById("unknown")).toBeUndefined();
+  });
+
   it("accepts a complete 60-word reading candidate", () => {
     const reading = validateReading(validReading(), knownWordIds);
 

@@ -11,12 +11,15 @@ import {
 } from "@lucide/vue";
 import { computed, onMounted, ref, watch } from "vue";
 
+import ReadingView from "./components/ReadingView.vue";
+
 import type { Exercise } from "./content/course.ts";
 import {
   publishedExpressionById,
   publishedScenarios,
   scenarioById,
 } from "./content/scenarios.ts";
+import { publishedReadings, readingById } from "./content/readings.ts";
 import { answersMatch } from "./learning/answers.ts";
 import {
   buildDailySession,
@@ -39,6 +42,7 @@ import {
 } from "./learning/review.ts";
 
 const scenario = scenarioById(new URLSearchParams(window.location.search).get("scenario"));
+const selectedReading = readingById(new URLSearchParams(window.location.search).get("reading"));
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
 const totalItems = 1 + scenario.exercises.length;
 const targetWordsLabel = scenario.targetWords.map((word) => (word === "i" ? "I" : word)).join(" · ");
@@ -142,6 +146,7 @@ const canAdvance = computed(() => {
 });
 
 onMounted(async () => {
+  if (selectedReading) return;
   try {
     const savedProgress = await Promise.all(publishedScenarios.map((item) =>
       loadScenarioProgress(item.id, item.contentVersion),
@@ -381,7 +386,8 @@ function choiceClasses(option: string) {
 </script>
 
 <template>
-  <main class="min-h-svh bg-paper px-4 py-5 sm:px-6 sm:py-8">
+  <ReadingView v-if="selectedReading" :reading="selectedReading" />
+  <main v-else class="min-h-svh bg-paper px-4 py-5 sm:px-6 sm:py-8">
     <div class="mx-auto flex min-h-[calc(100svh-2.5rem)] max-w-2xl flex-col sm:min-h-[calc(100svh-4rem)]">
       <section
         v-if="restoringProgress"
@@ -431,6 +437,21 @@ function choiceClasses(option: string) {
             :aria-current="item.id === scenario.id ? 'page' : undefined"
           >
             {{ item.titleZh }}
+          </a>
+        </nav>
+
+        <nav
+          v-if="!reviewing"
+          class="mb-6 flex flex-wrap gap-2"
+          aria-label="选择微阅读"
+        >
+          <a
+            v-for="item in publishedReadings"
+            :key="item.id"
+            :href="`?reading=${item.id}`"
+            class="inline-flex min-h-10 items-center rounded-full border border-line bg-surface px-4 text-sm font-semibold transition hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            微阅读 · {{ item.titleZh }}
           </a>
         </nav>
 
