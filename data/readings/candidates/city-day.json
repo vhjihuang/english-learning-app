@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "contentVersion": "city-day-v1",
-  "generatedAt": "2026-07-19T18:52:37.000+08:00",
-  "changeNote": "Revised draft with natural travel language, direct introductions, and clearer friendship context.",
+  "generatedAt": "2026-07-19T19:02:28.000+08:00",
+  "changeNote": "Revised draft with natural language, clearer friendship context, and complete L1 fixed-word rationale.",
   "id": "city-day",
   "title": "A first day in the city",
   "titleZh": "城市里的第一天",
@@ -10,7 +10,7 @@
   "purpose": "Understand a short story about asking for directions and meeting a new friend.",
   "purposeZh": "理解一段关于问路和认识新朋友的短故事。",
   "level": "L1",
-  "levelReason": "An 85-word present-tense story in five short chronological segments; city, long, asks, bank, sees, hello, says, lunch, kind, and first are concrete fixed story words.",
+  "levelReason": "An 85-word present-tense story in five short chronological segments. Mei and Lin are names; she, her, and my are fixed pronoun forms. Is, walks, needs, says, sees, and has are fixed present-tense forms of be, walk, need, say, see, and have. City, asks, bank, hello, and lunch are concrete fixed story words.",
   "targetWords": ["new", "morning", "street", "station", "where", "man", "go", "left", "near", "name", "from", "friend"],
   "corePattern": {
     "pattern": "Where is the + common place noun, please?",
