@@ -1,6 +1,7 @@
 import diningData from "../../data/scenarios/dining.json" with { type: "json" };
 import directionsData from "../../data/scenarios/directions.json" with { type: "json" };
 import greetingData from "../../data/scenarios/greeting.json" with { type: "json" };
+import healthData from "../../data/scenarios/health.json" with { type: "json" };
 import helpData from "../../data/scenarios/help.json" with { type: "json" };
 import lodgingData from "../../data/scenarios/lodging.json" with { type: "json" };
 import priceData from "../../data/scenarios/price.json" with { type: "json" };
@@ -20,6 +21,7 @@ export const publishedScenarios = [
   travelData,
   lodgingData,
   helpData,
+  healthData,
 ] as unknown as Scenario[];
 export const defaultScenario = publishedScenarios[0];
 export function scenarioById(id: string | null): Scenario {

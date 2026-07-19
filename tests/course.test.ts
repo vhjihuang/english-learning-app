@@ -134,10 +134,11 @@ describe("Alpha course schemas", () => {
       "travel",
       "lodging",
       "help",
+      "health",
     ]);
     expect(publishedScenarios.every(({ reviewStatus }) => reviewStatus === "published")).toBe(true);
     expect(defaultScenario.id).toBe("dining");
-    expect(publishedExpressionById.size).toBe(72);
+    expect(publishedExpressionById.size).toBe(80);
   });
 
   it("selects a published scenario by ID and falls back to the default", () => {
@@ -149,6 +150,7 @@ describe("Alpha course schemas", () => {
     expect(scenarioById("travel").id).toBe("travel");
     expect(scenarioById("lodging").id).toBe("lodging");
     expect(scenarioById("help").id).toBe("help");
+    expect(scenarioById("health").id).toBe("health");
     expect(scenarioById("unknown")).toBe(defaultScenario);
   });
 
@@ -363,12 +365,12 @@ describe("Alpha course schemas", () => {
     expect(publishedScenarios.map(({ id }) => id)).toContain("lodging");
   });
 
-  it("validates the health candidate without publishing it", () => {
+  it("validates the independently reviewed health content", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
     ) as { words: Array<{ id: string }> };
     const candidate = JSON.parse(
-      readFileSync("data/scenarios/candidates/health.json", "utf8"),
+      readFileSync("data/scenarios/health.json", "utf8"),
     ) as unknown;
     const scenario = validateScenario(
       candidate,
@@ -376,8 +378,9 @@ describe("Alpha course schemas", () => {
     );
 
     expect(scenario.contentVersion).toBe("health-v1");
-    expect(scenario.reviewStatus).toBe("draft");
-    expect(publishedScenarios.map(({ id }) => id)).not.toContain("health");
+    expect(scenario.reviewStatus).toBe("published");
+    expect(scenario.review?.issues).toEqual([]);
+    expect(publishedScenarios.map(({ id }) => id)).toContain("health");
   });
 
   it("validates the independently reviewed dining content", () => {
