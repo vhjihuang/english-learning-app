@@ -10,7 +10,7 @@
   "purpose": "Understand a short story about asking for repetition and getting help for head pain.",
   "purposeZh": "理解一段关于请求重复并为头痛寻求帮助的短故事。",
   "level": "L1",
-  "levelReason": "A 76-word present-tense help story in five chronological segments. Mei and Lin are names; she, her, he, it, me, they, and you are fixed pronoun forms. Is, feels, has, sees, says, speaks, asks, gets, and go are fixed present-tense forms. Hurts is part of the fixed body-pain pattern. Train station, quickly, understand, water, and together are concrete fixed help and travel words.",
+  "levelReason": "A 79-word present-tense help story in five chronological segments. Mei and Lin are names; she, her, he, me, they, and you are fixed pronoun forms. Is, feels, hurts, sees, says, asks, gets, and go are fixed present-tense forms. Train station, quickly, understand, water, very, and together are concrete fixed help and travel words.",
   "targetWords": ["ill", "pain", "head", "bad", "need", "help", "please", "say", "that", "again", "hospital", "with"],
   "corePattern": {
     "pattern": "Please say that again.",
@@ -25,21 +25,21 @@
   "segments": [
     {
       "id": "help-at-station-segment-001",
-      "text": "Mei is at the train station. She feels ill. She has pain in her head, and it is bad.",
+      "text": "Mei is at the train station. She feels ill. Her head hurts, and the pain is very bad.",
       "textZh": "梅在火车站。她觉得不舒服，头痛得很厉害。",
       "targetWords": ["ill", "pain", "head", "bad"]
     },
     {
       "id": "help-at-station-segment-002",
-      "text": "She sees Lin and says, \"I need help, please. My head hurts.\"",
-      "textZh": "她看到林，说：“请帮帮我。我的头很痛。”",
-      "targetWords": ["need", "help", "please", "head"]
+      "text": "She sees Lin and says, \"I need help, please.\"",
+      "textZh": "她看到林，说：“请帮帮我。”",
+      "targetWords": ["need", "help", "please"]
     },
     {
       "id": "help-at-station-segment-003",
-      "text": "Lin speaks quickly. Mei says, \"I do not understand. Please say that again.\"",
-      "textZh": "林说得很快。梅说：“我没听懂，请再说一遍。”",
-      "targetWords": ["please", "say", "that", "again"]
+      "text": "Lin says quickly, \"You need to go to the hospital.\" Mei says, \"I do not understand. Please say that again.\"",
+      "textZh": "林很快地说：“你需要去医院。”梅说：“我没听懂，请再说一遍。”",
+      "targetWords": ["need", "hospital", "please", "say", "that", "again"]
     },
     {
       "id": "help-at-station-segment-004",

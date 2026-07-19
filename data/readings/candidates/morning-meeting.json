@@ -10,7 +10,7 @@
   "purpose": "Understand a short workplace story about confirming a meeting time and sharing a phone number.",
   "purposeZh": "理解一段关于确认会议时间并留下电话号码的职场短故事。",
   "level": "L1",
-  "levelReason": "An 88-word present-tense workplace story in five chronological segments. Mei and Lin are names; she, her, he, him, me, and you are fixed pronoun forms. Is, tells, says, asks, gives, changes, and comes are fixed present-tense forms. Nine, phone, call, if, and the next morning are concrete fixed work and schedule expressions.",
+  "levelReason": "An 88-word present-tense workplace story in five chronological segments. Mei and Lin are names; she, her, he, him, me, and you are fixed pronoun forms. Is, tells, says, asks, gives, changes, and comes are fixed present-tense forms. Nine, ten, and twelve are fixed time labels. Phone, call, if, and the next morning are concrete fixed work and schedule expressions.",
   "targetWords": ["work", "at", "office", "manager", "meeting", "have", "tomorrow", "morning", "time", "come", "good", "number"],
   "corePattern": {
     "pattern": "Can you come at + time?",
