@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "blue-shirt-v1",
   "generatedAt": "2026-07-19T20:11:27.000+08:00",
-  "changeNote": "Initial micro-reading candidate for independent review.",
+  "changeNote": "Initial micro-reading content independently reviewed for local release.",
   "id": "blue-shirt",
   "title": "A blue shirt",
   "titleZh": "一件蓝色衬衫",
@@ -10,7 +10,7 @@
   "purpose": "Understand a short story about choosing a shirt, asking its price, and paying for it.",
   "purposeZh": "理解一段关于挑选衬衫、询问价格并付款的短故事。",
   "level": "L1",
-  "levelReason": "A 90-word present-tense shopping story in five chronological segments. Mei is a name; she, her, and you are fixed pronoun forms. Needs, goes, says, has, asks, tries, gives, and takes are fixed present-tense forms. Shirt, shop, woman, dollars, money, and thank you are concrete fixed shopping words.",
+  "levelReason": "An 89-word present-tense shopping story in five chronological segments. Mei is a name; she, her, and you are fixed pronoun forms. Needs, goes, says, has, asks, gives, and takes are fixed present-tense forms. Shirt, shop, woman, dollars, money, and thank you are concrete fixed shopping words.",
   "targetWords": ["work", "small", "morning", "have", "this", "blue", "size", "good", "much", "price", "change"],
   "corePattern": {
     "pattern": "How much is + item?",
@@ -20,8 +20,14 @@
   "sourceRef": "mvp-reading-blue-shirt-v1",
   "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-blue-shirt-v1"},
   "rightsStatus": "verified",
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
   "reviewMethod": "rules_and_ai",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-first-reading-batch-v1-review-v2",
+    "checks": {"grammar": "pass", "naturalness": "pass", "translation": "pass", "difficulty": "pass", "scenarioMatch": "pass", "answerUniqueness": "pass"},
+    "issues": []
+  },
   "segments": [
     {
       "id": "blue-shirt-segment-001",
@@ -57,11 +63,11 @@
   "exercises": [
     {
       "id": "blue-shirt-comprehension-shop",
-      "fingerprint": "963de4cc061705e7a86ed0496aa07e9e8fd113711c6cbdd9a6b66e39b7d08e0e",
+      "fingerprint": "81e82759fd291d69d5354274abdea6cd59f442052fdf3de6011e5741cbeac7e4",
       "type": "multiple_choice",
-      "prompt": "Where does Mei go before work?",
-      "promptZh": "梅上班前去了哪里？",
-      "targetWords": ["work", "small"],
+      "prompt": "Where does Mei go to buy a shirt?",
+      "promptZh": "梅去哪里买衬衫？",
+      "targetWords": ["small"],
       "options": ["A small shop.", "A train station.", "An office."],
       "correctAnswer": "A small shop."
     },

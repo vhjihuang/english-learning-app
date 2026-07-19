@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "dinner-tomorrow-v1",
   "generatedAt": "2026-07-19T20:11:27.000+08:00",
-  "changeNote": "Initial micro-reading candidate for independent review.",
+  "changeNote": "Initial micro-reading content independently reviewed for local release.",
   "id": "dinner-tomorrow",
   "title": "Dinner tomorrow night",
   "titleZh": "明晚一起吃饭",
@@ -10,7 +10,7 @@
   "purpose": "Understand a short story about accepting a dinner invitation and ordering food.",
   "purposeZh": "理解一段关于接受晚餐邀请并点餐的短故事。",
   "level": "L1",
-  "levelReason": "An 89-word present-tense story in five chronological segments. Lin and Mei are names; he and you are fixed pronoun forms. Sees, says, asks, and smiles are fixed present-tense forms. After work, dinner, idea, seven, restaurant, server, and thank you are concrete fixed social and dining expressions.",
+  "levelReason": "An 89-word present-tense story in five short chronological segments. Lin and Mei are names; he and you are fixed pronoun forms. Sees, says, asks, and smiles are fixed present-tense forms. Dinner, idea, seven, the next night, restaurant, server, good night, and thank you are concrete fixed social and dining expressions.",
   "targetWords": ["together", "tomorrow", "night", "good", "time", "place", "far", "ready", "order", "fish", "bread", "water"],
   "corePattern": {
     "pattern": "Would you like to + activity + time?",
@@ -20,13 +20,19 @@
   "sourceRef": "mvp-reading-dinner-tomorrow-v1",
   "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-dinner-tomorrow-v1"},
   "rightsStatus": "verified",
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
   "reviewMethod": "rules_and_ai",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-first-reading-batch-v1-review-v2",
+    "checks": {"grammar": "pass", "naturalness": "pass", "translation": "pass", "difficulty": "pass", "scenarioMatch": "pass", "answerUniqueness": "pass"},
+    "issues": []
+  },
   "segments": [
     {
       "id": "dinner-tomorrow-segment-001",
-      "text": "Lin sees Mei after work. He says, \"Would you like to have dinner together tomorrow night?\"",
-      "textZh": "下班后，林见到了梅。他问：“你愿意明晚一起吃饭吗？”",
+      "text": "Lin sees Mei. He says, \"Would you like to have dinner together tomorrow night?\"",
+      "textZh": "林见到了梅。他问：“你愿意明晚一起吃饭吗？”",
       "targetWords": ["together", "tomorrow", "night"]
     },
     {
@@ -37,8 +43,8 @@
     },
     {
       "id": "dinner-tomorrow-segment-003",
-      "text": "At the restaurant, a server asks, \"Are you ready to order?\" Mei says, \"I'd like the fish, please.\"",
-      "textZh": "到了餐厅，服务员问：“可以点餐了吗？”梅说：“我想要鱼，谢谢。”",
+      "text": "The next night, at the restaurant, a server asks, \"Are you ready to order?\" Mei says, \"I'd like the fish, please.\"",
+      "textZh": "第二天晚上，在餐厅里，服务员问：“可以点餐了吗？”梅说：“我想要鱼，谢谢。”",
       "targetWords": ["ready", "order", "fish"]
     },
     {
@@ -49,9 +55,9 @@
     },
     {
       "id": "dinner-tomorrow-segment-005",
-      "text": "After dinner, Mei says, \"This is a good place.\" Lin smiles. \"See you tomorrow,\" he says.",
-      "textZh": "晚饭后，梅说：“这里真不错。”林笑了笑，说：“明天见。”",
-      "targetWords": ["good", "place", "tomorrow"]
+      "text": "After dinner, Mei says, \"This is a good place.\" Lin smiles and says, \"Good night.\"",
+      "textZh": "晚饭后，梅说：“这里真不错。”林笑着说：“晚安。”",
+      "targetWords": ["good", "place", "night"]
     }
   ],
   "exercises": [

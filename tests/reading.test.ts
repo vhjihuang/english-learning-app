@@ -81,7 +81,12 @@ function validReading() {
 
 describe("micro-reading schema", () => {
   it("registers the published micro-readings", () => {
-    expect(publishedReadings.map(({ id }) => id)).toEqual(["city-day"]);
+    expect(publishedReadings.map(({ id }) => id)).toEqual([
+      "city-day",
+      "blue-shirt",
+      "dinner-tomorrow",
+      "late-train-room",
+    ]);
     expect(readingById("city-day")?.reviewStatus).toBe("published");
     expect(readingById("unknown")).toBeUndefined();
   });
@@ -131,21 +136,22 @@ describe("micro-reading schema", () => {
     );
   });
 
-  it("validates the independently reviewed city-day reading", () => {
+  it("validates the independently reviewed micro-readings", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
     ) as { words: Array<{ id: string }> };
-    const candidate = JSON.parse(
-      readFileSync("data/readings/city-day.json", "utf8"),
-    ) as unknown;
-    const reading = validateReading(
-      candidate,
-      new Set(wordLibrary.words.map(({ id }) => id)),
+    const readings = publishedReadings.map((reading) =>
+      validateReading(reading, new Set(wordLibrary.words.map(({ id }) => id))),
     );
 
-    expect(reading.contentVersion).toBe("city-day-v1");
-    expect(reading.reviewStatus).toBe("published");
-    expect(reading.review?.issues).toEqual([]);
-    expect(countReadingWords(reading.segments)).toBe(85);
+    expect(readings.map(({ reviewStatus }) => reviewStatus)).toEqual(
+      Array.from({ length: 4 }, () => "published"),
+    );
+    expect(readings.map(({ review }) => review?.issues)).toEqual(
+      Array.from({ length: 4 }, () => []),
+    );
+    expect(readings.map(({ segments }) => countReadingWords(segments))).toEqual([
+      85, 89, 89, 90,
+    ]);
   });
 });
