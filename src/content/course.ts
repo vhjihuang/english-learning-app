@@ -2,12 +2,12 @@ import { z } from "zod";
 
 export const BLANK_MARKER = "___";
 
-const idSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-const nonEmptyTextSchema = z.string().trim().min(1);
+export const idSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+export const nonEmptyTextSchema = z.string().trim().min(1);
 const wordIdSchema = z.string().regex(/^[a-z]+$/);
 const fingerprintSchema = z.string().regex(/^[a-f0-9]{64}$/);
 
-function uniqueWordIdsSchema(minimum: number, maximum?: number) {
+export function uniqueWordIdsSchema(minimum: number, maximum?: number) {
   let schema = z.array(wordIdSchema).min(minimum);
   if (maximum !== undefined) schema = schema.max(maximum);
 
@@ -156,7 +156,7 @@ export const fillBlankExerciseSchema = z
 export const outputExerciseSchema = z.object({
   ...exerciseBaseShape,
   type: z.literal("output"),
-  mode: z.enum(["read_aloud", "situational_response"]),
+  mode: z.enum(["read_aloud", "situational_response", "retell"]),
   sampleAnswer: nonEmptyTextSchema,
 });
 
