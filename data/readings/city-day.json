@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "contentVersion": "city-day-v1",
   "generatedAt": "2026-07-19T19:02:28.000+08:00",
-  "changeNote": "Revised draft with natural language, clearer friendship context, and complete L1 fixed-word rationale.",
+  "changeNote": "Initial micro-reading content independently reviewed for local release.",
   "id": "city-day",
   "title": "A first day in the city",
   "titleZh": "城市里的第一天",
@@ -20,8 +20,14 @@
   "sourceRef": "mvp-reading-city-day-v1",
   "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-city-day-v1"},
   "rightsStatus": "verified",
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
   "reviewMethod": "rules_and_ai",
+  "review": {
+    "reviewModel": "gpt-5",
+    "promptVersion": "independent-city-day-v1-review-v3",
+    "checks": {"grammar": "pass", "naturalness": "pass", "translation": "pass", "difficulty": "pass", "scenarioMatch": "pass", "answerUniqueness": "pass"},
+    "issues": []
+  },
   "segments": [
     {
       "id": "city-day-segment-001",

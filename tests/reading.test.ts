@@ -124,12 +124,12 @@ describe("micro-reading schema", () => {
     );
   });
 
-  it("validates the city-day candidate without publishing it", () => {
+  it("validates the independently reviewed city-day reading", () => {
     const wordLibrary = JSON.parse(
       readFileSync("data/words/basic-english-850.json", "utf8"),
     ) as { words: Array<{ id: string }> };
     const candidate = JSON.parse(
-      readFileSync("data/readings/candidates/city-day.json", "utf8"),
+      readFileSync("data/readings/city-day.json", "utf8"),
     ) as unknown;
     const reading = validateReading(
       candidate,
@@ -137,7 +137,8 @@ describe("micro-reading schema", () => {
     );
 
     expect(reading.contentVersion).toBe("city-day-v1");
-    expect(reading.reviewStatus).toBe("draft");
+    expect(reading.reviewStatus).toBe("published");
+    expect(reading.review?.issues).toEqual([]);
     expect(countReadingWords(reading.segments)).toBe(85);
   });
 });
