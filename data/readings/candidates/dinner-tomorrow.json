@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "dinner-tomorrow-v1",
+  "generatedAt": "2026-07-19T20:11:27.000+08:00",
+  "changeNote": "Initial micro-reading candidate for independent review.",
+  "id": "dinner-tomorrow",
+  "title": "Dinner tomorrow night",
+  "titleZh": "明晚一起吃饭",
+  "linkedScenarioIds": ["social", "dining"],
+  "purpose": "Understand a short story about accepting a dinner invitation and ordering food.",
+  "purposeZh": "理解一段关于接受晚餐邀请并点餐的短故事。",
+  "level": "L1",
+  "levelReason": "An 89-word present-tense story in five chronological segments. Lin and Mei are names; he and you are fixed pronoun forms. Sees, says, asks, and smiles are fixed present-tense forms. After work, dinner, idea, seven, restaurant, server, and thank you are concrete fixed social and dining expressions.",
+  "targetWords": ["together", "tomorrow", "night", "good", "time", "place", "far", "ready", "order", "fish", "bread", "water"],
+  "corePattern": {
+    "pattern": "Would you like to + activity + time?",
+    "explanationZh": "用 Would you like to 加活动和时间发出礼貌邀请，例如：Would you like to have dinner together tomorrow night? 本篇把 would、you、like、to、have 和 dinner 作为固定邀请表达的一部分整体学习。"
+  },
+  "sourceType": "ai_candidate",
+  "sourceRef": "mvp-reading-dinner-tomorrow-v1",
+  "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-dinner-tomorrow-v1"},
+  "rightsStatus": "verified",
+  "reviewStatus": "draft",
+  "reviewMethod": "rules_and_ai",
+  "segments": [
+    {
+      "id": "dinner-tomorrow-segment-001",
+      "text": "Lin sees Mei after work. He says, \"Would you like to have dinner together tomorrow night?\"",
+      "textZh": "下班后，林见到了梅。他问：“你愿意明晚一起吃饭吗？”",
+      "targetWords": ["together", "tomorrow", "night"]
+    },
+    {
+      "id": "dinner-tomorrow-segment-002",
+      "text": "Mei says, \"Yes, that is a good idea. What time?\" Lin says, \"At seven. The place is not far.\"",
+      "textZh": "梅说：“好啊，这个主意不错。几点？”林说：“七点。那个地方不远。”",
+      "targetWords": ["good", "time", "place", "far"]
+    },
+    {
+      "id": "dinner-tomorrow-segment-003",
+      "text": "At the restaurant, a server asks, \"Are you ready to order?\" Mei says, \"I'd like the fish, please.\"",
+      "textZh": "到了餐厅，服务员问：“可以点餐了吗？”梅说：“我想要鱼，谢谢。”",
+      "targetWords": ["ready", "order", "fish"]
+    },
+    {
+      "id": "dinner-tomorrow-segment-004",
+      "text": "Lin says, \"I'd like some bread and water, please.\" The server asks, \"Is that all?\" Lin says, \"Yes, thank you.\"",
+      "textZh": "林说：“我想要一些面包和水，谢谢。”服务员问：“就这些吗？”林说：“是的，谢谢。”",
+      "targetWords": ["bread", "water"]
+    },
+    {
+      "id": "dinner-tomorrow-segment-005",
+      "text": "After dinner, Mei says, \"This is a good place.\" Lin smiles. \"See you tomorrow,\" he says.",
+      "textZh": "晚饭后，梅说：“这里真不错。”林笑了笑，说：“明天见。”",
+      "targetWords": ["good", "place", "tomorrow"]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "dinner-tomorrow-comprehension-time",
+      "fingerprint": "c42e35839b9a3ce5da94477b3093187d357c86a7491805cff6ac2c067646dfa6",
+      "type": "multiple_choice",
+      "prompt": "What time do Lin and Mei meet for dinner?",
+      "promptZh": "林和梅几点见面吃晚饭？",
+      "targetWords": ["time"],
+      "options": ["At seven.", "Tomorrow morning.", "At nine."],
+      "correctAnswer": "At seven."
+    },
+    {
+      "id": "dinner-tomorrow-fill-bread",
+      "fingerprint": "a8c6eb5647272a803314a0d30b51f2a4e2de542a353502487e69596d591648c7",
+      "type": "fill_blank",
+      "prompt": "Complete Lin's order with 'bread'.",
+      "promptZh": "使用 bread 补全林的点餐表达。",
+      "targetWords": ["bread", "water"],
+      "text": "I'd like some ___ and water, please.",
+      "correctAnswer": "bread"
+    },
+    {
+      "id": "dinner-tomorrow-retell",
+      "fingerprint": "97aa5a5b9d2f3fbe3d8eb0e0be3a0cad03188f9fde7f9e72c6a0f069851aeceb",
+      "type": "output",
+      "mode": "retell",
+      "prompt": "Tell the dinner story in simple English.",
+      "promptZh": "用简单英语复述这次晚餐。",
+      "targetWords": ["together", "tomorrow", "night", "place", "fish"],
+      "sampleAnswer": "Lin asks Mei to have dinner together tomorrow night. They meet at a restaurant. Mei orders fish, and she says it is a good place."
+    }
+  ]
+}

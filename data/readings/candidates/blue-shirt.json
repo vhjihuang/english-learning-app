@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "blue-shirt-v1",
+  "generatedAt": "2026-07-19T20:11:27.000+08:00",
+  "changeNote": "Initial micro-reading candidate for independent review.",
+  "id": "blue-shirt",
+  "title": "A blue shirt",
+  "titleZh": "一件蓝色衬衫",
+  "linkedScenarioIds": ["shopping", "price"],
+  "purpose": "Understand a short story about choosing a shirt, asking its price, and paying for it.",
+  "purposeZh": "理解一段关于挑选衬衫、询问价格并付款的短故事。",
+  "level": "L1",
+  "levelReason": "A 90-word present-tense shopping story in five chronological segments. Mei is a name; she, her, and you are fixed pronoun forms. Needs, goes, says, has, asks, tries, gives, and takes are fixed present-tense forms. Shirt, shop, woman, dollars, money, and thank you are concrete fixed shopping words.",
+  "targetWords": ["work", "small", "morning", "have", "this", "blue", "size", "good", "much", "price", "change"],
+  "corePattern": {
+    "pattern": "How much is + item?",
+    "explanationZh": "用 How much is 加商品询问价格，例如：How much is this shirt? 本篇把 how、is 和 shirt 作为固定购物表达的一部分整体学习。"
+  },
+  "sourceType": "ai_candidate",
+  "sourceRef": "mvp-reading-blue-shirt-v1",
+  "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-blue-shirt-v1"},
+  "rightsStatus": "verified",
+  "reviewStatus": "draft",
+  "reviewMethod": "rules_and_ai",
+  "segments": [
+    {
+      "id": "blue-shirt-segment-001",
+      "text": "Mei needs a shirt for work. She goes into a small shop in the morning.",
+      "textZh": "梅上班需要一件衬衫。早上，她走进一家小商店。",
+      "targetWords": ["work", "small", "morning"]
+    },
+    {
+      "id": "blue-shirt-segment-002",
+      "text": "A woman says, \"Can I help you?\" Mei says, \"Do you have this shirt in blue?\"",
+      "textZh": "一位女店员问：“需要帮忙吗？”梅问：“这件衬衫有蓝色的吗？”",
+      "targetWords": ["have", "this", "blue"]
+    },
+    {
+      "id": "blue-shirt-segment-003",
+      "text": "The woman has a blue shirt. Mei asks, \"What size is it?\" The woman says, \"It is small.\"",
+      "textZh": "女店员拿来一件蓝色衬衫。梅问：“它是什么尺码？”女店员说：“是小号。”",
+      "targetWords": ["blue", "size", "small"]
+    },
+    {
+      "id": "blue-shirt-segment-004",
+      "text": "The shirt is a good size for Mei. \"How much is it?\" she asks. \"The price is twenty dollars,\" the woman says.",
+      "textZh": "这件衬衫的尺码很适合梅。她问：“多少钱？”女店员说：“价格是二十美元。”",
+      "targetWords": ["good", "size", "much", "price"]
+    },
+    {
+      "id": "blue-shirt-segment-005",
+      "text": "Mei gives her money. The woman gives her some change. Mei takes the shirt and says, \"Thank you.\"",
+      "textZh": "梅付了钱，女店员找给她一些零钱。梅拿上衬衫，说：“谢谢。”",
+      "targetWords": ["change"]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "blue-shirt-comprehension-shop",
+      "fingerprint": "963de4cc061705e7a86ed0496aa07e9e8fd113711c6cbdd9a6b66e39b7d08e0e",
+      "type": "multiple_choice",
+      "prompt": "Where does Mei go before work?",
+      "promptZh": "梅上班前去了哪里？",
+      "targetWords": ["work", "small"],
+      "options": ["A small shop.", "A train station.", "An office."],
+      "correctAnswer": "A small shop."
+    },
+    {
+      "id": "blue-shirt-fill-price",
+      "fingerprint": "7a5f6ce628a8d8346165edc965f9cd877543efda563bfcba01fd267e733106dd",
+      "type": "fill_blank",
+      "prompt": "Complete the sentence with 'price'.",
+      "promptZh": "使用 price 补全句子。",
+      "targetWords": ["price"],
+      "text": "The ___ is twenty dollars.",
+      "correctAnswer": "price"
+    },
+    {
+      "id": "blue-shirt-retell",
+      "fingerprint": "50ee07284c89697a0dfd141467118f1f9e074f6dc33adb59227344d48ed642c0",
+      "type": "output",
+      "mode": "retell",
+      "prompt": "Tell the shopping story in simple English.",
+      "promptZh": "用简单英语复述这次购物。",
+      "targetWords": ["blue", "size", "much", "price", "change"],
+      "sampleAnswer": "Mei finds a blue shirt in her size. She asks how much it is. The price is twenty dollars, and the woman gives her change."
+    }
+  ]
+}

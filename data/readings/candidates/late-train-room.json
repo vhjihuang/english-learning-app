@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "late-train-room-v1",
+  "generatedAt": "2026-07-19T20:11:27.000+08:00",
+  "changeNote": "Initial micro-reading candidate for independent review.",
+  "id": "late-train-room",
+  "title": "A late train and a quiet room",
+  "titleZh": "晚点的火车和安静的房间",
+  "linkedScenarioIds": ["travel", "lodging"],
+  "purpose": "Understand a short trip that includes a late train and checking into a hotel.",
+  "purposeZh": "理解一段包含火车晚点和酒店入住的短途旅行故事。",
+  "level": "L1",
+  "levelReason": "A 90-word present-tense travel story in five chronological segments. Mei and Green City are names; she, her, and my are fixed pronoun forms. Goes, asks, leaves, says, gets, walks, and gives are fixed present-tense forms. Nine, ten minutes, lunch, hotel, one, manager, and thank you are concrete fixed travel and lodging words.",
+  "targetWords": ["train", "ticket", "morning", "station", "late", "need", "book", "room", "night", "name", "key", "quiet"],
+  "corePattern": {
+    "pattern": "I need to book + room + for + time.",
+    "explanationZh": "用 I need to book 加房间，再用 for 加住宿时长表达预订需求，例如：I need to book a room for one night. 本篇把 I、to、a、for 和 one 作为固定住宿表达的一部分整体学习。"
+  },
+  "sourceType": "ai_candidate",
+  "sourceRef": "mvp-reading-late-train-room-v1",
+  "generation": {"model": "gpt-5", "promptVersion": "mvp-reading-late-train-room-v1"},
+  "rightsStatus": "verified",
+  "reviewStatus": "draft",
+  "reviewMethod": "rules_and_ai",
+  "segments": [
+    {
+      "id": "late-train-room-segment-001",
+      "text": "Mei goes to Green City this morning. At the station, she asks for a train ticket.",
+      "textZh": "梅今天早上要去绿城。到了车站，她要了一张火车票。",
+      "targetWords": ["morning", "station", "train", "ticket"]
+    },
+    {
+      "id": "late-train-room-segment-002",
+      "text": "The train leaves at nine. Today it is ten minutes late. Mei says, \"That is all right.\"",
+      "textZh": "火车九点发车，但晚点了十分钟。梅说：“没关系。”",
+      "targetWords": ["train", "late"]
+    },
+    {
+      "id": "late-train-room-segment-003",
+      "text": "She gets there before lunch and walks to a small hotel near the station.",
+      "textZh": "她在午饭前到达那里，然后步行去了车站附近的一家小酒店。",
+      "targetWords": ["station"]
+    },
+    {
+      "id": "late-train-room-segment-004",
+      "text": "At the hotel, Mei says, \"I need to book a room for one night.\" The manager asks for her name.",
+      "textZh": "到了酒店，梅说：“我需要订一个房间，住一晚。”经理询问她的姓名。",
+      "targetWords": ["need", "book", "room", "night", "name"]
+    },
+    {
+      "id": "late-train-room-segment-005",
+      "text": "\"My name is Mei,\" she says. The manager gives her a key. \"The room is quiet,\" he says. Mei says, \"Good. Thank you.\"",
+      "textZh": "她说：“我叫梅。”经理给了她一把钥匙，并说：“房间很安静。”梅说：“很好，谢谢。”",
+      "targetWords": ["name", "key", "room", "quiet"]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "late-train-room-comprehension-hotel",
+      "fingerprint": "53215514a940db8e1f76707e181c6f60928938cac77ec426047efb04c89c8386",
+      "type": "multiple_choice",
+      "prompt": "Where is Mei's hotel?",
+      "promptZh": "梅住的酒店在哪里？",
+      "targetWords": ["station"],
+      "options": ["Near the station.", "On the train.", "In her room."],
+      "correctAnswer": "Near the station."
+    },
+    {
+      "id": "late-train-room-fill-night",
+      "fingerprint": "c8bf1b3d3bc8a076850f10b70c947bad93dd254ae0168249e915be67dad851ee",
+      "type": "fill_blank",
+      "prompt": "Complete Mei's request with 'night'.",
+      "promptZh": "使用 night 补全梅的住宿请求。",
+      "targetWords": ["need", "book", "room", "night"],
+      "text": "I need to book a room for one ___.",
+      "correctAnswer": "night"
+    },
+    {
+      "id": "late-train-room-retell",
+      "fingerprint": "6dc178971d3c96d79613021cd9932486515bc2a63b8cf537162fa9157a787e24",
+      "type": "output",
+      "mode": "retell",
+      "prompt": "Tell the travel story in simple English.",
+      "promptZh": "用简单英语复述这次旅行。",
+      "targetWords": ["train", "ticket", "late", "room", "key", "quiet"],
+      "sampleAnswer": "Mei gets a train ticket. The train is late. In Green City, she books a room. The manager gives her a key, and the room is quiet."
+    }
+  ]
+}
