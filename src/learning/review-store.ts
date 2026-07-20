@@ -49,11 +49,12 @@ type InitialReviewCardsInput = {
   contentVersion: string;
   expressionIds: string[];
   completedAt: string;
+  timeZone: string;
 };
 
 export function createInitialReviewCards(input: InitialReviewCardsInput): ReviewCard[] {
   const completedAt = z.string().datetime({ offset: true }).parse(input.completedAt);
-  const reviewedOn = localDateForInstant(new Date(completedAt));
+  const reviewedOn = localDateForInstant(new Date(completedAt), input.timeZone);
   const schedule = scheduleNewReview(reviewedOn);
 
   return input.expressionIds.map((expressionId) =>
@@ -74,6 +75,7 @@ export function applyReviewGrade(
   storedCard: ReviewCard,
   grade: ReviewGrade,
   reviewedAt: string,
+  timeZone: string,
 ): { card: ReviewCard; log: ReviewLog } {
   const card = reviewCardSchema.parse(storedCard);
   const validatedGrade = z.enum(["again", "hard", "good"]).parse(grade);
@@ -85,7 +87,7 @@ export function applyReviewGrade(
   const schedule = scheduleReview(
     card.box,
     validatedGrade,
-    localDateForInstant(new Date(validatedReviewedAt)),
+    localDateForInstant(new Date(validatedReviewedAt), timeZone),
   );
   const updatedCard = reviewCardSchema.parse({
     ...card,
@@ -150,6 +152,7 @@ export async function recordReview(
   reviewCardId: string,
   grade: ReviewGrade,
   reviewedAt: string,
+  timeZone: string,
 ): Promise<ReviewCard> {
   const cardId = z.string().trim().min(1).parse(reviewCardId);
   const validatedGrade = z.enum(["again", "hard", "good"]).parse(grade);
@@ -182,7 +185,7 @@ export async function recordReview(
           result = card;
           return;
         }
-        const review = applyReviewGrade(card, validatedGrade, validatedReviewedAt);
+        const review = applyReviewGrade(card, validatedGrade, validatedReviewedAt, timeZone);
         cards.put(review.card);
         logs.add(review.log);
         result = review.card;

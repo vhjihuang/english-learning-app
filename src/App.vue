@@ -13,6 +13,7 @@ import { computed, onMounted, ref, watch } from "vue";
 
 import ReadingView from "./components/ReadingView.vue";
 import ProgressView from "./components/ProgressView.vue";
+import OnboardingView from "./components/OnboardingView.vue";
 
 import type { Exercise } from "./content/course.ts";
 import {
@@ -34,19 +35,24 @@ import {
 import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
 import { loadReadingProgress } from "./learning/reading-progress.ts";
 import {
+  defaultLearningPreferences,
+  loadLearningPreferences,
+  newExpressionLimit,
+} from "./learning/preferences.ts";
+import {
   createInitialReviewCards,
   ensureReviewCards,
   listDueReviewCards,
   recordReview,
   type ReviewCard,
 } from "./learning/review-store.ts";
-import {
-  DEFAULT_TIME_ZONE,
-  localDateForInstant,
-  type ReviewGrade,
-} from "./learning/review.ts";
+import { localDateForInstant, type ReviewGrade } from "./learning/review.ts";
 
 const searchParams = new URLSearchParams(window.location.search);
+const storedPreferences = loadLearningPreferences();
+const preferences = storedPreferences ?? defaultLearningPreferences();
+const selectedSettings = searchParams.get("view") === "settings";
+const needsOnboarding = !storedPreferences;
 const scenario = scenarioById(searchParams.get("scenario"));
 const selectedReading = readingById(searchParams.get("reading"));
 const selectedProgress = searchParams.get("view") === "progress";
@@ -167,7 +173,7 @@ const canAdvance = computed(() => {
 });
 
 onMounted(async () => {
-  if (selectedReading || selectedProgress) return;
+  if (needsOnboarding || selectedSettings || selectedReading || selectedProgress) return;
   try {
     const [savedProgress, savedReadingProgress] = await Promise.all([
       Promise.all(publishedScenarios.map((item) =>
@@ -190,11 +196,11 @@ onMounted(async () => {
       if (saved.completedAt) await ensureScenarioReviewCards(saved.completedAt);
     }
     const now = new Date();
-    const localDate = localDateForInstant(now, DEFAULT_TIME_ZONE);
+    const localDate = localDateForInstant(now, preferences.timeZone);
     dueReviewCards.value = await listDueReviewCards(localDate);
     const session = await getOrCreateDailySession(buildDailySession({
       localDate,
-      timeZone: DEFAULT_TIME_ZONE,
+      timeZone: preferences.timeZone,
       createdAt: now.toISOString(),
       dueCards: dueReviewCards.value,
       newItems: selectNewSessionItems({
@@ -203,6 +209,7 @@ onMounted(async () => {
         currentScenarioId: scenario.id,
         dueCards: dueReviewCards.value,
       }),
+      newItemLimit: newExpressionLimit(preferences.dailyMinutes),
       readingItem: selectReadingSessionItem({
         readings: publishedReadings,
         scenarios: publishedScenarios,
@@ -266,6 +273,7 @@ async function ensureScenarioReviewCards(completedAt: string) {
         contentVersion: scenario.contentVersion,
         expressionIds: scenario.expressions.map(({ id }) => id),
         completedAt,
+        timeZone: preferences.timeZone,
       }),
     );
     reviewMessage.value = "";
@@ -304,7 +312,12 @@ async function gradeReview(grade: ReviewGrade) {
   if (!item || reviewSaving.value) return;
   reviewSaving.value = true;
   try {
-    const updatedCard = await recordReview(item.card.id, grade, new Date().toISOString());
+    const updatedCard = await recordReview(
+      item.card.id,
+      grade,
+      new Date().toISOString(),
+      preferences.timeZone,
+    );
     await markDailyItemsComplete([`review:${item.card.id}`], updatedCard.lastReviewedAt);
     dueReviewCards.value = dueReviewCards.value.filter(({ id }) => id !== item.card.id);
     const remainingCards = reviewQueue.value.length - reviewIndex.value - 1;
@@ -462,7 +475,12 @@ function choiceClasses(option: string) {
 </script>
 
 <template>
-  <ProgressView v-if="selectedProgress" />
+  <OnboardingView
+    v-if="needsOnboarding || selectedSettings"
+    :mode="storedPreferences && selectedSettings ? 'settings' : 'onboarding'"
+    :initial-preferences="preferences"
+  />
+  <ProgressView v-else-if="selectedProgress" />
   <ReadingView v-else-if="selectedReading" :reading="selectedReading" />
   <main v-else class="min-h-svh bg-paper px-4 py-5 sm:px-6 sm:py-8">
     <div class="mx-auto flex min-h-[calc(100svh-2.5rem)] max-w-2xl flex-col sm:min-h-[calc(100svh-4rem)]">
@@ -656,7 +674,7 @@ function choiceClasses(option: string) {
                   class="text-success"
                   aria-hidden="true"
                 />
-                {{ dailySessionCompleted ? "今日任务已完成" : "今天约 15 分钟" }}
+                {{ dailySessionCompleted ? "今日任务已完成" : `今天约 ${preferences.dailyMinutes} 分钟` }}
               </p>
               <p class="mt-2 text-sm leading-6 text-muted">
                 {{ scheduledReviewCount }} 张到期复习 ·

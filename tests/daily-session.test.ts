@@ -224,6 +224,25 @@ describe("daily session planning", () => {
     expect(session.items).toHaveLength(4);
   });
 
+  it("honors a lower new-expression limit", () => {
+    const session = buildDailySession({
+      localDate: "2026-07-19",
+      timeZone: "Asia/Shanghai",
+      createdAt: "2026-07-19T01:00:00.000Z",
+      dueCards: [],
+      newItems: ["one", "two", "three"].map((expressionId) => ({
+        id: `new:${expressionId}`,
+        kind: "new" as const,
+        scenarioId: "help",
+        expressionId,
+        contentVersion: "help-v1",
+      })),
+      newItemLimit: 2,
+    });
+
+    expect(session.items.map(({ id }) => id)).toEqual(["new:one", "new:two"]);
+  });
+
   it("uses one reading instead of new expressions when capacity remains", () => {
     const readingItem = {
       id: "reading:city-day",

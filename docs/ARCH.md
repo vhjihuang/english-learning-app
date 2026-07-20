@@ -26,7 +26,7 @@
 | 前端服务端状态（可选） | TanStack Query for Vue | 只有启用 API 后才加入，避免 MVP 的无效依赖。 |
 | 测试 | Vitest + Playwright | MVP 覆盖学习规则、内容 schema、离线缓存与浏览器主路径。 |
 
-匿名 MVP 的学习状态存储在 IndexedDB，公共内容随静态构建发布。内容与 `DailySession` 等模型先在单包 `src` 中定义；出现第二个真实运行单元后再抽取共享包。账号阶段才持久化到 PostgreSQL。详细规则见 [学习与复习规则](LEARNING-RULES.md)。
+匿名 MVP 的学习状态存储在 IndexedDB，非敏感的每日时间、起始兴趣和时区偏好存储在 LocalStorage，公共内容随静态构建发布。内容与 `DailySession` 等模型先在单包 `src` 中定义；出现第二个真实运行单元后再抽取共享包。账号阶段才持久化到 PostgreSQL。详细规则见 [学习与复习规则](LEARNING-RULES.md)。
 
 ## 2. 逻辑架构图
 
@@ -107,6 +107,7 @@ erDiagram
 | `DailyItem` | kind、content_version、scenario_id/expression_id 或 reading_id、completed_at | IndexedDB；用联合类型表示复习、新表达或微阅读，不为阅读伪造表达关联；完成写入幂等。 |
 | `ReviewCard` | scenario_id、expression_id、content_version、box、next_review_date、last_reviewed_at | IndexedDB；完成场景时按表达幂等创建，保存五盒状态和当地到期日期。 |
 | `ReviewLog` | review_card_id、grade、reviewed_at、previous_box、next_box、previous_next_review_date、next_review_date | IndexedDB；与复习卡在同一事务写入，保留可审计的评分与调度变化。 |
+| `LearningPreferences` | goal、daily_minutes、interest、timezone、completed_at | LocalStorage；仅保存非敏感偏好，Zod 校验失败时回到入门设置。 |
 
 ### 3.2 后续在线扩展
 
@@ -123,6 +124,7 @@ sequenceDiagram
   participant I as IndexedDB
 
   U->>W: 打开“今日”
+  W->>W: 读取偏好并按时区确定自然日
   W->>I: 查询当日 DailySession
   alt 已存在
     I-->>W: 返回既有任务
@@ -133,6 +135,8 @@ sequenceDiagram
   end
   W-->>U: 展示固定任务
 ```
+
+任务生成时，每日时长限制新表达上限；IANA 时区同时进入自然日、复习卡创建和评分调度。已存在的同日任务优先返回，不因修改偏好而重写。
 
 复习评分、场景完成或微阅读完成后，Web 在同一个 `DailySession` 记录对应项目的首次完成时间；最后一个项目完成时同时记录会话完成时间。旧会话打开时根据现有复习、场景和阅读进度补齐缺失标记，不另建完成记录表。
 

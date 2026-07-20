@@ -37,12 +37,14 @@
 
   button,
   input,
+  select,
   textarea {
     font: inherit;
   }
 
   button:focus-visible,
   input:focus-visible,
+  select:focus-visible,
   textarea:focus-visible {
     outline: 3px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
     outline-offset: 3px;

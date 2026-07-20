@@ -17,11 +17,13 @@ import {
   saveReadingProgress,
 } from "../learning/reading-progress.ts";
 import { DEFAULT_TIME_ZONE, localDateForInstant } from "../learning/review.ts";
+import { loadLearningPreferences } from "../learning/preferences.ts";
 import type { Reading } from "../content/reading.ts";
 import { countReadingWords } from "../content/reading.ts";
 import { publishedScenarios } from "../content/scenarios.ts";
 
 const props = defineProps<{ reading: Reading }>();
+const timeZone = loadLearningPreferences()?.timeZone ?? DEFAULT_TIME_ZONE;
 
 const position = ref(0);
 const completedExerciseIds = ref<string[]>([]);
@@ -113,7 +115,7 @@ async function persistProgress() {
 async function markDailyReadingComplete(completedAt: string) {
   try {
     await completeDailySessionItems(
-      localDateForInstant(new Date(completedAt), DEFAULT_TIME_ZONE),
+      localDateForInstant(new Date(completedAt), timeZone),
       [`reading:${props.reading.id}`],
       completedAt,
     );

@@ -15,12 +15,14 @@ import {
 import { loadScenarioProgress } from "../learning/progress.ts";
 import { loadReadingProgress } from "../learning/reading-progress.ts";
 import { listReviewCards } from "../learning/review-store.ts";
+import { loadLearningPreferences } from "../learning/preferences.ts";
 import {
   DEFAULT_TIME_ZONE,
   localDateForInstant,
 } from "../learning/review.ts";
 
 const loading = ref(true);
+const timeZone = loadLearningPreferences()?.timeZone ?? DEFAULT_TIME_ZONE;
 const errorMessage = ref("");
 const summary = ref<LearningSummary>();
 
@@ -57,7 +59,7 @@ onMounted(async () => {
       listReviewCards(),
     ]);
     summary.value = buildLearningSummary({
-      today: localDateForInstant(new Date(), DEFAULT_TIME_ZONE),
+      today: localDateForInstant(new Date(), timeZone),
       sessions,
       scenarios: publishedScenarios,
       scenarioProgress: scenarioProgress.filter(
@@ -93,6 +95,13 @@ onMounted(async () => {
           <h1 class="mt-2 text-4xl font-semibold tracking-[-0.04em]">学习进度</h1>
         </div>
       </header>
+
+      <a
+        class="mt-6 inline-flex text-sm font-semibold text-muted underline decoration-line underline-offset-4 hover:text-ink"
+        href="?view=settings"
+      >
+        调整学习设置
+      </a>
 
       <section v-if="loading" class="py-20" role="status">
         <p class="text-xl font-semibold">正在汇总学习进度…</p>

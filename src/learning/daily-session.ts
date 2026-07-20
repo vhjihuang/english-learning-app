@@ -72,6 +72,7 @@ export function buildDailySession(input: {
   createdAt: string;
   dueCards: ReviewCard[];
   newItems: DailySessionItem[];
+  newItemLimit?: number;
   readingItem?: DailyReadingSessionItem;
 }): DailySession {
   const reviews = input.dueCards.slice(0, 5).map((card) => ({
@@ -81,7 +82,7 @@ export function buildDailySession(input: {
     expressionId: card.expressionId,
     contentVersion: card.contentVersion,
   }));
-  const newLimit = Math.min(4, Math.max(0, 5 - reviews.length));
+  const newLimit = Math.min(4, Math.max(0, input.newItemLimit ?? 4), 5 - reviews.length);
   const learningItems = input.readingItem && newLimit > 0
     ? [input.readingItem]
     : input.newItems.slice(0, newLimit);
