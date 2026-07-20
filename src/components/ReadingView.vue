@@ -10,6 +10,7 @@ import {
 } from "@lucide/vue";
 import { computed, onMounted, ref, watch } from "vue";
 
+import ContentFeedback from "./ContentFeedback.vue";
 import { answersMatch } from "../learning/answers.ts";
 import { completeDailySessionItems } from "../learning/daily-session.ts";
 import {
@@ -193,6 +194,12 @@ function submitAnswer() {
   submitted.value = true;
 }
 
+function handleExerciseFeedback(exerciseId: string) {
+  if (!completedExerciseIds.value.includes(exerciseId)) {
+    completedExerciseIds.value = [...completedExerciseIds.value, exerciseId];
+  }
+}
+
 function choiceClasses(option: string) {
   if (!submitted.value) {
     return selectedAnswer.value === option ? "border-ink bg-ink text-white" : "";
@@ -298,6 +305,15 @@ function choiceClasses(option: string) {
                   朗读本段
                 </button>
               </div>
+              <ContentFeedback
+                :target="{
+                  collectionType: 'reading',
+                  collectionId: reading.id,
+                  contentVersion: reading.contentVersion,
+                  contentType: 'reading_segment',
+                  contentId: segment.id,
+                }"
+              />
             </article>
           </div>
 
@@ -394,6 +410,18 @@ function choiceClasses(option: string) {
               正确答案：{{ currentExercise.correctAnswer }}
             </span>
           </div>
+
+          <ContentFeedback
+            :target="{
+              collectionType: 'reading',
+              collectionId: reading.id,
+              contentVersion: reading.contentVersion,
+              contentType: 'exercise',
+              contentId: currentExercise.id,
+            }"
+            @loaded="handleExerciseFeedback(currentExercise.id)"
+            @saved="handleExerciseFeedback(currentExercise.id)"
+          />
 
           <div class="mt-auto pt-10">
             <button

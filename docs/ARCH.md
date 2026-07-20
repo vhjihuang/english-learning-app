@@ -108,6 +108,7 @@ erDiagram
 | `ReviewCard` | scenario_id、expression_id、content_version、box、next_review_date、last_reviewed_at | IndexedDB；完成场景时按表达幂等创建，保存五盒状态和当地到期日期。 |
 | `ReviewLog` | review_card_id、grade、reviewed_at、previous_box、next_box、previous_next_review_date、next_review_date | IndexedDB；与复习卡在同一事务写入，保留可审计的评分与调度变化。 |
 | `LearningPreferences` | goal、daily_minutes、interest、timezone、completed_at | LocalStorage；仅保存非敏感偏好，Zod 校验失败时回到入门设置。 |
+| `ContentFeedback` | collection_type/id、content_version、content_type/id、category、note、status、timestamps | IndexedDB；保存当前设备的待处理反馈，稳定键避免同版本内容重复记录。 |
 
 ### 3.2 后续在线扩展
 
@@ -137,6 +138,8 @@ sequenceDiagram
 ```
 
 任务生成时，每日时长限制新表达上限；IANA 时区同时进入自然日、复习卡创建和评分调度。已存在的同日任务优先返回，不因修改偏好而重写。
+
+本地任务读取反馈集合后，过滤已报告表达的新增与到期复习候选；既有 `DailySession` 中命中的表达按跳过完成。复习卡和日志保留，不做破坏性删除。反馈数据不改变随应用发布的静态内容状态。
 
 复习评分、场景完成或微阅读完成后，Web 在同一个 `DailySession` 记录对应项目的首次完成时间；最后一个项目完成时同时记录会话完成时间。旧会话打开时根据现有复习、场景和阅读进度补齐缺失标记，不另建完成记录表。
 

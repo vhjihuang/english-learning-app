@@ -7,6 +7,7 @@ import {
   publishedScenarios,
 } from "../content/scenarios.ts";
 import { publishedReadings } from "../content/readings.ts";
+import { contentFeedbackKey, listContentFeedback } from "../learning/content-feedback.ts";
 import { listDailySessions } from "../learning/daily-session.ts";
 import {
   buildLearningSummary,
@@ -25,6 +26,7 @@ const loading = ref(true);
 const timeZone = loadLearningPreferences()?.timeZone ?? DEFAULT_TIME_ZONE;
 const errorMessage = ref("");
 const summary = ref<LearningSummary>();
+const feedbackCount = ref(0);
 
 const hasProgress = computed(() => Boolean(
   summary.value
@@ -48,7 +50,7 @@ const reinforcementItems = computed(() => summary.value?.reinforcementCards.map(
 
 onMounted(async () => {
   try {
-    const [sessions, scenarioProgress, readingProgress, reviewCards] = await Promise.all([
+    const [sessions, scenarioProgress, readingProgress, reviewCards, feedback] = await Promise.all([
       listDailySessions(),
       Promise.all(publishedScenarios.map(({ id, contentVersion }) =>
         loadScenarioProgress(id, contentVersion),
@@ -57,7 +59,12 @@ onMounted(async () => {
         loadReadingProgress(id, contentVersion),
       )),
       listReviewCards(),
+      listContentFeedback(),
     ]);
+    feedbackCount.value = feedback.length;
+    const reportedExpressions = new Set(
+      feedback.filter(({ contentType }) => contentType === "expression").map(({ id }) => id),
+    );
     summary.value = buildLearningSummary({
       today: localDateForInstant(new Date(), timeZone),
       sessions,
@@ -69,7 +76,13 @@ onMounted(async () => {
       readingProgress: readingProgress.filter(
         (item): item is NonNullable<typeof item> => Boolean(item),
       ),
-      reviewCards,
+      reviewCards: reviewCards.filter((card) => !reportedExpressions.has(contentFeedbackKey({
+        collectionType: "scenario",
+        collectionId: card.scenarioId,
+        contentVersion: card.contentVersion,
+        contentType: "expression",
+        contentId: card.expressionId,
+      }))),
     });
   } catch {
     errorMessage.value = "暂时无法读取本地学习进度，请返回今日任务后重试。";
@@ -102,6 +115,10 @@ onMounted(async () => {
       >
         调整学习设置
       </a>
+
+      <p v-if="feedbackCount" class="mt-4 text-sm leading-6 text-muted">
+        当前设备已记录 {{ feedbackCount }} 条内容反馈；它们尚未发送给维护者。
+      </p>
 
       <section v-if="loading" class="py-20" role="status">
         <p class="text-xl font-semibold">正在汇总学习进度…</p>

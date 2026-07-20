@@ -14,6 +14,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import ReadingView from "./components/ReadingView.vue";
 import ProgressView from "./components/ProgressView.vue";
 import OnboardingView from "./components/OnboardingView.vue";
+import ContentFeedback from "./components/ContentFeedback.vue";
 
 import type { Exercise } from "./content/course.ts";
 import {
@@ -23,6 +24,12 @@ import {
 } from "./content/scenarios.ts";
 import { publishedReadings, readingById } from "./content/readings.ts";
 import { answersMatch } from "./learning/answers.ts";
+import {
+  contentFeedbackKey,
+  type ContentFeedback as ContentFeedbackRecord,
+  type FeedbackTarget,
+  listContentFeedback,
+} from "./learning/content-feedback.ts";
 import {
   buildDailySession,
   completeDailySessionItems,
@@ -82,6 +89,8 @@ const reviewing = ref(false);
 const reviewRevealed = ref(false);
 const reviewSaving = ref(false);
 const ttsMessage = ref("");
+const contentFeedbackMessage = ref("");
+const reportedExpressionKeys = ref(new Set<string>());
 let activeAudio: HTMLAudioElement | undefined;
 
 const isIntro = computed(() => position.value === 0);
@@ -175,14 +184,20 @@ const canAdvance = computed(() => {
 onMounted(async () => {
   if (needsOnboarding || selectedSettings || selectedReading || selectedProgress) return;
   try {
-    const [savedProgress, savedReadingProgress] = await Promise.all([
+    const [savedProgress, savedReadingProgress, savedFeedback] = await Promise.all([
       Promise.all(publishedScenarios.map((item) =>
         loadScenarioProgress(item.id, item.contentVersion),
       )),
       Promise.all(publishedReadings.map((item) =>
         loadReadingProgress(item.id, item.contentVersion),
       )),
+      listContentFeedback(),
     ]);
+    reportedExpressionKeys.value = new Set(
+      savedFeedback
+        .filter(({ contentType }) => contentType === "expression")
+        .map(({ id }) => id),
+    );
     const saved = savedProgress.find((item) =>
       item?.scenarioId === scenario.id && item.contentVersion === scenario.contentVersion,
     );
@@ -197,14 +212,21 @@ onMounted(async () => {
     }
     const now = new Date();
     const localDate = localDateForInstant(now, preferences.timeZone);
-    dueReviewCards.value = await listDueReviewCards(localDate);
+    dueReviewCards.value = (await listDueReviewCards(localDate)).filter((card) =>
+      !isExpressionReported(card.scenarioId, card.contentVersion, card.expressionId),
+    );
     const session = await getOrCreateDailySession(buildDailySession({
       localDate,
       timeZone: preferences.timeZone,
       createdAt: now.toISOString(),
       dueCards: dueReviewCards.value,
       newItems: selectNewSessionItems({
-        scenarios: publishedScenarios,
+        scenarios: publishedScenarios.map((item) => ({
+          ...item,
+          expressions: item.expressions.filter(({ id }) =>
+            !isExpressionReported(item.id, item.contentVersion, id),
+          ),
+        })),
         progress: savedProgress.filter((item): item is NonNullable<typeof item> => Boolean(item)),
         currentScenarioId: scenario.id,
         dueCards: dueReviewCards.value,
@@ -221,16 +243,24 @@ onMounted(async () => {
         ),
       }),
     }));
-    const completedItemIds = selectCompletedDailySessionItemIds({
-      session,
-      dueCards: dueReviewCards.value,
-      scenarioProgress: savedProgress.filter(
-        (item): item is NonNullable<typeof item> => Boolean(item),
+    const completedItemIds = [...new Set([
+      ...selectCompletedDailySessionItemIds({
+        session,
+        dueCards: dueReviewCards.value,
+        scenarioProgress: savedProgress.filter(
+          (item): item is NonNullable<typeof item> => Boolean(item),
+        ),
+        readingProgress: savedReadingProgress.filter(
+          (item): item is NonNullable<typeof item> => Boolean(item),
+        ),
+      }),
+      ...session.items.flatMap((item) =>
+        item.kind === "new"
+        && isExpressionReported(item.scenarioId, item.contentVersion, item.expressionId)
+          ? [item.id]
+          : [],
       ),
-      readingProgress: savedReadingProgress.filter(
-        (item): item is NonNullable<typeof item> => Boolean(item),
-      ),
-    });
+    ])];
     dailySession.value = completedItemIds.length > 0
       ? await completeDailySessionItems(localDate, completedItemIds, now.toISOString()) ?? session
       : session;
@@ -414,6 +444,62 @@ function selectExpression(expressionId: string) {
     selectedExpressionId.value === expressionId ? undefined : expressionId;
 }
 
+function expressionFeedbackTarget(
+  scenarioId: string,
+  contentVersion: string,
+  expressionId: string,
+): FeedbackTarget {
+  return {
+    collectionType: "scenario",
+    collectionId: scenarioId,
+    contentVersion,
+    contentType: "expression",
+    contentId: expressionId,
+  };
+}
+
+function isExpressionReported(
+  scenarioId: string,
+  contentVersion: string,
+  expressionId: string,
+): boolean {
+  return reportedExpressionKeys.value.has(contentFeedbackKey(
+    expressionFeedbackTarget(scenarioId, contentVersion, expressionId),
+  ));
+}
+
+function removeReportedExpression(target: FeedbackTarget) {
+  const next = new Set(reportedExpressionKeys.value);
+  next.delete(contentFeedbackKey(target));
+  reportedExpressionKeys.value = next;
+}
+
+async function handleExpressionFeedback(feedback: ContentFeedbackRecord) {
+  reportedExpressionKeys.value = new Set([...reportedExpressionKeys.value, feedback.id]);
+  const reviewItem = currentReview.value;
+  if (
+    reviewing.value
+    && reviewItem
+    && reviewItem.card.scenarioId === feedback.collectionId
+    && reviewItem.card.contentVersion === feedback.contentVersion
+    && reviewItem.card.expressionId === feedback.contentId
+  ) {
+    await markDailyItemsComplete([`review:${reviewItem.card.id}`], new Date().toISOString());
+    dueReviewCards.value = dueReviewCards.value.filter(({ id }) => id !== reviewItem.card.id);
+    reviewIndex.value += 1;
+    reviewRevealed.value = false;
+    contentFeedbackMessage.value = "已记录问题并跳过这张复习卡；它不会继续进入本地复习队列。";
+    return;
+  }
+  await markDailyItemsComplete([`new:${feedback.contentId}`], new Date().toISOString());
+}
+
+function handleExerciseFeedback(exerciseId: string) {
+  if (!completedExerciseIds.value.includes(exerciseId)) {
+    completedExerciseIds.value = [...completedExerciseIds.value, exerciseId];
+  }
+}
+
 function stopPlayback() {
   activeAudio?.pause();
   activeAudio = undefined;
@@ -582,6 +668,14 @@ function choiceClasses(option: string) {
           {{ dailySessionMessage }}
         </p>
 
+        <p
+          v-if="contentFeedbackMessage"
+          class="mb-6 rounded-2xl bg-success-soft px-4 py-3 text-sm leading-6 text-success"
+          role="status"
+        >
+          {{ contentFeedbackMessage }}
+        </p>
+
         <section v-if="reviewing" class="flex flex-1 flex-col justify-center py-8">
           <template v-if="reviewFinished">
             <div class="grid size-16 place-items-center rounded-full bg-success-soft text-success">
@@ -651,6 +745,17 @@ function choiceClasses(option: string) {
                   记住了
                 </button>
               </div>
+              <ContentFeedback
+                :key="`review-feedback:${currentReview.card.id}`"
+                :target="expressionFeedbackTarget(
+                  currentReview.card.scenarioId,
+                  currentReview.card.contentVersion,
+                  currentReview.card.expressionId,
+                )"
+                @loaded="handleExpressionFeedback"
+                @saved="handleExpressionFeedback"
+                @removed="removeReportedExpression"
+              />
             </div>
           </template>
         </section>
@@ -838,6 +943,17 @@ function choiceClasses(option: string) {
                   <p v-if="ttsMessage" class="mt-2 text-sm text-muted" role="status">
                     {{ ttsMessage }}
                   </p>
+                  <ContentFeedback
+                    :key="`expression-feedback:${selectedExpression.id}`"
+                    :target="expressionFeedbackTarget(
+                      scenario.id,
+                      scenario.contentVersion,
+                      selectedExpression.id,
+                    )"
+                    @loaded="handleExpressionFeedback"
+                    @saved="handleExpressionFeedback"
+                    @removed="removeReportedExpression"
+                  />
                 </div>
               </Transition>
             </li>
@@ -967,6 +1083,18 @@ function choiceClasses(option: string) {
                 正确答案：{{ currentExercise.correctAnswer }}
               </span>
             </div>
+
+            <ContentFeedback
+              :target="{
+                collectionType: 'scenario',
+                collectionId: scenario.id,
+                contentVersion: scenario.contentVersion,
+                contentType: 'exercise',
+                contentId: currentExercise.id,
+              }"
+              @loaded="handleExerciseFeedback(currentExercise.id)"
+              @saved="handleExerciseFeedback(currentExercise.id)"
+            />
           </div>
 
           <button
