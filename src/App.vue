@@ -12,6 +12,7 @@ import {
 import { computed, onMounted, ref, watch } from "vue";
 
 import ReadingView from "./components/ReadingView.vue";
+import ProgressView from "./components/ProgressView.vue";
 
 import type { Exercise } from "./content/course.ts";
 import {
@@ -45,8 +46,10 @@ import {
   type ReviewGrade,
 } from "./learning/review.ts";
 
-const scenario = scenarioById(new URLSearchParams(window.location.search).get("scenario"));
-const selectedReading = readingById(new URLSearchParams(window.location.search).get("reading"));
+const searchParams = new URLSearchParams(window.location.search);
+const scenario = scenarioById(searchParams.get("scenario"));
+const selectedReading = readingById(searchParams.get("reading"));
+const selectedProgress = searchParams.get("view") === "progress";
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
 const totalItems = 1 + scenario.exercises.length;
 const targetWordsLabel = scenario.targetWords.map((word) => (word === "i" ? "I" : word)).join(" · ");
@@ -164,7 +167,7 @@ const canAdvance = computed(() => {
 });
 
 onMounted(async () => {
-  if (selectedReading) return;
+  if (selectedReading || selectedProgress) return;
   try {
     const [savedProgress, savedReadingProgress] = await Promise.all([
       Promise.all(publishedScenarios.map((item) =>
@@ -459,7 +462,8 @@ function choiceClasses(option: string) {
 </script>
 
 <template>
-  <ReadingView v-if="selectedReading" :reading="selectedReading" />
+  <ProgressView v-if="selectedProgress" />
+  <ReadingView v-else-if="selectedReading" :reading="selectedReading" />
   <main v-else class="min-h-svh bg-paper px-4 py-5 sm:px-6 sm:py-8">
     <div class="mx-auto flex min-h-[calc(100svh-2.5rem)] max-w-2xl flex-col sm:min-h-[calc(100svh-4rem)]">
       <section
@@ -735,6 +739,9 @@ function choiceClasses(option: string) {
               {{ dailySessionCompleted || dailySessionEmpty ? "自由复习本场景" : "开始学习" }}
               <ArrowRight :size="19" aria-hidden="true" />
             </button>
+            <a class="secondary-button mt-3 sm:max-w-xs" href="?view=progress">
+              查看学习进度
+            </a>
           </div>
         </section>
 

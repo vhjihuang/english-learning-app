@@ -137,6 +137,15 @@ export async function listDueReviewCards(today: string, limit = 5): Promise<Revi
   return z.array(reviewCardSchema).parse(await requestResult(request));
 }
 
+export async function listReviewCards(): Promise<ReviewCard[]> {
+  const database = await openDatabase();
+  const request = database
+    .transaction(REVIEW_CARDS_STORE, "readonly")
+    .objectStore(REVIEW_CARDS_STORE)
+    .getAll();
+  return z.array(reviewCardSchema).parse(await requestResult(request));
+}
+
 export async function recordReview(
   reviewCardId: string,
   grade: ReviewGrade,

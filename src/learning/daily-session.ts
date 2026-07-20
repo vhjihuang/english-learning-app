@@ -237,6 +237,16 @@ export async function loadDailySession(localDate: string): Promise<DailySession 
   return stored === undefined ? undefined : dailySessionSchema.parse(stored);
 }
 
+export async function listDailySessions(): Promise<DailySession[]> {
+  const database = await openDatabase();
+  const stored = await requestResult<unknown[]>(
+    database.transaction(DAILY_SESSIONS_STORE, "readonly").objectStore(DAILY_SESSIONS_STORE).getAll(),
+  );
+  return z.array(dailySessionSchema).parse(stored).sort((a, b) =>
+    b.localDate.localeCompare(a.localDate),
+  );
+}
+
 export async function saveDailySession(session: DailySession): Promise<void> {
   const validated = dailySessionSchema.parse(session);
   const database = await openDatabase();
