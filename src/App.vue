@@ -23,7 +23,9 @@ import { publishedReadings, readingById } from "./content/readings.ts";
 import { answersMatch } from "./learning/answers.ts";
 import {
   buildDailySession,
+  completeDailySessionItems,
   getOrCreateDailySession,
+  selectCompletedDailySessionItemIds,
   selectNewSessionItems,
   selectReadingSessionItem,
   type DailySession,
@@ -82,6 +84,12 @@ const dailyReviewCardIds = computed(() => new Set(
     .map(({ id }) => id.slice("review:".length)) ?? [],
 ));
 const scheduledReviewCount = computed(() => dailyReviewCardIds.value.size);
+const dailyCompletedCount = computed(() =>
+  dailySession.value?.items.filter(({ completedAt }) => completedAt).length ?? 0,
+);
+const dailyTaskCount = computed(() => dailySession.value?.items.length ?? 0);
+const dailySessionCompleted = computed(() => Boolean(dailySession.value?.completedAt));
+const dailySessionEmpty = computed(() => dailyTaskCount.value === 0);
 const remainingReviewCards = computed(() => dueReviewCards.value.filter(({ id }) =>
   dailyReviewCardIds.value.has(id),
 ));
@@ -181,7 +189,7 @@ onMounted(async () => {
     const now = new Date();
     const localDate = localDateForInstant(now, DEFAULT_TIME_ZONE);
     dueReviewCards.value = await listDueReviewCards(localDate);
-    dailySession.value = await getOrCreateDailySession(buildDailySession({
+    const session = await getOrCreateDailySession(buildDailySession({
       localDate,
       timeZone: DEFAULT_TIME_ZONE,
       createdAt: now.toISOString(),
@@ -203,6 +211,22 @@ onMounted(async () => {
         ),
       }),
     }));
+    const completedItemIds = selectCompletedDailySessionItemIds({
+      session,
+      dueCards: dueReviewCards.value,
+      scenarioProgress: savedProgress.filter(
+        (item): item is NonNullable<typeof item> => Boolean(item),
+      ),
+      readingProgress: savedReadingProgress.filter(
+        (item): item is NonNullable<typeof item> => Boolean(item),
+      ),
+    });
+    dailySession.value = completedItemIds.length > 0
+      ? await completeDailySessionItems(localDate, completedItemIds, now.toISOString()) ?? session
+      : session;
+    if (dailySession.value.completedAt || dailySession.value.items.length === 0) {
+      position.value = 0;
+    }
   } catch {
     progressMessage.value = "无法使用本地进度；本页仍可继续学习，刷新后可能丢失。";
     dailySessionMessage.value = "暂时无法保存今日任务；你仍可继续场景学习。";
@@ -247,6 +271,21 @@ async function ensureScenarioReviewCards(completedAt: string) {
   }
 }
 
+async function markDailyItemsComplete(itemIds: string[], completedAt: string) {
+  const session = dailySession.value;
+  if (!session || itemIds.length === 0) return;
+  try {
+    dailySession.value = await completeDailySessionItems(
+      session.localDate,
+      itemIds,
+      completedAt,
+    ) ?? session;
+    dailySessionMessage.value = "";
+  } catch {
+    dailySessionMessage.value = "学习进度已保存，但今日任务完成状态暂未更新。";
+  }
+}
+
 function startReview() {
   reviewQueue.value = remainingReviewCards.value
     .filter(({ expressionId }) => publishedExpressionById.has(expressionId))
@@ -263,6 +302,7 @@ async function gradeReview(grade: ReviewGrade) {
   reviewSaving.value = true;
   try {
     const updatedCard = await recordReview(item.card.id, grade, new Date().toISOString());
+    await markDailyItemsComplete([`review:${item.card.id}`], updatedCard.lastReviewedAt);
     dueReviewCards.value = dueReviewCards.value.filter(({ id }) => id !== item.card.id);
     const remainingCards = reviewQueue.value.length - reviewIndex.value - 1;
     if (grade === "again" && !item.retry && remainingCards >= 3) {
@@ -311,6 +351,14 @@ function advance() {
   if (exerciseNumber.value === scenario.exercises.length) {
     completedAt.value ??= new Date().toISOString();
     void ensureScenarioReviewCards(completedAt.value);
+    void markDailyItemsComplete(
+      dailyNewItems.value
+        .filter((item) =>
+          item.scenarioId === scenario.id && item.contentVersion === scenario.contentVersion,
+        )
+        .map(({ id }) => id),
+      completedAt.value,
+    );
   }
   resetStepState();
   position.value += 1;
@@ -597,10 +645,25 @@ function choiceClasses(option: string) {
             </p>
 
             <div v-if="dailySession" class="mt-8 rounded-2xl border border-line bg-surface px-5 py-4">
-              <p class="text-sm font-semibold">今天约 15 分钟</p>
+              <p class="flex items-center gap-2 text-sm font-semibold">
+                <CircleCheck
+                  v-if="dailySessionCompleted"
+                  :size="17"
+                  class="text-success"
+                  aria-hidden="true"
+                />
+                {{ dailySessionCompleted ? "今日任务已完成" : "今天约 15 分钟" }}
+              </p>
               <p class="mt-2 text-sm leading-6 text-muted">
                 {{ scheduledReviewCount }} 张到期复习 ·
                 {{ dailyReading ? "1 篇微阅读" : `${dailyNewItems.length} 条新表达` }}；今天重新打开时任务不变。
+              </p>
+              <p class="mt-2 text-sm leading-6 text-muted">
+                {{
+                  dailySessionEmpty
+                    ? "今天暂无需要完成的任务，可以自由复习。"
+                    : `已完成 ${dailyCompletedCount} / ${dailyTaskCount} 项。`
+                }}
               </p>
               <p v-if="dailyReading" class="mt-2 text-sm leading-6 text-muted">
                 今日微阅读：{{ dailyReading.titleZh }}
@@ -651,7 +714,7 @@ function choiceClasses(option: string) {
               class="primary-button sm:max-w-xs"
               :href="`?reading=${dailyReading.id}`"
             >
-              阅读今日内容
+              {{ dailyReadingItem?.completedAt ? "重新阅读今日内容" : "阅读今日内容" }}
               <ArrowRight :size="19" aria-hidden="true" />
             </a>
             <a
@@ -669,7 +732,7 @@ function choiceClasses(option: string) {
               type="button"
               @click="start"
             >
-              开始学习
+              {{ dailySessionCompleted || dailySessionEmpty ? "自由复习本场景" : "开始学习" }}
               <ArrowRight :size="19" aria-hidden="true" />
             </button>
           </div>

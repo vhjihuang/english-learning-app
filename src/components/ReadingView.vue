@@ -11,10 +11,12 @@ import {
 import { computed, onMounted, ref, watch } from "vue";
 
 import { answersMatch } from "../learning/answers.ts";
+import { completeDailySessionItems } from "../learning/daily-session.ts";
 import {
   loadReadingProgress,
   saveReadingProgress,
 } from "../learning/reading-progress.ts";
+import { DEFAULT_TIME_ZONE, localDateForInstant } from "../learning/review.ts";
 import type { Reading } from "../content/reading.ts";
 import { countReadingWords } from "../content/reading.ts";
 import { publishedScenarios } from "../content/scenarios.ts";
@@ -31,6 +33,7 @@ const submitted = ref(false);
 const outputCompleted = ref(false);
 const restoringProgress = ref(true);
 const progressMessage = ref("");
+const dailySessionMessage = ref("");
 const ttsMessage = ref("");
 
 const wordCount = countReadingWords(props.reading.segments);
@@ -107,6 +110,19 @@ async function persistProgress() {
   }
 }
 
+async function markDailyReadingComplete(completedAt: string) {
+  try {
+    await completeDailySessionItems(
+      localDateForInstant(new Date(completedAt), DEFAULT_TIME_ZONE),
+      [`reading:${props.reading.id}`],
+      completedAt,
+    );
+    dailySessionMessage.value = "";
+  } catch {
+    dailySessionMessage.value = "阅读进度已保存，但今日任务完成状态暂未更新。";
+  }
+}
+
 function toggleTranslation(segmentId: string) {
   revealedSegmentIds.value = revealedSegmentIds.value.includes(segmentId)
     ? revealedSegmentIds.value.filter((id) => id !== segmentId)
@@ -150,6 +166,7 @@ function advance() {
   }
   if (position.value === props.reading.exercises.length) {
     completedAt.value = new Date().toISOString();
+    void markDailyReadingComplete(completedAt.value);
   }
   position.value += 1;
   resetExerciseState();
@@ -233,6 +250,14 @@ function choiceClasses(option: string) {
           role="status"
         >
           {{ progressMessage }}
+        </p>
+
+        <p
+          v-if="dailySessionMessage"
+          class="mb-6 rounded-2xl bg-error-soft px-4 py-3 text-sm leading-6 text-error"
+          role="status"
+        >
+          {{ dailySessionMessage }}
         </p>
 
         <section v-if="isReading" class="pb-8">

@@ -13,18 +13,21 @@ import type { ScenarioProgress } from "./progress.ts";
 import type { ReviewCard } from "./review-store.ts";
 
 const localDateSchema = z.iso.date();
+const completedAtSchema = z.string().datetime({ offset: true }).optional();
 const expressionItemSchema = z.object({
   id: z.string().trim().min(1),
   kind: z.enum(["review", "new"]),
   scenarioId: z.string().trim().min(1),
   expressionId: z.string().trim().min(1),
   contentVersion: z.string().trim().min(1),
+  completedAt: completedAtSchema,
 });
 const readingItemSchema = z.object({
   id: z.string().trim().min(1),
   kind: z.literal("reading"),
   readingId: z.string().trim().min(1),
   contentVersion: z.string().trim().min(1),
+  completedAt: completedAtSchema,
 });
 const itemSchema = z.discriminatedUnion("kind", [
   expressionItemSchema,
@@ -36,12 +39,20 @@ export const dailySessionSchema = z.object({
   timeZone: z.string().trim().min(1),
   createdAt: z.string().datetime({ offset: true }),
   items: z.array(itemSchema).max(9),
-}).superRefine(({ items }, context) => {
+  completedAt: completedAtSchema,
+}).superRefine(({ items, completedAt }, context) => {
   if (new Set(items.map(({ id }) => id)).size !== items.length) {
     context.addIssue({
       code: "custom",
       message: "Daily session item IDs must be unique",
       path: ["items"],
+    });
+  }
+  if (completedAt && (items.length === 0 || items.some((item) => !item.completedAt))) {
+    context.addIssue({
+      code: "custom",
+      message: "A completed daily session requires every assigned item to be complete",
+      path: ["completedAt"],
     });
   }
 });
@@ -155,6 +166,65 @@ export function selectNewSessionItems(input: {
   });
 }
 
+export function selectCompletedDailySessionItemIds(input: {
+  session: DailySession;
+  dueCards: ReviewCard[];
+  scenarioProgress: ScenarioProgress[];
+  readingProgress: ReadingProgress[];
+}): string[] {
+  const dueCardIds = new Set(input.dueCards.map(({ id }) => id));
+  const completedScenarios = new Set(
+    input.scenarioProgress
+      .filter(({ completedAt }) => completedAt)
+      .map(({ scenarioId, contentVersion }) => `${scenarioId}:${contentVersion}`),
+  );
+  const completedReadings = new Set(
+    input.readingProgress
+      .filter(({ completedAt }) => completedAt)
+      .map(({ readingId, contentVersion }) => `${readingId}:${contentVersion}`),
+  );
+
+  return input.session.items.flatMap((item) => {
+    if (item.completedAt) return [];
+    if (item.kind === "review") {
+      return dueCardIds.has(item.id.slice("review:".length)) ? [] : [item.id];
+    }
+    if (item.kind === "new") {
+      return completedScenarios.has(`${item.scenarioId}:${item.contentVersion}`)
+        ? [item.id]
+        : [];
+    }
+    if (item.kind === "reading") {
+      return completedReadings.has(`${item.readingId}:${item.contentVersion}`)
+        ? [item.id]
+        : [];
+    }
+    return [];
+  });
+}
+
+export function withCompletedDailySessionItems(
+  session: DailySession,
+  itemIds: string[],
+  completedAt: string,
+): DailySession {
+  const validated = dailySessionSchema.parse(session);
+  const ids = new Set(z.array(z.string().trim().min(1)).parse(itemIds));
+  const timestamp = z.string().datetime({ offset: true }).parse(completedAt);
+  const items = validated.items.map((item) =>
+    ids.has(item.id) && !item.completedAt ? { ...item, completedAt: timestamp } : item,
+  );
+
+  return dailySessionSchema.parse({
+    ...validated,
+    items,
+    completedAt:
+      items.length > 0 && items.every((item) => item.completedAt)
+        ? validated.completedAt ?? timestamp
+        : validated.completedAt,
+  });
+}
+
 function sessionKey(localDate: string) {
   return localDateSchema.parse(localDate);
 }
@@ -173,6 +243,43 @@ export async function saveDailySession(session: DailySession): Promise<void> {
   const transaction = database.transaction(DAILY_SESSIONS_STORE, "readwrite");
   transaction.objectStore(DAILY_SESSIONS_STORE).put({ ...validated, key: sessionKey(validated.localDate) });
   await transactionComplete(transaction);
+}
+
+export async function completeDailySessionItems(
+  localDate: string,
+  itemIds: string[],
+  completedAt: string,
+): Promise<DailySession | undefined> {
+  const key = sessionKey(localDate);
+  const database = await openDatabase();
+
+  return new Promise((resolve, reject) => {
+    const transaction = database.transaction(DAILY_SESSIONS_STORE, "readwrite");
+    const store = transaction.objectStore(DAILY_SESSIONS_STORE);
+    const request = store.get(key);
+    let result: DailySession | undefined;
+    let failure: unknown;
+
+    request.onsuccess = () => {
+      try {
+        if (request.result === undefined) return;
+        result = withCompletedDailySessionItems(request.result, itemIds, completedAt);
+        store.put({ ...result, key });
+      } catch (error) {
+        failure = error;
+        transaction.abort();
+      }
+    };
+    request.onerror = () => {
+      failure = request.error ?? new Error("Could not load daily session");
+      transaction.abort();
+    };
+    transaction.oncomplete = () => resolve(result);
+    transaction.onerror = () =>
+      reject(failure ?? transaction.error ?? new Error("Could not save daily session completion"));
+    transaction.onabort = () =>
+      reject(failure ?? transaction.error ?? new Error("Daily session completion was aborted"));
+  });
 }
 
 export async function getOrCreateDailySession(session: DailySession): Promise<DailySession> {

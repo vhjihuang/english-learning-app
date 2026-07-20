@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import {
   buildDailySession,
   dailySessionSchema,
+  selectCompletedDailySessionItemIds,
   selectNewSessionItems,
   selectReadingSessionItem,
+  withCompletedDailySessionItems,
 } from "../src/learning/daily-session.ts";
 
 const card = (id: string, scenarioId = "dining") => ({
@@ -46,6 +48,116 @@ describe("daily session planning", () => {
         contentVersion: "city-day-v1",
       }],
     }).items[0]).toMatchObject({ kind: "reading", readingId: "city-day" });
+  });
+
+  it("marks assigned items and the session complete idempotently", () => {
+    const session = dailySessionSchema.parse({
+      localDate: "2026-07-19",
+      timeZone: "Asia/Shanghai",
+      createdAt: "2026-07-19T01:00:00.000Z",
+      items: [
+        {
+          id: "review:dining:one",
+          kind: "review",
+          scenarioId: "dining",
+          expressionId: "one",
+          contentVersion: "dining-v1",
+        },
+        {
+          id: "reading:city-day",
+          kind: "reading",
+          readingId: "city-day",
+          contentVersion: "city-day-v1",
+        },
+      ],
+    });
+    const firstCompletion = "2026-07-19T02:00:00.000Z";
+    const laterCompletion = "2026-07-19T03:00:00.000Z";
+    const partial = withCompletedDailySessionItems(
+      session,
+      ["review:dining:one"],
+      firstCompletion,
+    );
+    const complete = withCompletedDailySessionItems(
+      partial,
+      ["review:dining:one", "reading:city-day"],
+      laterCompletion,
+    );
+
+    expect(partial.completedAt).toBeUndefined();
+    expect(complete.items[0]?.completedAt).toBe(firstCompletion);
+    expect(complete.items[1]?.completedAt).toBe(laterCompletion);
+    expect(complete.completedAt).toBe(laterCompletion);
+    expect(dailySessionSchema.safeParse({
+      ...session,
+      completedAt: laterCompletion,
+    }).success).toBe(false);
+    expect(withCompletedDailySessionItems({
+      ...session,
+      items: [],
+    }, [], laterCompletion).completedAt).toBeUndefined();
+  });
+
+  it("reconciles review, scenario, and reading completion from existing progress", () => {
+    const session = dailySessionSchema.parse({
+      localDate: "2026-07-19",
+      timeZone: "Asia/Shanghai",
+      createdAt: "2026-07-19T01:00:00.000Z",
+      items: [
+        {
+          id: "review:dining:old",
+          kind: "review",
+          scenarioId: "dining",
+          expressionId: "old",
+          contentVersion: "dining-v1",
+        },
+        {
+          id: "review:dining:due",
+          kind: "review",
+          scenarioId: "dining",
+          expressionId: "due",
+          contentVersion: "dining-v1",
+        },
+        {
+          id: "new:greeting-one",
+          kind: "new",
+          scenarioId: "greeting",
+          expressionId: "greeting-one",
+          contentVersion: "greeting-v1",
+        },
+        {
+          id: "reading:city-day",
+          kind: "reading",
+          readingId: "city-day",
+          contentVersion: "city-day-v1",
+        },
+      ],
+    });
+    const completedProgress = {
+      position: 6,
+      completedExerciseIds: [],
+      completedAt: "2026-07-19T02:00:00.000Z",
+      updatedAt: "2026-07-19T02:00:00.000Z",
+    };
+
+    expect(selectCompletedDailySessionItemIds({
+      session,
+      dueCards: [{ ...card("due"), id: "dining:due" }],
+      scenarioProgress: [{
+        ...completedProgress,
+        scenarioId: "greeting",
+        contentVersion: "greeting-v1",
+      }],
+      readingProgress: [{
+        ...completedProgress,
+        readingId: "city-day",
+        contentVersion: "city-day-v1",
+      }],
+    })).toEqual([
+      "review:dining:old",
+      "new:greeting-one",
+      "reading:city-day",
+    ]);
   });
 
   it("places due reviews before a stable, capped set of new expressions", () => {

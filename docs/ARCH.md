@@ -103,8 +103,8 @@ erDiagram
 | `ReadingSegment` | reading_id、text、text_zh、target_words、order | 静态 JSON；逐段展示、翻译和朗读，不重复存储全文。 |
 | `ReadingProgress` | reading_id、content_version、position、completed_exercise_ids、completed_at | IndexedDB；独立恢复阅读位置，不混入场景进度。 |
 | `ScenarioProgress` | scenario_id、content_version、position、completed_exercise_ids、completed_at | IndexedDB；恢复场景位置并保留已完成练习，内容版本变化时使用新记录。 |
-| `DailySession` | local_date、timezone、goal、status | IndexedDB；同日任务稳定。 |
-| `DailyItem` | kind、content_version、scenario_id/expression_id 或 reading_id | IndexedDB；用联合类型表示复习、新表达或微阅读，不为阅读伪造表达关联。 |
+| `DailySession` | local_date、timezone、created_at、completed_at | IndexedDB；同日任务稳定，全部已分配项目完成后才记录完成时间。 |
+| `DailyItem` | kind、content_version、scenario_id/expression_id 或 reading_id、completed_at | IndexedDB；用联合类型表示复习、新表达或微阅读，不为阅读伪造表达关联；完成写入幂等。 |
 | `ReviewCard` | scenario_id、expression_id、content_version、box、next_review_date、last_reviewed_at | IndexedDB；完成场景时按表达幂等创建，保存五盒状态和当地到期日期。 |
 | `ReviewLog` | review_card_id、grade、reviewed_at、previous_box、next_box、previous_next_review_date、next_review_date | IndexedDB；与复习卡在同一事务写入，保留可审计的评分与调度变化。 |
 
@@ -133,6 +133,8 @@ sequenceDiagram
   end
   W-->>U: 展示固定任务
 ```
+
+复习评分、场景完成或微阅读完成后，Web 在同一个 `DailySession` 记录对应项目的首次完成时间；最后一个项目完成时同时记录会话完成时间。旧会话打开时根据现有复习、场景和阅读进度补齐缺失标记，不另建完成记录表。
 
 ### 4.2 PDF 内容管线（后续阶段）
 
