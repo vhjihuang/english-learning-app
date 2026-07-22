@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "content:build": "node --experimental-strip-types scripts/build-words.ts",
     "content:check": "node --experimental-strip-types scripts/build-words.ts --check",
+    "content:plan": "node --experimental-strip-types scripts/plan-word-content.ts",
     "typecheck": "tsc --noEmit && vue-tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
     "check": "node --experimental-strip-types scripts/build-words.ts --check && pnpm typecheck && vitest run && vite build"

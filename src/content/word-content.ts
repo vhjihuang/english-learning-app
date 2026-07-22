@@ -9,7 +9,111 @@ import {
   reviewStatusSchema,
   reviewVerdictSchema,
 } from "./course.ts";
-import { wordSchema } from "./words.ts";
+import { categoryIdSchema, wordSchema, type WordLibrary } from "./words.ts";
+
+const plannedWordSchema = z.object({
+  wordId: wordSchema.shape.id,
+  word: wordSchema.shape.word,
+  pos: wordSchema.shape.pos,
+  cn: wordSchema.shape.cn,
+  category: wordSchema.shape.category,
+});
+
+export const wordContentPlanSchema = z.object({
+  schemaVersion: z.literal(1),
+  id: idSchema,
+  plannedAt: z.string().datetime({ offset: true }),
+  wordLibraryVersion: z.literal("basic-english-850-v1"),
+  generationPromptVersion: nonEmptyTextSchema,
+  scope: z.object({
+    category: categoryIdSchema,
+    levels: z.array(z.enum(["L0", "L1"])).min(1),
+  }),
+  words: z.array(plannedWordSchema).min(1).max(25),
+}).superRefine((plan, context) => {
+  const seen = new Set<string>();
+  plan.words.forEach((word, index) => {
+    if (seen.has(word.wordId)) {
+      context.addIssue({
+        code: "custom",
+        message: `Duplicate planned word: ${word.wordId}`,
+        path: ["words", index, "wordId"],
+      });
+    }
+    seen.add(word.wordId);
+    if (word.category !== plan.scope.category) {
+      context.addIssue({
+        code: "custom",
+        message: `Planned word ${word.wordId} is outside category ${plan.scope.category}`,
+        path: ["words", index, "category"],
+      });
+    }
+  });
+  if (new Set(plan.scope.levels).size !== plan.scope.levels.length) {
+    context.addIssue({
+      code: "custom",
+      message: "Planned levels must be unique",
+      path: ["scope", "levels"],
+    });
+  }
+});
+
+export type WordContentPlan = z.infer<typeof wordContentPlanSchema>;
+
+export function validateWordContentPlan(
+  input: unknown,
+  library: WordLibrary,
+): WordContentPlan {
+  const plan = wordContentPlanSchema.parse(input);
+  const wordById = new Map(library.words.map((word) => [word.id, word] as const));
+  for (const plannedWord of plan.words) {
+    const word = wordById.get(plannedWord.wordId);
+    if (!word) throw new Error(`Unknown planned word: ${plannedWord.wordId}`);
+    const expected = {
+      wordId: word.id,
+      word: word.word,
+      pos: word.pos,
+      cn: word.cn,
+      category: word.category,
+    };
+    if (JSON.stringify(plannedWord) !== JSON.stringify(expected)) {
+      throw new Error(`Planned word metadata is out of date: ${plannedWord.wordId}`);
+    }
+  }
+  return plan;
+}
+
+export function createWordContentPlan(input: {
+  id: string;
+  plannedAt: string;
+  generationPromptVersion: string;
+  category: WordContentPlan["scope"]["category"];
+  levels: WordContentPlan["scope"]["levels"];
+  limit: number;
+  words: WordLibrary["words"];
+  excludedWordIds: ReadonlySet<string>;
+}): WordContentPlan {
+  if (!Number.isInteger(input.limit) || input.limit < 1 || input.limit > 25) {
+    throw new Error("Word content plan limit must be an integer from 1 to 25");
+  }
+  const words = input.words
+    .filter(({ id, category }) => (
+      category === input.category && !input.excludedWordIds.has(id)
+    ))
+    .slice(0, input.limit)
+    .map(({ id, word, pos, cn, category }) => ({ wordId: id, word, pos, cn, category }));
+  if (words.length === 0) throw new Error(`No unplanned words remain in ${input.category}`);
+
+  return wordContentPlanSchema.parse({
+    schemaVersion: 1,
+    id: input.id,
+    plannedAt: input.plannedAt,
+    wordLibraryVersion: "basic-english-850-v1",
+    generationPromptVersion: input.generationPromptVersion,
+    scope: { category: input.category, levels: input.levels },
+    words,
+  });
+}
 
 export const wordContentReviewSchema = z.object({
   reviewModel: nonEmptyTextSchema,

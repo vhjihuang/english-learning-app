@@ -105,6 +105,7 @@ AI 可以生成草稿，但 `sourceType` 必须是 `ai_candidate`。只有通过
 ```text
 data/
 ├── words/basic-english-850.json
+├── examples/plans/batch-001.json
 ├── examples/candidates/batch-001.json
 ├── examples/published/batch-001.json
 ├── scenarios/greeting.json
@@ -114,7 +115,7 @@ data/
 └── reports/coverage-report.json
 ```
 
-词汇例句按最多 25 词的小批次生产。`data/examples/candidates/` 可保存 `draft`、`ai_reviewed` 或 `rejected` 批次；生成和独立审核必须记录不同的提示词版本。只有逐项六项审核全为 `pass`、问题列表为空且例句状态为 `published` 的批次才能移动到 `data/examples/published/`。覆盖率只读取 published 目录。
+词汇例句按最多 25 词的小批次生产。调用模型前，`content:plan` 从指定分类按规范词库顺序选择尚未进入计划、候选或 published 的词，并固定 L0/L1 范围和生成提示词版本。计划保存在 `data/examples/plans/`，其词条元数据必须与当前规范词库一致。`data/examples/candidates/` 可保存 `draft`、`ai_reviewed` 或 `rejected` 批次；生成和独立审核必须记录不同的提示词版本。只有逐项六项审核全为 `pass`、问题列表为空且例句状态为 `published` 的批次才能移动到 `data/examples/published/`。覆盖率只读取 published 目录。
 
 每个词汇项复用统一表达和填空题 Schema，并要求：例句只声明一个目标词；目标词在例句中恰好出现一次；填空题只含一个空位；填入答案后可还原例句；例句来源、生成模型、提示词版本和批次 ID 一致。词性适配、自然度、译文和难度由独立审核判断，不用简单字符串规则冒充语言审核。
 
@@ -141,7 +142,7 @@ data/
 每个场景按以下顺序交付：
 
 ```text
-定义真实任务 → 写英文对话与表达 → 自然中文翻译 → 标注目标词/句型
+确定批次范围 → 定义真实任务 → 写英文对话与表达 → 自然中文翻译 → 标注目标词/句型
 → 自动规则检查 → 独立 AI 审核 → published → 导出版本化内容包
 ```
 

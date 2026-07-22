@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "operations-002",
+  "plannedAt": "2026-07-22T18:29:00+08:00",
+  "wordLibraryVersion": "basic-english-850-v1",
+  "generationPromptVersion": "word-content-v1",
+  "scope": {
+    "category": "operations",
+    "levels": [
+      "L0",
+      "L1"
+    ]
+  },
+  "words": [
+    {
+      "wordId": "let",
+      "word": "let",
+      "pos": [
+        "v"
+      ],
+      "cn": "让；允许；出租",
+      "category": "operations"
+    },
+    {
+      "wordId": "make",
+      "word": "make",
+      "pos": [
+        "v"
+      ],
+      "cn": "制作；使；让",
+      "category": "operations"
+    },
+    {
+      "wordId": "put",
+      "word": "put",
+      "pos": [
+        "v"
+      ],
+      "cn": "放；放置；提出",
+      "category": "operations"
+    },
+    {
+      "wordId": "seem",
+      "word": "seem",
+      "pos": [
+        "v"
+      ],
+      "cn": "似乎；好像；看起来",
+      "category": "operations"
+    },
+    {
+      "wordId": "take",
+      "word": "take",
+      "pos": [
+        "v"
+      ],
+      "cn": "拿；取；花费；采取",
+      "category": "operations"
+    },
+    {
+      "wordId": "be",
+      "word": "be",
+      "pos": [
+        "v"
+      ],
+      "cn": "是；存在；位于",
+      "category": "operations"
+    },
+    {
+      "wordId": "do",
+      "word": "do",
+      "pos": [
+        "v"
+      ],
+      "cn": "做；干；行",
+      "category": "operations"
+    },
+    {
+      "wordId": "have",
+      "word": "have",
+      "pos": [
+        "v"
+      ],
+      "cn": "有；拥有；吃；进行",
+      "category": "operations"
+    },
+    {
+      "wordId": "say",
+      "word": "say",
+      "pos": [
+        "v"
+      ],
+      "cn": "说；讲；写道",
+      "category": "operations"
+    },
+    {
+      "wordId": "see",
+      "word": "see",
+      "pos": [
+        "v"
+      ],
+      "cn": "看见；理解；会见",
+      "category": "operations"
+    },
+    {
+      "wordId": "send",
+      "word": "send",
+      "pos": [
+        "v"
+      ],
+      "cn": "发送；寄送；派遣",
+      "category": "operations"
+    },
+    {
+      "wordId": "may",
+      "word": "may",
+      "pos": [
+        "v"
+      ],
+      "cn": "可以；可能；祝愿",
+      "category": "operations"
+    },
+    {
+      "wordId": "will",
+      "word": "will",
+      "pos": [
+        "v"
+      ],
+      "cn": "将；会；愿意",
+      "category": "operations"
+    },
+    {
+      "wordId": "about",
+      "word": "about",
+      "pos": [
+        "prep",
+        "adv"
+      ],
+      "cn": "关于；大约；周围",
+      "category": "operations"
+    },
+    {
+      "wordId": "across",
+      "word": "across",
+      "pos": [
+        "prep",
+        "adv"
+      ],
+      "cn": "横过；在对面；穿过",
+      "category": "operations"
+    },
+    {
+      "wordId": "after",
+      "word": "after",
+      "pos": [
+        "prep",
+        "conj",
+        "adv"
+      ],
+      "cn": "在…之后；后来",
+      "category": "operations"
+    },
+    {
+      "wordId": "against",
+      "word": "against",
+      "pos": [
+        "prep"
+      ],
+      "cn": "反对；靠着；违背",
+      "category": "operations"
+    },
+    {
+      "wordId": "among",
+      "word": "among",
+      "pos": [
+        "prep"
+      ],
+      "cn": "在…之中；其中",
+      "category": "operations"
+    },
+    {
+      "wordId": "at",
+      "word": "at",
+      "pos": [
+        "prep"
+      ],
+      "cn": "在；于；以",
+      "category": "operations"
+    },
+    {
+      "wordId": "before",
+      "word": "before",
+      "pos": [
+        "prep",
+        "conj",
+        "adv"
+      ],
+      "cn": "在…之前；以前",
+      "category": "operations"
+    },
+    {
+      "wordId": "between",
+      "word": "between",
+      "pos": [
+        "prep"
+      ],
+      "cn": "在…之间",
+      "category": "operations"
+    },
+    {
+      "wordId": "by",
+      "word": "by",
+      "pos": [
+        "prep",
+        "adv"
+      ],
+      "cn": "由；通过；在…旁边；被",
+      "category": "operations"
+    },
+    {
+      "wordId": "down",
+      "word": "down",
+      "pos": [
+        "prep",
+        "adv"
+      ],
+      "cn": "向下；沿着；下降",
+      "category": "operations"
+    },
+    {
+      "wordId": "from",
+      "word": "from",
+      "pos": [
+        "prep"
+      ],
+      "cn": "从；来自；由于",
+      "category": "operations"
+    },
+    {
+      "wordId": "in",
+      "word": "in",
+      "pos": [
+        "prep",
+        "adv"
+      ],
+      "cn": "在…里；在内；进入",
+      "category": "operations"
+    }
+  ]
+}
