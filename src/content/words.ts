@@ -124,13 +124,21 @@ export const coverageReportSchema = z.object({
 
 export type WordLibrary = z.infer<typeof wordLibrarySchema>;
 export type CoverageReport = z.infer<typeof coverageReportSchema>;
+export type LearningCoverageInput = {
+  exampleWordIds?: Iterable<string>;
+  exerciseWordIds?: Iterable<string>;
+};
 
 function cleanDefinitions(value: string) {
   const parts = value.split("；").map((part) => part.trim());
   return [...new Set(parts)].join("；");
 }
 
-export function buildWordData(rawInput: unknown, sourceSha256: string): {
+export function buildWordData(
+  rawInput: unknown,
+  sourceSha256: string,
+  learningCoverage: LearningCoverageInput = {},
+): {
   library: WordLibrary;
   report: CoverageReport;
 } {
@@ -196,7 +204,24 @@ export function buildWordData(rawInput: unknown, sourceSha256: string): {
     words,
   });
 
-  const missingWordIds = library.words.map(({ id }) => id);
+  const knownWordIds = new Set(library.words.map(({ id }) => id));
+  const coverageSection = (coveredInput: Iterable<string> = []) => {
+    const coveredWordIds = new Set(coveredInput);
+    const unknownWordIds = [...coveredWordIds].filter((wordId) => !knownWordIds.has(wordId));
+    if (unknownWordIds.length > 0) {
+      throw new Error(`Coverage contains unknown word IDs: ${unknownWordIds.join(", ")}`);
+    }
+    const missingWordIds = library.words
+      .map(({ id }) => id)
+      .filter((wordId) => !coveredWordIds.has(wordId));
+    return {
+      covered: library.words.length - missingWordIds.length,
+      missing: missingWordIds.length,
+      missingWordIds,
+    };
+  };
+  const examples = coverageSection(learningCoverage.exampleWordIds);
+  const exercises = coverageSection(learningCoverage.exerciseWordIds);
   const report = coverageReportSchema.parse({
     schemaVersion: 1,
     contentVersion: library.contentVersion,
@@ -217,10 +242,10 @@ export function buildWordData(rawInput: unknown, sourceSha256: string): {
       ),
     },
     learningCoverage: {
-      examples: { covered: 0, missing: library.words.length, missingWordIds },
-      exercises: { covered: 0, missing: library.words.length, missingWordIds },
+      examples,
+      exercises,
     },
-    status: "incomplete",
+    status: examples.missing === 0 && exercises.missing === 0 ? "complete" : "incomplete",
   });
 
   return { library, report };

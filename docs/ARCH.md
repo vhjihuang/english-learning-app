@@ -110,6 +110,7 @@ erDiagram
 | `LearningPreferences` | goal、daily_minutes、interest、timezone、completed_at | LocalStorage；仅保存非敏感偏好，Zod 校验失败时回到入门设置。 |
 | `ContentFeedback` | collection_type/id、content_version、content_type/id、category、note、status、timestamps | IndexedDB；保存当前设备的待处理反馈，稳定键避免同版本内容重复记录。 |
 | `ExerciseAttempt` | collection_type/id、content_version、exercise_id/type、correct、attempted_at | IndexedDB；只保存首次提交的正误，不保存原始答案。 |
+| `WordContentBatch` | content_version、word_library_version、generation、review_status、items | 版本化 JSON；候选与 published 目录隔离，每项包含一个基础例句、可还原原句的填空题和可选独立审核。 |
 
 ### 3.2 后续在线扩展
 
@@ -147,6 +148,8 @@ sequenceDiagram
 进度页通过现有 repository 一次读取 `DailySession`、当前版本的场景/阅读进度和 `ReviewCard`，在客户端生成只读摘要；不新增统计表、图表依赖或重复写入的汇总数据。
 
 可判分练习提交后异步写入 `ExerciseAttempt`；失败只影响统计，不阻断反馈或进入下一题。薄弱项读取 `ExerciseAttempt` 与既有 `ReviewLog` 后即时聚合，并先排除 `ContentFeedback` 标记的问题内容。
+
+词汇内容由离线构建命令读取候选和 published JSON，并使用共享 Zod Schema 校验目标词、稳定 ID、生成元数据、单一空位、答案还原和审核状态。覆盖率只从 published 批次计算；模型供应商只负责产生结构化候选或独立审核结果，不进入浏览器，也不决定内容能否发布。
 
 ### 4.2 PDF 内容管线（后续阶段）
 

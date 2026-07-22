@@ -1,0 +1,202 @@
+import { z } from "zod";
+
+import {
+  BLANK_MARKER,
+  expressionSchema,
+  fillBlankExerciseSchema,
+  idSchema,
+  nonEmptyTextSchema,
+  reviewStatusSchema,
+  reviewVerdictSchema,
+} from "./course.ts";
+import { wordSchema } from "./words.ts";
+
+export const wordContentReviewSchema = z.object({
+  reviewModel: nonEmptyTextSchema,
+  promptVersion: nonEmptyTextSchema,
+  checks: z.object({
+    grammar: reviewVerdictSchema,
+    naturalness: reviewVerdictSchema,
+    translation: reviewVerdictSchema,
+    difficulty: reviewVerdictSchema,
+    targetUse: reviewVerdictSchema,
+    answerUniqueness: reviewVerdictSchema,
+  }),
+  issues: z.array(nonEmptyTextSchema),
+});
+
+const wordContentItemSchema = z.object({
+  wordId: wordSchema.shape.id,
+  example: expressionSchema,
+  exercise: fillBlankExerciseSchema,
+  review: wordContentReviewSchema.optional(),
+}).superRefine((item, context) => {
+  const expectedExampleId = `word-${item.wordId}-example`;
+  const expectedExerciseId = `word-${item.wordId}-fill`;
+  if (item.example.id !== expectedExampleId) {
+    context.addIssue({
+      code: "custom",
+      message: `Word example ID must be ${expectedExampleId}`,
+      path: ["example", "id"],
+    });
+  }
+  if (item.exercise.id !== expectedExerciseId) {
+    context.addIssue({
+      code: "custom",
+      message: `Word exercise ID must be ${expectedExerciseId}`,
+      path: ["exercise", "id"],
+    });
+  }
+  if (item.example.targetWords.length !== 1 || item.example.targetWords[0] !== item.wordId) {
+    context.addIssue({
+      code: "custom",
+      message: "A word example must target only its declared word",
+      path: ["example", "targetWords"],
+    });
+  }
+  if (item.exercise.targetWords.length !== 1 || item.exercise.targetWords[0] !== item.wordId) {
+    context.addIssue({
+      code: "custom",
+      message: "A word exercise must target only its declared word",
+      path: ["exercise", "targetWords"],
+    });
+  }
+  if (item.exercise.correctAnswer.toLowerCase() !== item.wordId) {
+    context.addIssue({
+      code: "custom",
+      message: "The fill-blank answer must be the declared word",
+      path: ["exercise", "correctAnswer"],
+    });
+  }
+
+  const targetOccurrences = (item.example.text.match(/[A-Za-z]+/g) ?? [])
+    .filter((word) => word.toLowerCase() === item.wordId).length;
+  if (targetOccurrences !== 1) {
+    context.addIssue({
+      code: "custom",
+      message: "The target word must appear exactly once in its example",
+      path: ["example", "text"],
+    });
+  }
+
+  const restored = item.exercise.text.replace(BLANK_MARKER, item.exercise.correctAnswer);
+  if (restored.toLowerCase() !== item.example.text.toLowerCase()) {
+    context.addIssue({
+      code: "custom",
+      message: "The fill-blank exercise must restore the example sentence",
+      path: ["exercise", "text"],
+    });
+  }
+});
+
+export const wordContentBatchSchema = z.object({
+  schemaVersion: z.literal(1),
+  contentVersion: idSchema,
+  generatedAt: z.string().datetime({ offset: true }),
+  changeNote: nonEmptyTextSchema,
+  id: idSchema,
+  wordLibraryVersion: z.literal("basic-english-850-v1"),
+  generation: z.object({
+    model: nonEmptyTextSchema,
+    promptVersion: nonEmptyTextSchema,
+  }),
+  reviewStatus: reviewStatusSchema,
+  items: z.array(wordContentItemSchema).min(1).max(25),
+}).superRefine((batch, context) => {
+  const seenWordIds = new Set<string>();
+  const seenFingerprints = new Set<string>();
+  batch.items.forEach((item, index) => {
+    if (seenWordIds.has(item.wordId)) {
+      context.addIssue({
+        code: "custom",
+        message: `Duplicate word content: ${item.wordId}`,
+        path: ["items", index, "wordId"],
+      });
+    }
+    seenWordIds.add(item.wordId);
+
+    if (seenFingerprints.has(item.exercise.fingerprint)) {
+      context.addIssue({
+        code: "custom",
+        message: `Duplicate exercise fingerprint: ${item.exercise.fingerprint}`,
+        path: ["items", index, "exercise", "fingerprint"],
+      });
+    }
+    seenFingerprints.add(item.exercise.fingerprint);
+
+    if (item.example.sourceRef !== batch.id) {
+      context.addIssue({
+        code: "custom",
+        message: "A word example must reference its batch ID",
+        path: ["items", index, "example", "sourceRef"],
+      });
+    }
+    if (item.example.sourceType !== "ai_candidate") {
+      context.addIssue({
+        code: "custom",
+        message: "Generated word examples must keep sourceType=ai_candidate",
+        path: ["items", index, "example", "sourceType"],
+      });
+    }
+    if (
+      item.example.generation?.model !== batch.generation.model
+      || item.example.generation?.promptVersion !== batch.generation.promptVersion
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "Example generation metadata must match its batch",
+        path: ["items", index, "example", "generation"],
+      });
+    }
+
+    if (["ai_reviewed", "published"].includes(batch.reviewStatus) && !item.review) {
+      context.addIssue({
+        code: "custom",
+        message: "Reviewed batches require an independent review for every item",
+        path: ["items", index, "review"],
+      });
+    }
+    if (item.review?.promptVersion === batch.generation.promptVersion) {
+      context.addIssue({
+        code: "custom",
+        message: "Generation and independent review must use different prompt versions",
+        path: ["items", index, "review", "promptVersion"],
+      });
+    }
+    if (batch.reviewStatus === "ai_reviewed" && item.example.reviewStatus !== "ai_reviewed") {
+      context.addIssue({
+        code: "custom",
+        message: "AI-reviewed batches require AI-reviewed examples",
+        path: ["items", index, "example", "reviewStatus"],
+      });
+    }
+    if (batch.reviewStatus === "published") {
+      const reviewPassed = item.review
+        && Object.values(item.review.checks).every((verdict) => verdict === "pass")
+        && item.review.issues.length === 0;
+      if (item.example.reviewStatus !== "published" || !reviewPassed) {
+        context.addIssue({
+          code: "custom",
+          message: "Published word content requires a published example and passing review",
+          path: ["items", index],
+        });
+      }
+    }
+  });
+});
+
+export type WordContentBatch = z.infer<typeof wordContentBatchSchema>;
+
+export function validateWordContentBatch(
+  input: unknown,
+  knownWordIds: ReadonlySet<string>,
+): WordContentBatch {
+  const batch = wordContentBatchSchema.parse(input);
+  const unknownWordIds = batch.items
+    .map(({ wordId }) => wordId)
+    .filter((wordId) => !knownWordIds.has(wordId));
+  if (unknownWordIds.length > 0) {
+    throw new Error(`Unknown Basic English 850 word IDs: ${unknownWordIds.join(", ")}`);
+  }
+  return batch;
+}

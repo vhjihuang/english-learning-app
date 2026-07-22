@@ -105,13 +105,18 @@ AI 可以生成草稿，但 `sourceType` 必须是 `ai_candidate`。只有通过
 ```text
 data/
 ├── words/basic-english-850.json
-├── examples/batch-001.json
+├── examples/candidates/batch-001.json
+├── examples/published/batch-001.json
 ├── scenarios/greeting.json
 ├── readings/city-day.json
 ├── exercises/batch-001.json
 ├── manifest.json
 └── reports/coverage-report.json
 ```
+
+词汇例句按最多 25 词的小批次生产。`data/examples/candidates/` 可保存 `draft`、`ai_reviewed` 或 `rejected` 批次；生成和独立审核必须记录不同的提示词版本。只有逐项六项审核全为 `pass`、问题列表为空且例句状态为 `published` 的批次才能移动到 `data/examples/published/`。覆盖率只读取 published 目录。
+
+每个词汇项复用统一表达和填空题 Schema，并要求：例句只声明一个目标词；目标词在例句中恰好出现一次；填空题只含一个空位；填入答案后可还原例句；例句来源、生成模型、提示词版本和批次 ID 一致。词性适配、自然度、译文和难度由独立审核判断，不用简单字符串规则冒充语言审核。
 
 ## 7. 内容审核清单
 

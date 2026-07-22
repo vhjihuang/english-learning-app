@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "operations-001-v1",
+  "generatedAt": "2026-07-22T00:00:00+08:00",
+  "changeNote": "Initial five-word candidate batch for the offline content pipeline.",
+  "id": "operations-001",
+  "wordLibraryVersion": "basic-english-850-v1",
+  "generation": {
+    "model": "gpt-5",
+    "promptVersion": "word-content-v1"
+  },
+  "reviewStatus": "draft",
+  "items": [
+    {
+      "wordId": "come",
+      "example": {
+        "id": "word-come-example",
+        "text": "Please come with me.",
+        "textZh": "请跟我来。",
+        "level": "L0",
+        "targetWords": ["come"],
+        "grammarPoints": [],
+        "levelReason": "A four-word polite request with a direct action.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-001",
+        "generation": {
+          "model": "gpt-5",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "draft",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-come-fill",
+        "fingerprint": "087d24b536b8f6e8cd2cb0ec4595b9bfaa06981443940b688cff8d9a72213932",
+        "type": "fill_blank",
+        "prompt": "Complete the sentence with 'come'.",
+        "promptZh": "使用 come 补全句子。",
+        "targetWords": ["come"],
+        "text": "Please ___ with me.",
+        "correctAnswer": "come"
+      }
+    },
+    {
+      "wordId": "get",
+      "example": {
+        "id": "word-get-example",
+        "text": "I get home at six.",
+        "textZh": "我六点到家。",
+        "level": "L0",
+        "targetWords": ["get"],
+        "grammarPoints": [],
+        "levelReason": "A five-word routine statement with one time expression.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-001",
+        "generation": {
+          "model": "gpt-5",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "draft",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-get-fill",
+        "fingerprint": "ee5579b39bea722b1d63d29868ed174981dba09a822fc228e0300971bdc13b11",
+        "type": "fill_blank",
+        "prompt": "Complete the sentence with 'get'.",
+        "promptZh": "使用 get 补全句子。",
+        "targetWords": ["get"],
+        "text": "I ___ home at six.",
+        "correctAnswer": "get"
+      }
+    },
+    {
+      "wordId": "give",
+      "example": {
+        "id": "word-give-example",
+        "text": "Please give me some water.",
+        "textZh": "请给我一些水。",
+        "level": "L0",
+        "targetWords": ["give"],
+        "grammarPoints": [],
+        "levelReason": "A five-word polite request with a concrete object.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-001",
+        "generation": {
+          "model": "gpt-5",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "draft",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-give-fill",
+        "fingerprint": "8d17c7561a6ac0edddfcfdb492318f12389ccc91737e2aeaf9be47b2feb1f89f",
+        "type": "fill_blank",
+        "prompt": "Complete the sentence with 'give'.",
+        "promptZh": "使用 give 补全句子。",
+        "targetWords": ["give"],
+        "text": "Please ___ me some water.",
+        "correctAnswer": "give"
+      }
+    },
+    {
+      "wordId": "go",
+      "example": {
+        "id": "word-go-example",
+        "text": "I go to work at eight.",
+        "textZh": "我八点去上班。",
+        "level": "L0",
+        "targetWords": ["go"],
+        "grammarPoints": [],
+        "levelReason": "A six-word routine statement with a place and time.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-001",
+        "generation": {
+          "model": "gpt-5",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "draft",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-go-fill",
+        "fingerprint": "3c99b9dcb67310f0e87162a499bcc38adc71e86059a7093dffdff0d9bd8495cb",
+        "type": "fill_blank",
+        "prompt": "Complete the sentence with 'go'.",
+        "promptZh": "使用 go 补全句子。",
+        "targetWords": ["go"],
+        "text": "I ___ to work at eight.",
+        "correctAnswer": "go"
+      }
+    },
+    {
+      "wordId": "keep",
+      "example": {
+        "id": "word-keep-example",
+        "text": "Please keep the door open.",
+        "textZh": "请让门开着。",
+        "level": "L1",
+        "targetWords": ["keep"],
+        "grammarPoints": ["keep + object + adjective"],
+        "levelReason": "A short request using keep with an object and adjective complement.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-001",
+        "generation": {
+          "model": "gpt-5",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "draft",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-keep-fill",
+        "fingerprint": "d54291ff663acde2b773210e58e3f24011aac533d1cafcddbf644522dbce24ea",
+        "type": "fill_blank",
+        "prompt": "Complete the sentence with 'keep'.",
+        "promptZh": "使用 keep 补全句子。",
+        "targetWords": ["keep"],
+        "text": "Please ___ the door open.",
+        "correctAnswer": "keep"
+      }
+    }
+  ]
+}

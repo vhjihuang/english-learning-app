@@ -48,4 +48,18 @@ describe("Basic English 850 import", () => {
     duplicate.categories[0].words[1].word = duplicate.categories[0].words[0].word;
     expect(() => buildWordData(duplicate, sourceSha256)).toThrow("Duplicate words");
   });
+
+  it("counts only supplied published learning coverage", () => {
+    const { report } = buildWordData(readRaw(), sourceSha256, {
+      exampleWordIds: ["come", "get"],
+      exerciseWordIds: ["come"],
+    });
+
+    expect(report.learningCoverage.examples).toMatchObject({ covered: 2, missing: 848 });
+    expect(report.learningCoverage.exercises).toMatchObject({ covered: 1, missing: 849 });
+    expect(report.status).toBe("incomplete");
+    expect(() => buildWordData(readRaw(), sourceSha256, {
+      exampleWordIds: ["mystery"],
+    })).toThrow("Coverage contains unknown word IDs: mystery");
+  });
 });
