@@ -115,19 +115,78 @@ export function createWordContentPlan(input: {
   });
 }
 
+const wordContentGenerationItemSchema = z.object({
+  wordId: wordSchema.shape.id,
+  text: nonEmptyTextSchema,
+  textZh: nonEmptyTextSchema,
+  level: z.enum(["L0", "L1"]),
+  grammarPoints: z.array(nonEmptyTextSchema),
+  levelReason: nonEmptyTextSchema,
+});
+
+export const wordContentGenerationResultSchema = z.object({
+  schemaVersion: z.literal(1),
+  planId: idSchema,
+  generatedAt: z.string().datetime({ offset: true }),
+  model: nonEmptyTextSchema,
+  promptVersion: nonEmptyTextSchema,
+  items: z.array(wordContentGenerationItemSchema).min(1).max(25),
+});
+
+export type WordContentGenerationResult = z.infer<typeof wordContentGenerationResultSchema>;
+
+export function validateWordContentGenerationResult(
+  input: unknown,
+  plan: WordContentPlan,
+): WordContentGenerationResult {
+  const result = wordContentGenerationResultSchema.parse(input);
+  if (result.planId !== plan.id) throw new Error(`Generation result must target plan ${plan.id}`);
+  if (result.promptVersion !== plan.generationPromptVersion) {
+    throw new Error(`Generation prompt must be ${plan.generationPromptVersion}`);
+  }
+  const expectedWordIds = plan.words.map(({ wordId }) => wordId);
+  const resultWordIds = result.items.map(({ wordId }) => wordId);
+  if (JSON.stringify(resultWordIds) !== JSON.stringify(expectedWordIds)) {
+    throw new Error("Generation result words must exactly match the plan order");
+  }
+  const unsupportedLevel = result.items.find(({ level }) => !plan.scope.levels.includes(level));
+  if (unsupportedLevel) {
+    throw new Error(`Level ${unsupportedLevel.level} is outside the plan scope`);
+  }
+  return result;
+}
+
+const wordContentReviewChecksSchema = z.object({
+  grammar: reviewVerdictSchema,
+  naturalness: reviewVerdictSchema,
+  translation: reviewVerdictSchema,
+  difficulty: reviewVerdictSchema,
+  targetUse: reviewVerdictSchema,
+  answerUniqueness: reviewVerdictSchema,
+});
+
 export const wordContentReviewSchema = z.object({
   reviewModel: nonEmptyTextSchema,
   promptVersion: nonEmptyTextSchema,
-  checks: z.object({
-    grammar: reviewVerdictSchema,
-    naturalness: reviewVerdictSchema,
-    translation: reviewVerdictSchema,
-    difficulty: reviewVerdictSchema,
-    targetUse: reviewVerdictSchema,
-    answerUniqueness: reviewVerdictSchema,
-  }),
+  reviewedAt: z.string().datetime({ offset: true }).optional(),
+  checks: wordContentReviewChecksSchema,
   issues: z.array(nonEmptyTextSchema),
 });
+
+export const wordContentReviewResultSchema = z.object({
+  schemaVersion: z.literal(1),
+  batchId: idSchema,
+  reviewedAt: z.string().datetime({ offset: true }),
+  reviewModel: nonEmptyTextSchema,
+  promptVersion: nonEmptyTextSchema,
+  items: z.array(z.object({
+    wordId: wordSchema.shape.id,
+    checks: wordContentReviewChecksSchema,
+    issues: z.array(nonEmptyTextSchema),
+  })).min(1).max(25),
+});
+
+export type WordContentReviewResult = z.infer<typeof wordContentReviewResultSchema>;
 
 const wordContentItemSchema = z.object({
   wordId: wordSchema.shape.id,
@@ -291,6 +350,23 @@ export const wordContentBatchSchema = z.object({
 
 export type WordContentBatch = z.infer<typeof wordContentBatchSchema>;
 export type WordContentItem = WordContentBatch["items"][number];
+
+export function validateWordContentReviewResult(
+  input: unknown,
+  batch: WordContentBatch,
+): WordContentReviewResult {
+  const result = wordContentReviewResultSchema.parse(input);
+  if (result.batchId !== batch.id) throw new Error(`Review result must target batch ${batch.id}`);
+  if (result.promptVersion === batch.generation.promptVersion) {
+    throw new Error("Generation and review prompt versions must differ");
+  }
+  const expectedWordIds = batch.items.map(({ wordId }) => wordId);
+  const resultWordIds = result.items.map(({ wordId }) => wordId);
+  if (JSON.stringify(resultWordIds) !== JSON.stringify(expectedWordIds)) {
+    throw new Error("Review result words must exactly match the batch order");
+  }
+  return result;
+}
 
 export function validateWordContentBatch(
   input: unknown,

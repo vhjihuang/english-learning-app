@@ -14,6 +14,8 @@
     "content:build": "node --experimental-strip-types scripts/build-words.ts",
     "content:check": "node --experimental-strip-types scripts/build-words.ts --check",
     "content:plan": "node --experimental-strip-types scripts/plan-word-content.ts",
+    "content:materialize": "node --experimental-strip-types scripts/materialize-word-content.ts",
+    "content:review": "node --experimental-strip-types scripts/apply-word-content-review.ts",
     "typecheck": "tsc --noEmit && vue-tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
     "check": "node --experimental-strip-types scripts/build-words.ts --check && pnpm typecheck && vitest run && vite build"

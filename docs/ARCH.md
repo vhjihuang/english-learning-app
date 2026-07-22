@@ -112,6 +112,8 @@ erDiagram
 | `ExerciseAttempt` | collection_type/id、content_version、exercise_id/type、correct、attempted_at | IndexedDB；只保存首次提交的正误，不保存原始答案。 |
 | `WordContentBatch` | content_version、word_library_version、generation、review_status、items | 版本化 JSON；候选与 published 目录隔离，每项包含一个基础例句、可还原原句的填空题和可选独立审核。 |
 | `WordContentPlan` | id、word_library_version、prompt_version、scope、words | 模型调用前的静态计划；最多 25 词，固定分类和 L0/L1 范围，并排除已经计划、生成或发布的词。 |
+| `WordContentGenerationResult` | plan_id、model、prompt_version、items | 供应商无关的语言结果；只接收英文、中文、等级、句型和难度依据，固定 ID、练习和指纹由本地程序生成。 |
+| `WordContentReviewResult` | batch_id、review_model、prompt_version、items | 与生成分离的逐词六项审核结果；应用后最高为 `ai_reviewed`。 |
 | `PublishedWordContent` | word_library_version、items | 构建期从所有 published 批次生成的扁平静态清单；浏览器只读取该清单，不读取候选目录。 |
 
 ### 3.2 后续在线扩展
@@ -152,6 +154,8 @@ sequenceDiagram
 可判分练习提交后异步写入 `ExerciseAttempt`；失败只影响统计，不阻断反馈或进入下一题。薄弱项读取 `ExerciseAttempt` 与既有 `ReviewLog` 后即时聚合，并先排除 `ContentFeedback` 标记的问题内容。
 
 词汇内容先由离线计划命令按规范词库顺序选择最多 25 个未占用词，固定分类、L0/L1 范围和版本化生成提示词；计划文件使用独占写入，避免静默覆盖。离线构建命令读取计划、候选和 published JSON，并使用共享 Zod Schema 校验计划词条元数据、目标词、稳定 ID、生成元数据、单一空位、答案还原和审核状态。构建命令同时生成应用使用的扁平 published 清单和覆盖率报告，并由 `--check` 阻止过期或无效生成物进入构建；浏览器不会导入计划或候选目录。模型供应商只负责产生结构化候选或独立审核结果，不进入浏览器，也不决定内容能否发布。
+
+供应商适配器的生成调用只需输出 `WordContentGenerationResult`；本地物化命令验证它与计划完全一致，并确定性派生稳定 ID、单空位练习和指纹。审核调用另行输出 `WordContentReviewResult`，本地审核命令先完整校验，再用临时文件原子替换 draft 候选。该边界避免模型生成哈希、固定字段或发布状态，也允许后续在不改内容 Schema 的情况下选择云模型或本地模型。密钥只属于未来供应商适配器的本地环境变量。
 
 ### 4.2 PDF 内容管线（后续阶段）
 
