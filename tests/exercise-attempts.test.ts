@@ -17,6 +17,23 @@ const target = {
 };
 
 describe("exercise attempts", () => {
+  it("accepts a listening-choice attempt without storing the submitted answer", () => {
+    const attempt = exerciseAttemptSchema.parse({
+      schemaVersion: 1,
+      id: "scenario:dining:dining-v1:dining-listening-choice:2026-07-22T00:00:00.000Z",
+      collectionType: "scenario",
+      collectionId: "dining",
+      contentVersion: "dining-v1",
+      exerciseId: "dining-listening-choice",
+      exerciseType: "listening_choice",
+      correct: true,
+      attemptedAt: "2026-07-22T00:00:00.000Z",
+    });
+
+    expect(attempt.exerciseType).toBe("listening_choice");
+    expect(attempt).not.toHaveProperty("answer");
+  });
+
   it("validates a minimal answer result without storing the learner answer", () => {
     const attempt = exerciseAttemptSchema.parse({
       ...target,

@@ -18,7 +18,7 @@ const attemptTargetSchema = z.object({
 export const exerciseAttemptSchema = attemptTargetSchema.extend({
   schemaVersion: z.literal(1),
   id: z.string().trim().min(1),
-  exerciseType: z.enum(["multiple_choice", "fill_blank"]),
+  exerciseType: z.enum(["multiple_choice", "listening_choice", "fill_blank"]),
   correct: z.boolean(),
   attemptedAt: z.string().datetime({ offset: true }),
 }).superRefine((attempt, context) => {

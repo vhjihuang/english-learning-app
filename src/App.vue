@@ -44,6 +44,10 @@ import {
   type DailySession,
 } from "./learning/daily-session.ts";
 import { recordExerciseAttempt } from "./learning/exercise-attempts.ts";
+import {
+  deriveListeningChoiceExercise,
+  type ListeningChoiceExercise,
+} from "./learning/listening-exercise.ts";
 import { loadScenarioProgress, saveScenarioProgress } from "./learning/progress.ts";
 import { loadReadingProgress } from "./learning/reading-progress.ts";
 import {
@@ -72,7 +76,11 @@ const selectedProgress = searchParams.get("view") === "progress";
 const selectedWord = wordById(searchParams.get("word"));
 const selectedWords = searchParams.get("view") === "words" || searchParams.has("word");
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
-const totalItems = 1 + scenario.exercises.length;
+const exercises: Array<Exercise | ListeningChoiceExercise> = [
+  ...scenario.exercises,
+  deriveListeningChoiceExercise(scenario),
+];
+const totalItems = 1 + exercises.length;
 const targetWordsLabel = scenario.targetWords.map((word) => (word === "i" ? "I" : word)).join(" · ");
 
 const position = ref(0);
@@ -166,10 +174,12 @@ const reviewProgressPercent = computed(() =>
 const selectedExpression = computed(() =>
   selectedExpressionId.value ? expressionById.get(selectedExpressionId.value) : undefined,
 );
-const currentExercise = computed<Exercise | undefined>(() => {
+const currentExercise = computed<Exercise | ListeningChoiceExercise | undefined>(() => {
   const index = position.value - 2;
-  return index >= 0 && index < scenario.exercises.length ? scenario.exercises[index] : undefined;
+  return index >= 0 && index < exercises.length ? exercises[index] : undefined;
 });
+const isChoiceExercise = (exercise: Exercise | ListeningChoiceExercise) =>
+  exercise.type === "multiple_choice" || exercise.type === "listening_choice";
 const exerciseNumber = computed(() => position.value - 1);
 const progressPercent = computed(() => {
   if (isDone.value) return 100;
@@ -184,7 +194,7 @@ const progressLabel = computed(() => {
 const answerIsCorrect = computed(() => {
   const exercise = currentExercise.value;
   if (!exercise || exercise.type === "output") return false;
-  const answer = exercise.type === "multiple_choice" ? selectedAnswer.value : fillAnswer.value;
+  const answer = isChoiceExercise(exercise) ? selectedAnswer.value : fillAnswer.value;
   return answersMatch(answer, exercise.correctAnswer);
 });
 const canAdvance = computed(() => {
@@ -222,7 +232,7 @@ onMounted(async () => {
       item?.scenarioId === scenario.id && item.contentVersion === scenario.contentVersion,
     );
     if (saved) {
-      const exerciseIds = new Set(scenario.exercises.map(({ id }) => id));
+      const exerciseIds = new Set(exercises.map(({ id }) => id));
       position.value = Math.min(saved.position, totalItems + 1);
       completedExerciseIds.value = saved.completedExerciseIds.filter((id) =>
         exerciseIds.has(id),
@@ -422,7 +432,7 @@ function advance() {
   if (exercise && !completedExerciseIds.value.includes(exercise.id)) {
     completedExerciseIds.value = [...completedExerciseIds.value, exercise.id];
   }
-  if (exerciseNumber.value === scenario.exercises.length) {
+  if (exerciseNumber.value === exercises.length) {
     completedAt.value ??= new Date().toISOString();
     void ensureScenarioReviewCards(completedAt.value);
     void markDailyItemsComplete(
@@ -456,7 +466,7 @@ function restart() {
 async function submitAnswer() {
   const exercise = currentExercise.value;
   if (!exercise || exercise.type === "output" || submitted.value) return;
-  const answer = exercise.type === "multiple_choice" ? selectedAnswer.value : fillAnswer.value;
+  const answer = isChoiceExercise(exercise) ? selectedAnswer.value : fillAnswer.value;
   if (!answer.trim()) return;
   submitted.value = true;
   attemptMessage.value = "";
@@ -551,7 +561,7 @@ function stopPlayback() {
 
 function speakWithBrowser(text: string) {
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-    ttsMessage.value = "当前浏览器不支持朗读，请直接阅读英文。";
+    ttsMessage.value = "当前浏览器不支持语音播放，可以报告本题问题并跳过。";
     return;
   }
 
@@ -560,7 +570,7 @@ function speakWithBrowser(text: string) {
   utterance.lang = "en-US";
   utterance.rate = 0.85;
   utterance.onerror = () => {
-    ttsMessage.value = "朗读暂时不可用，但不影响继续学习。";
+    ttsMessage.value = "语音暂时不可用，可以报告本题问题并跳过。";
   };
   utterance.onend = () => {
     ttsMessage.value = "";
@@ -596,7 +606,7 @@ function choiceClasses(option: string) {
   }
 
   const exercise = currentExercise.value;
-  if (exercise?.type !== "multiple_choice") return "";
+  if (!exercise || !isChoiceExercise(exercise)) return "";
   if (option === exercise.correctAnswer) return "border-success bg-success-soft text-success";
   if (option === selectedAnswer.value) return "border-error bg-error-soft text-error";
   return "opacity-55";
@@ -869,7 +879,9 @@ function choiceClasses(option: string) {
               </div>
               <div>
                 <p class="text-xs font-bold tracking-wider text-muted uppercase">学习内容</p>
-                <p class="mt-2 text-base font-semibold">1 段完整对话 · 4 项练习</p>
+                <p class="mt-2 text-base font-semibold">
+                  1 段完整对话 · {{ exercises.length }} 项练习
+                </p>
                 <p class="mt-2 text-sm leading-6 text-muted">
                   目标词：{{ targetWordsLabel }}
                 </p>
@@ -1029,7 +1041,7 @@ function choiceClasses(option: string) {
           class="flex flex-1 flex-col"
         >
           <div>
-            <p class="eyebrow">练习 {{ exerciseNumber }} / {{ scenario.exercises.length }}</p>
+            <p class="eyebrow">练习 {{ exerciseNumber }} / {{ exercises.length }}</p>
             <h2 class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.03em] sm:text-4xl">
               {{ currentExercise.promptZh }}
             </h2>
@@ -1037,7 +1049,23 @@ function choiceClasses(option: string) {
           </div>
 
           <div class="my-auto py-9 sm:py-12">
-            <div v-if="currentExercise.type === 'multiple_choice'" class="space-y-3">
+            <div v-if="isChoiceExercise(currentExercise)" class="space-y-3">
+              <button
+                v-if="currentExercise.type === 'listening_choice'"
+                class="secondary-button mb-5"
+                type="button"
+                @click="speak(currentExercise.text, currentExercise.audioName)"
+              >
+                <Volume2 :size="18" aria-hidden="true" />
+                播放英文
+              </button>
+              <p
+                v-if="currentExercise.type === 'listening_choice' && ttsMessage"
+                class="mb-5 text-sm leading-6 text-muted"
+                role="status"
+              >
+                {{ ttsMessage }}
+              </p>
               <button
                 v-for="option in currentExercise.options"
                 :key="option"
@@ -1047,7 +1075,9 @@ function choiceClasses(option: string) {
                 :disabled="submitted"
                 @click="selectedAnswer = option"
               >
-                <span lang="en">{{ option }}</span>
+                <span :lang="currentExercise.type === 'listening_choice' ? 'zh-CN' : 'en'">
+                  {{ option }}
+                </span>
                 <Check
                   v-if="selectedAnswer === option || (submitted && option === currentExercise.correctAnswer)"
                   :size="19"
@@ -1137,7 +1167,10 @@ function choiceClasses(option: string) {
               role="status"
             >
               <strong>{{ answerIsCorrect ? "回答正确。" : "再看一下正确答案。" }}</strong>
-              <span v-if="!answerIsCorrect && currentExercise.type !== 'output'" lang="en">
+              <span
+                v-if="!answerIsCorrect && currentExercise.type !== 'output'"
+                :lang="currentExercise.type === 'listening_choice' ? 'zh-CN' : 'en'"
+              >
                 正确答案：{{ currentExercise.correctAnswer }}
               </span>
             </div>
@@ -1160,7 +1193,7 @@ function choiceClasses(option: string) {
             class="primary-button"
             type="button"
             :disabled="
-              currentExercise.type === 'multiple_choice'
+              isChoiceExercise(currentExercise)
                 ? !selectedAnswer
                 : !fillAnswer.trim()
             "
@@ -1169,7 +1202,7 @@ function choiceClasses(option: string) {
             检查答案
           </button>
           <button v-else class="primary-button" type="button" :disabled="!canAdvance" @click="advance">
-            {{ exerciseNumber === scenario.exercises.length ? "完成学习" : "下一项" }}
+            {{ exerciseNumber === exercises.length ? "完成学习" : "下一项" }}
             <ArrowRight :size="19" aria-hidden="true" />
           </button>
         </section>
@@ -1183,7 +1216,7 @@ function choiceClasses(option: string) {
             你完成了“{{ scenario.titleZh }}”场景的基础表达。
           </h1>
           <p class="mt-6 max-w-lg text-lg leading-8 text-muted">
-            你听读了完整对话，并完成理解、填空、朗读和情境回应练习。
+            你听读了完整对话，并完成理解、填空、朗读、情境回应和听辨练习。
           </p>
           <div class="mt-10 border-y border-line py-6">
             <p class="text-sm font-semibold text-muted">本课核心句型</p>

@@ -16,7 +16,7 @@ export type LearningSummary = {
   exerciseAttemptCount: number;
   reviewRatingCount: number;
   weaknessAreas: Array<{
-    kind: "comprehension" | "fill_blank" | "review_recall";
+    kind: "comprehension" | "listening" | "fill_blank" | "review_recall";
     label: string;
     issueCount: number;
     attemptCount: number;
@@ -87,9 +87,14 @@ export function buildLearningSummary(input: {
     weaknessByKind.set(kind, current);
   };
   for (const attempt of input.exerciseAttempts) {
+    const exerciseArea = attempt.exerciseType === "listening_choice"
+      ? ["listening", "听辨选择"] as const
+      : attempt.exerciseType === "fill_blank"
+        ? ["fill_blank", "填空回忆"] as const
+        : ["comprehension", "理解选择"] as const;
     addEvidence(
-      attempt.exerciseType === "fill_blank" ? "fill_blank" : "comprehension",
-      attempt.exerciseType === "fill_blank" ? "填空回忆" : "理解选择",
+      exerciseArea[0],
+      exerciseArea[1],
       !attempt.correct,
       attempt.attemptedAt,
     );

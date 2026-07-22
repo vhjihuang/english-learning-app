@@ -95,6 +95,17 @@ describe("learning progress summary", () => {
           correct: true,
           attemptedAt: "2026-07-21T01:00:00.000Z",
         },
+        {
+          schemaVersion: 1,
+          id: "scenario:dining:dining-v1:dining-listening-choice:2026-07-21T02:00:00.000Z",
+          collectionType: "scenario",
+          collectionId: "dining",
+          contentVersion: "dining-v1",
+          exerciseId: "dining-listening-choice",
+          exerciseType: "listening_choice",
+          correct: false,
+          attemptedAt: "2026-07-21T02:00:00.000Z",
+        },
       ],
       reviewLogs: [
         {
@@ -127,7 +138,7 @@ describe("learning progress summary", () => {
       completedReadings: 1,
       dueReviewCount: 2,
       reviewCardCount: 3,
-      exerciseAttemptCount: 2,
+      exerciseAttemptCount: 3,
       reviewRatingCount: 1,
     });
     expect(summary.weaknessAreas.map(({ kind, issueCount, attemptCount }) => ({
@@ -136,6 +147,7 @@ describe("learning progress summary", () => {
       attemptCount,
     }))).toEqual([
       { kind: "review_recall", issueCount: 1, attemptCount: 1 },
+      { kind: "listening", issueCount: 1, attemptCount: 1 },
       { kind: "comprehension", issueCount: 1, attemptCount: 1 },
     ]);
     expect(summary.reinforcementCards.map(({ id }) => id)).toEqual(["first", "later"]);
