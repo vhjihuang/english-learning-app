@@ -148,6 +148,17 @@ export async function listReviewCards(): Promise<ReviewCard[]> {
   return z.array(reviewCardSchema).parse(await requestResult(request));
 }
 
+export async function listReviewLogs(): Promise<ReviewLog[]> {
+  const database = await openDatabase();
+  const request = database
+    .transaction(REVIEW_LOGS_STORE, "readonly")
+    .objectStore(REVIEW_LOGS_STORE)
+    .getAll();
+  return z.array(reviewLogSchema).parse(await requestResult(request)).sort((a, b) =>
+    b.reviewedAt.localeCompare(a.reviewedAt),
+  );
+}
+
 export async function recordReview(
   reviewCardId: string,
   grade: ReviewGrade,

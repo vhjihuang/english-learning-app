@@ -109,6 +109,7 @@ erDiagram
 | `ReviewLog` | review_card_id、grade、reviewed_at、previous_box、next_box、previous_next_review_date、next_review_date | IndexedDB；与复习卡在同一事务写入，保留可审计的评分与调度变化。 |
 | `LearningPreferences` | goal、daily_minutes、interest、timezone、completed_at | LocalStorage；仅保存非敏感偏好，Zod 校验失败时回到入门设置。 |
 | `ContentFeedback` | collection_type/id、content_version、content_type/id、category、note、status、timestamps | IndexedDB；保存当前设备的待处理反馈，稳定键避免同版本内容重复记录。 |
+| `ExerciseAttempt` | collection_type/id、content_version、exercise_id/type、correct、attempted_at | IndexedDB；只保存首次提交的正误，不保存原始答案。 |
 
 ### 3.2 后续在线扩展
 
@@ -144,6 +145,8 @@ sequenceDiagram
 复习评分、场景完成或微阅读完成后，Web 在同一个 `DailySession` 记录对应项目的首次完成时间；最后一个项目完成时同时记录会话完成时间。旧会话打开时根据现有复习、场景和阅读进度补齐缺失标记，不另建完成记录表。
 
 进度页通过现有 repository 一次读取 `DailySession`、当前版本的场景/阅读进度和 `ReviewCard`，在客户端生成只读摘要；不新增统计表、图表依赖或重复写入的汇总数据。
+
+可判分练习提交后异步写入 `ExerciseAttempt`；失败只影响统计，不阻断反馈或进入下一题。薄弱项读取 `ExerciseAttempt` 与既有 `ReviewLog` 后即时聚合，并先排除 `ContentFeedback` 标记的问题内容。
 
 ### 4.2 PDF 内容管线（后续阶段）
 

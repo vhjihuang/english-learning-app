@@ -72,6 +72,52 @@ describe("learning progress summary", () => {
         card("first", 1, "2026-08-01"),
         card("steady", 3, "2026-07-31"),
       ],
+      exerciseAttempts: [
+        {
+          schemaVersion: 1,
+          id: "scenario:dining:dining-v1:dining-choice:2026-07-20T01:00:00.000Z",
+          collectionType: "scenario",
+          collectionId: "dining",
+          contentVersion: "dining-v1",
+          exerciseId: "dining-choice",
+          exerciseType: "multiple_choice",
+          correct: false,
+          attemptedAt: "2026-07-20T01:00:00.000Z",
+        },
+        {
+          schemaVersion: 1,
+          id: "reading:city-day:city-day-v1:city-fill:2026-07-21T01:00:00.000Z",
+          collectionType: "reading",
+          collectionId: "city-day",
+          contentVersion: "city-day-v1",
+          exerciseId: "city-fill",
+          exerciseType: "fill_blank",
+          correct: true,
+          attemptedAt: "2026-07-21T01:00:00.000Z",
+        },
+      ],
+      reviewLogs: [
+        {
+          id: "first:2026-07-22T01:00:00.000Z",
+          reviewCardId: "first",
+          grade: "hard",
+          reviewedAt: "2026-07-22T01:00:00.000Z",
+          previousBox: 1,
+          nextBox: 1,
+          previousNextReviewDate: "2026-07-21",
+          nextReviewDate: "2026-07-23",
+        },
+        {
+          id: "hidden:2026-07-22T01:00:00.000Z",
+          reviewCardId: "hidden",
+          grade: "again",
+          reviewedAt: "2026-07-22T01:00:00.000Z",
+          previousBox: 1,
+          nextBox: 1,
+          previousNextReviewDate: "2026-07-21",
+          nextReviewDate: "2026-07-23",
+        },
+      ],
     });
 
     expect(summary).toMatchObject({
@@ -81,7 +127,17 @@ describe("learning progress summary", () => {
       completedReadings: 1,
       dueReviewCount: 2,
       reviewCardCount: 3,
+      exerciseAttemptCount: 2,
+      reviewRatingCount: 1,
     });
+    expect(summary.weaknessAreas.map(({ kind, issueCount, attemptCount }) => ({
+      kind,
+      issueCount,
+      attemptCount,
+    }))).toEqual([
+      { kind: "review_recall", issueCount: 1, attemptCount: 1 },
+      { kind: "comprehension", issueCount: 1, attemptCount: 1 },
+    ]);
     expect(summary.reinforcementCards.map(({ id }) => id)).toEqual(["first", "later"]);
   });
 
@@ -96,6 +152,8 @@ describe("learning progress summary", () => {
       reviewCards: Array.from({ length: 6 }, (_, index) =>
         card(`card-${index}`, 1, "2026-08-04"),
       ),
+      exerciseAttempts: [],
+      reviewLogs: [],
     });
 
     expect(summary.currentStreak).toBe(0);

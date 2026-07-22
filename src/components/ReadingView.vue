@@ -13,6 +13,7 @@ import { computed, onMounted, ref, watch } from "vue";
 import ContentFeedback from "./ContentFeedback.vue";
 import { answersMatch } from "../learning/answers.ts";
 import { completeDailySessionItems } from "../learning/daily-session.ts";
+import { recordExerciseAttempt } from "../learning/exercise-attempts.ts";
 import {
   loadReadingProgress,
   saveReadingProgress,
@@ -38,6 +39,7 @@ const restoringProgress = ref(true);
 const progressMessage = ref("");
 const dailySessionMessage = ref("");
 const ttsMessage = ref("");
+const attemptMessage = ref("");
 
 const wordCount = countReadingWords(props.reading.segments);
 const isReading = computed(() => position.value === 0);
@@ -155,6 +157,7 @@ function resetExerciseState() {
   fillAnswer.value = "";
   submitted.value = false;
   outputCompleted.value = false;
+  attemptMessage.value = "";
 }
 
 function advance() {
@@ -189,9 +192,25 @@ function restart() {
   position.value = 0;
 }
 
-function submitAnswer() {
-  if (!currentExercise.value || currentExercise.value.type === "output") return;
+async function submitAnswer() {
+  const exercise = currentExercise.value;
+  if (!exercise || exercise.type === "output" || submitted.value) return;
+  const answer = exercise.type === "multiple_choice" ? selectedAnswer.value : fillAnswer.value;
   submitted.value = true;
+  attemptMessage.value = "";
+  try {
+    await recordExerciseAttempt({
+      collectionType: "reading",
+      collectionId: props.reading.id,
+      contentVersion: props.reading.contentVersion,
+      exerciseId: exercise.id,
+      exerciseType: exercise.type,
+      correct: answersMatch(answer, exercise.correctAnswer),
+      attemptedAt: new Date().toISOString(),
+    });
+  } catch {
+    attemptMessage.value = "答案已检查，但这次结果未能保存到本地统计。";
+  }
 }
 
 function handleExerciseFeedback(exerciseId: string) {
@@ -267,6 +286,14 @@ function choiceClasses(option: string) {
           role="status"
         >
           {{ dailySessionMessage }}
+        </p>
+
+        <p
+          v-if="attemptMessage"
+          class="mb-6 rounded-2xl bg-error-soft px-4 py-3 text-sm leading-6 text-error"
+          role="status"
+        >
+          {{ attemptMessage }}
         </p>
 
         <section v-if="isReading" class="pb-8">

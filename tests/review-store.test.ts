@@ -4,6 +4,7 @@ import {
   applyReviewGrade,
   createInitialReviewCards,
   listDueReviewCards,
+  listReviewLogs,
   reviewCardSchema,
 } from "../src/learning/review-store.ts";
 
@@ -96,5 +97,6 @@ describe("review card storage model", () => {
     await expect(listDueReviewCards("2026-07-19")).rejects.toThrow(
       "IndexedDB is unavailable",
     );
+    await expect(listReviewLogs()).rejects.toThrow("IndexedDB is unavailable");
   });
 });

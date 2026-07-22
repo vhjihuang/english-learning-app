@@ -5,9 +5,10 @@ export const REVIEW_DATE_INDEX = "by-next-review-date";
 export const REVIEW_LOGS_STORE = "review-logs";
 export const DAILY_SESSIONS_STORE = "daily-sessions";
 export const CONTENT_FEEDBACK_STORE = "content-feedback";
+export const EXERCISE_ATTEMPTS_STORE = "exercise-attempts";
 
 const DATABASE_NAME = "english-learning-app";
-const DATABASE_VERSION = 6;
+const DATABASE_VERSION = 7;
 
 let databasePromise: Promise<IDBDatabase> | undefined;
 
@@ -40,6 +41,9 @@ export function openDatabase(): Promise<IDBDatabase> {
       }
       if (!request.result.objectStoreNames.contains(CONTENT_FEEDBACK_STORE)) {
         request.result.createObjectStore(CONTENT_FEEDBACK_STORE, { keyPath: "id" });
+      }
+      if (!request.result.objectStoreNames.contains(EXERCISE_ATTEMPTS_STORE)) {
+        request.result.createObjectStore(EXERCISE_ATTEMPTS_STORE, { keyPath: "id" });
       }
     };
     request.onsuccess = () => resolve(request.result);

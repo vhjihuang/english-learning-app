@@ -9,13 +9,14 @@ import {
 import { publishedReadings } from "../content/readings.ts";
 import { contentFeedbackKey, listContentFeedback } from "../learning/content-feedback.ts";
 import { listDailySessions } from "../learning/daily-session.ts";
+import { listExerciseAttempts } from "../learning/exercise-attempts.ts";
 import {
   buildLearningSummary,
   type LearningSummary,
 } from "../learning/progress-summary.ts";
 import { loadScenarioProgress } from "../learning/progress.ts";
 import { loadReadingProgress } from "../learning/reading-progress.ts";
-import { listReviewCards } from "../learning/review-store.ts";
+import { listReviewCards, listReviewLogs } from "../learning/review-store.ts";
 import { loadLearningPreferences } from "../learning/preferences.ts";
 import {
   DEFAULT_TIME_ZONE,
@@ -50,7 +51,15 @@ const reinforcementItems = computed(() => summary.value?.reinforcementCards.map(
 
 onMounted(async () => {
   try {
-    const [sessions, scenarioProgress, readingProgress, reviewCards, feedback] = await Promise.all([
+    const [
+      sessions,
+      scenarioProgress,
+      readingProgress,
+      reviewCards,
+      reviewLogs,
+      exerciseAttempts,
+      feedback,
+    ] = await Promise.all([
       listDailySessions(),
       Promise.all(publishedScenarios.map(({ id, contentVersion }) =>
         loadScenarioProgress(id, contentVersion),
@@ -59,12 +68,26 @@ onMounted(async () => {
         loadReadingProgress(id, contentVersion),
       )),
       listReviewCards(),
+      listReviewLogs(),
+      listExerciseAttempts(),
       listContentFeedback(),
     ]);
     feedbackCount.value = feedback.length;
     const reportedExpressions = new Set(
       feedback.filter(({ contentType }) => contentType === "expression").map(({ id }) => id),
     );
+    const reportedExercises = new Set(
+      feedback.filter(({ contentType }) => contentType === "exercise").map(({ id }) => id),
+    );
+    const visibleReviewCards = reviewCards.filter((card) => !reportedExpressions.has(
+      contentFeedbackKey({
+        collectionType: "scenario",
+        collectionId: card.scenarioId,
+        contentVersion: card.contentVersion,
+        contentType: "expression",
+        contentId: card.expressionId,
+      }),
+    ));
     summary.value = buildLearningSummary({
       today: localDateForInstant(new Date(), timeZone),
       sessions,
@@ -76,13 +99,17 @@ onMounted(async () => {
       readingProgress: readingProgress.filter(
         (item): item is NonNullable<typeof item> => Boolean(item),
       ),
-      reviewCards: reviewCards.filter((card) => !reportedExpressions.has(contentFeedbackKey({
-        collectionType: "scenario",
-        collectionId: card.scenarioId,
-        contentVersion: card.contentVersion,
-        contentType: "expression",
-        contentId: card.expressionId,
-      }))),
+      reviewCards: visibleReviewCards,
+      reviewLogs,
+      exerciseAttempts: exerciseAttempts.filter((attempt) => !reportedExercises.has(
+        contentFeedbackKey({
+          collectionType: attempt.collectionType,
+          collectionId: attempt.collectionId,
+          contentVersion: attempt.contentVersion,
+          contentType: "exercise",
+          contentId: attempt.exerciseId,
+        }),
+      )),
     });
   } catch {
     errorMessage.value = "暂时无法读取本地学习进度，请返回今日任务后重试。";
@@ -202,6 +229,36 @@ onMounted(async () => {
           </section>
 
           <section class="py-10">
+            <p class="eyebrow">基于本地作答记录</p>
+            <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em]">需要多练的题型</h2>
+            <p class="mt-3 text-sm leading-6 text-muted">
+              已记录 {{ summary.exerciseAttemptCount }} 次可判分练习和
+              {{ summary.reviewRatingCount }} 次复习评分；只汇总实际错误或“有点难/再练一次”。
+            </p>
+
+            <ul v-if="summary.weaknessAreas.length" class="mt-7 space-y-3">
+              <li
+                v-for="area in summary.weaknessAreas"
+                :key="area.kind"
+                class="rounded-2xl border border-line bg-surface p-5"
+              >
+                <div class="flex items-center justify-between gap-4">
+                  <p class="font-semibold">{{ area.label }}</p>
+                  <span class="text-sm font-semibold text-error">
+                    {{ area.issueCount }} / {{ area.attemptCount }} 次困难
+                  </span>
+                </div>
+              </li>
+            </ul>
+            <p v-else class="mt-7 rounded-2xl border border-line bg-surface p-5 text-muted">
+              暂无可确认的错误或困难记录。
+            </p>
+            <p class="mt-4 text-xs leading-5 text-muted">
+              当前没有独立听辨题，也未评价朗读或复述质量，因此不显示听辨或表达能力结论。
+            </p>
+          </section>
+
+          <section class="border-t border-line py-10">
             <p class="eyebrow">近期需要巩固</p>
             <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em]">仍在盒 1–2 的表达</h2>
             <p class="mt-3 text-sm leading-6 text-muted">

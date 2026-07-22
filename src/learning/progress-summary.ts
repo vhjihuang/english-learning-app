@@ -1,7 +1,8 @@
 import type { ReadingProgress } from "./reading-progress.ts";
 import type { ScenarioProgress } from "./progress.ts";
 import type { DailySession } from "./daily-session.ts";
-import type { ReviewCard } from "./review-store.ts";
+import type { ExerciseAttempt } from "./exercise-attempts.ts";
+import type { ReviewCard, ReviewLog } from "./review-store.ts";
 
 type ContentVersion = { id: string; contentVersion: string };
 
@@ -12,6 +13,15 @@ export type LearningSummary = {
   completedReadings: number;
   dueReviewCount: number;
   reviewCardCount: number;
+  exerciseAttemptCount: number;
+  reviewRatingCount: number;
+  weaknessAreas: Array<{
+    kind: "comprehension" | "fill_blank" | "review_recall";
+    label: string;
+    issueCount: number;
+    attemptCount: number;
+    latestAt: string;
+  }>;
   reinforcementCards: ReviewCard[];
 };
 
@@ -30,6 +40,8 @@ export function buildLearningSummary(input: {
   readings: ContentVersion[];
   readingProgress: ReadingProgress[];
   reviewCards: ReviewCard[];
+  exerciseAttempts: ExerciseAttempt[];
+  reviewLogs: ReviewLog[];
 }): LearningSummary {
   const completedDates = new Set(
     input.sessions.filter(({ completedAt }) => completedAt).map(({ localDate }) => localDate),
@@ -51,6 +63,49 @@ export function buildLearningSummary(input: {
       .filter(({ completedAt }) => completedAt)
       .map(({ readingId, contentVersion }) => `${readingId}:${contentVersion}`),
   );
+  const weaknessByKind = new Map<LearningSummary["weaknessAreas"][number]["kind"], {
+    label: string;
+    issueCount: number;
+    attemptCount: number;
+    latestAt: string;
+  }>();
+  const addEvidence = (
+    kind: LearningSummary["weaknessAreas"][number]["kind"],
+    label: string,
+    issue: boolean,
+    occurredAt: string,
+  ) => {
+    const current = weaknessByKind.get(kind) ?? {
+      label,
+      issueCount: 0,
+      attemptCount: 0,
+      latestAt: occurredAt,
+    };
+    current.attemptCount += 1;
+    if (issue) current.issueCount += 1;
+    if (occurredAt > current.latestAt) current.latestAt = occurredAt;
+    weaknessByKind.set(kind, current);
+  };
+  for (const attempt of input.exerciseAttempts) {
+    addEvidence(
+      attempt.exerciseType === "fill_blank" ? "fill_blank" : "comprehension",
+      attempt.exerciseType === "fill_blank" ? "填空回忆" : "理解选择",
+      !attempt.correct,
+      attempt.attemptedAt,
+    );
+  }
+  const visibleReviewCardIds = new Set(input.reviewCards.map(({ id }) => id));
+  const visibleReviewLogs = input.reviewLogs.filter(({ reviewCardId }) =>
+    visibleReviewCardIds.has(reviewCardId),
+  );
+  for (const log of visibleReviewLogs) {
+    addEvidence(
+      "review_recall",
+      "表达复习",
+      log.grade !== "good",
+      log.reviewedAt,
+    );
+  }
 
   return {
     completedDays: completedDates.size,
@@ -63,6 +118,15 @@ export function buildLearningSummary(input: {
     ).length,
     dueReviewCount: input.reviewCards.filter(({ nextReviewDate }) => nextReviewDate <= input.today).length,
     reviewCardCount: input.reviewCards.length,
+    exerciseAttemptCount: input.exerciseAttempts.length,
+    reviewRatingCount: visibleReviewLogs.length,
+    weaknessAreas: [...weaknessByKind.entries()]
+      .flatMap(([kind, area]) => area.issueCount > 0 ? [{ kind, ...area }] : [])
+      .sort((a, b) =>
+        b.issueCount - a.issueCount
+        || b.latestAt.localeCompare(a.latestAt)
+        || a.kind.localeCompare(b.kind),
+      ),
     reinforcementCards: input.reviewCards
       .filter(({ box }) => box <= 2)
       .sort((a, b) =>
