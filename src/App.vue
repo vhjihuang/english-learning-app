@@ -1165,7 +1165,7 @@ function choiceClasses(option: string) {
           </div>
           <p class="eyebrow mt-8">场景学习完成</p>
           <h1 class="mt-4 text-5xl leading-[1.05] font-semibold tracking-[-0.045em] sm:text-6xl">
-            你完成了第一次见面的基础表达。
+            你完成了“{{ scenario.titleZh }}”场景的基础表达。
           </h1>
           <p class="mt-6 max-w-lg text-lg leading-8 text-muted">
             你听读了完整对话，并完成理解、填空、朗读和情境回应练习。
