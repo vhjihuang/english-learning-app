@@ -9,7 +9,7 @@
     "model": "gpt-5",
     "promptVersion": "word-content-v1"
   },
-  "reviewStatus": "draft",
+  "reviewStatus": "published",
   "items": [
     {
       "wordId": "come",
@@ -28,7 +28,7 @@
           "promptVersion": "word-content-v1"
         },
         "rightsStatus": "verified",
-        "reviewStatus": "draft",
+        "reviewStatus": "published",
         "reviewMethod": "rules_and_ai"
       },
       "exercise": {
@@ -40,6 +40,19 @@
         "targetWords": ["come"],
         "text": "Please ___ with me.",
         "correctAnswer": "come"
+      },
+      "review": {
+        "reviewModel": "gpt-5",
+        "promptVersion": "word-review-v1",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
       }
     },
     {
@@ -59,7 +72,7 @@
           "promptVersion": "word-content-v1"
         },
         "rightsStatus": "verified",
-        "reviewStatus": "draft",
+        "reviewStatus": "published",
         "reviewMethod": "rules_and_ai"
       },
       "exercise": {
@@ -71,6 +84,19 @@
         "targetWords": ["get"],
         "text": "I ___ home at six.",
         "correctAnswer": "get"
+      },
+      "review": {
+        "reviewModel": "gpt-5",
+        "promptVersion": "word-review-v1",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
       }
     },
     {
@@ -90,7 +116,7 @@
           "promptVersion": "word-content-v1"
         },
         "rightsStatus": "verified",
-        "reviewStatus": "draft",
+        "reviewStatus": "published",
         "reviewMethod": "rules_and_ai"
       },
       "exercise": {
@@ -102,6 +128,19 @@
         "targetWords": ["give"],
         "text": "Please ___ me some water.",
         "correctAnswer": "give"
+      },
+      "review": {
+        "reviewModel": "gpt-5",
+        "promptVersion": "word-review-v1",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
       }
     },
     {
@@ -121,7 +160,7 @@
           "promptVersion": "word-content-v1"
         },
         "rightsStatus": "verified",
-        "reviewStatus": "draft",
+        "reviewStatus": "published",
         "reviewMethod": "rules_and_ai"
       },
       "exercise": {
@@ -133,6 +172,19 @@
         "targetWords": ["go"],
         "text": "I ___ to work at eight.",
         "correctAnswer": "go"
+      },
+      "review": {
+        "reviewModel": "gpt-5",
+        "promptVersion": "word-review-v1",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
       }
     },
     {
@@ -152,7 +204,7 @@
           "promptVersion": "word-content-v1"
         },
         "rightsStatus": "verified",
-        "reviewStatus": "draft",
+        "reviewStatus": "published",
         "reviewMethod": "rules_and_ai"
       },
       "exercise": {
@@ -164,6 +216,19 @@
         "targetWords": ["keep"],
         "text": "Please ___ the door open.",
         "correctAnswer": "keep"
+      },
+      "review": {
+        "reviewModel": "gpt-5",
+        "promptVersion": "word-review-v1",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
       }
     }
   ]

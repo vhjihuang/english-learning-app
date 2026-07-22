@@ -94,5 +94,6 @@ console.log(
   `${checkOnly ? "Validated" : "Built"} ${data.library.words.length} words; ` +
     `${data.report.dataQuality.cleanedDefinitions.length} definitions cleaned; ` +
     `${candidateBatches.flatMap(({ items }) => items).length} candidate items; ` +
+    `${publishedWordIds.length} published items; ` +
     `${data.report.learningCoverage.examples.missing} published examples still missing.`,
 );

@@ -62,14 +62,9 @@
   },
   "learningCoverage": {
     "examples": {
-      "covered": 0,
-      "missing": 850,
+      "covered": 5,
+      "missing": 845,
       "missingWordIds": [
-        "come",
-        "get",
-        "give",
-        "go",
-        "keep",
         "let",
         "make",
         "put",
@@ -918,14 +913,9 @@
       ]
     },
     "exercises": {
-      "covered": 0,
-      "missing": 850,
+      "covered": 5,
+      "missing": 845,
       "missingWordIds": [
-        "come",
-        "get",
-        "give",
-        "go",
-        "keep",
         "let",
         "make",
         "put",
