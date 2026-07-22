@@ -22,7 +22,7 @@
 | 认证 | Better Auth（后续阶段） | 采用 Drizzle Adapter 和 Cookie Session；MVP 先使用匿名本地模式。 |
 | 语音 | Kokoro ONNX 离线生成 MP3；Web Speech API 兜底 | 模型只在开发环境运行，浏览器和部署环境只加载静态文件。 |
 | 后台任务 | API 包中的独立命令 + PostgreSQL 任务表 | 不维护独立服务代码；仅在真实需要时再引入队列。 |
-| 离线能力 | PWA Service Worker | 首次成功加载后缓存应用外壳和已发布内容包。 |
+| 离线能力 | 构建期资源指纹 + 原生 Service Worker | Node 标准库按生产产物生成缓存版本；首次成功加载后缓存应用壳、清单、图标与静态语音。 |
 | 前端服务端状态（可选） | TanStack Query for Vue | 只有启用 API 后才加入，避免 MVP 的无效依赖。 |
 | 测试 | Vitest + Playwright | MVP 覆盖学习规则、内容 schema、离线缓存与浏览器主路径。 |
 
@@ -159,6 +159,8 @@ sequenceDiagram
 供应商适配器的生成调用只需输出 `WordContentGenerationResult`；本地物化命令验证它与计划完全一致，并确定性派生稳定 ID、单空位练习和指纹。审核调用另行输出 `WordContentReviewResult`，本地审核命令先完整校验，再用临时文件原子替换 draft 候选。该边界避免模型生成哈希、固定字段或发布状态，也允许后续在不改内容 Schema 的情况下选择云模型或本地模型。密钥只属于未来供应商适配器的本地环境变量。
 
 本地数据导出通过一个只读事务读取全部学习记录，连同 LocalStorage 偏好组成版本化 JSON 快照，并使用浏览器原生 Blob 下载。导入先校验完整快照，读取现有记录并按稳定键合并，再用单个读写事务写回；不引入压缩、文件服务或运行时 API。偏好在 IndexedDB 合并成功后单独写回 LocalStorage，因此设置写入失败不会破坏学习记录。
+
+PWA Service Worker 不再作为容易失配的固定公共文件维护。Vite 完成生产构建后，Node 标准库脚本根据实际输出计算 SHA-256 缓存版本并生成预缓存清单，包含 HTML、JS、CSS、图标和现有 MP3；新版本激活时删除本应用的旧缓存。新 Worker 等待用户点击“更新并刷新”，避免学习途中自动重载；开发模式禁用注册，并注销旧的本地 Worker。
 
 ### 4.2 PDF 内容管线（后续阶段）
 

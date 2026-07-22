@@ -15,6 +15,7 @@ import ReadingView from "./components/ReadingView.vue";
 import ProgressView from "./components/ProgressView.vue";
 import OnboardingView from "./components/OnboardingView.vue";
 import ContentFeedback from "./components/ContentFeedback.vue";
+import PwaStatus from "./components/PwaStatus.vue";
 import WordLibraryView from "./components/WordLibraryView.vue";
 
 import type { Exercise } from "./content/course.ts";
@@ -1211,4 +1212,5 @@ function choiceClasses(option: string) {
       </template>
     </div>
   </main>
+  <PwaStatus />
 </template>

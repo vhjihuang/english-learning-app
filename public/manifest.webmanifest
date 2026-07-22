@@ -1,16 +1,19 @@
 {
   "name": "基础英语场景学习",
   "short_name": "基础英语",
+  "description": "通过场景对话、朗读与练习，学习 Basic English 850 基础词汇。",
   "lang": "zh-CN",
-  "start_url": "/",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#f7f2e8",
   "theme_color": "#f7f2e8",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "icon.svg",
       "sizes": "any",
-      "type": "image/svg+xml"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
