@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, CircleCheck } from "@lucide/vue";
+import { ArrowLeft, CircleCheck, Download, Upload } from "@lucide/vue";
 import { computed, onMounted, ref } from "vue";
 
 import {
@@ -10,6 +10,10 @@ import { publishedReadings } from "../content/readings.ts";
 import { contentFeedbackKey, listContentFeedback } from "../learning/content-feedback.ts";
 import { listDailySessions } from "../learning/daily-session.ts";
 import { listExerciseAttempts } from "../learning/exercise-attempts.ts";
+import {
+  exportLocalLearningSnapshot,
+  importLocalLearningSnapshot,
+} from "../learning/local-data.ts";
 import {
   buildLearningSummary,
   type LearningSummary,
@@ -28,6 +32,10 @@ const timeZone = loadLearningPreferences()?.timeZone ?? DEFAULT_TIME_ZONE;
 const errorMessage = ref("");
 const summary = ref<LearningSummary>();
 const feedbackCount = ref(0);
+const dataFileInput = ref<HTMLInputElement>();
+const dataMessage = ref("");
+const dataError = ref(false);
+const transferringData = ref(false);
 
 const hasProgress = computed(() => Boolean(
   summary.value
@@ -48,6 +56,57 @@ const reinforcementItems = computed(() => summary.value?.reinforcementCards.map(
     scenarioTitle: scenario?.titleZh ?? card.scenarioId,
   };
 }) ?? []);
+
+async function exportLearningData() {
+  if (transferringData.value) return;
+  transferringData.value = true;
+  dataMessage.value = "";
+  try {
+    const snapshot = await exportLocalLearningSnapshot();
+    const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], {
+      type: "application/json",
+    }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `english-learning-data-${snapshot.exportedAt.slice(0, 10)}.json`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url));
+    dataError.value = false;
+    dataMessage.value = "学习数据已导出到下载文件。";
+  } catch {
+    dataError.value = true;
+    dataMessage.value = "暂时无法导出本地学习数据，请检查浏览器存储权限后重试。";
+  } finally {
+    transferringData.value = false;
+  }
+}
+
+async function importLearningData(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file || transferringData.value) return;
+  transferringData.value = true;
+  dataMessage.value = "";
+  try {
+    const result = await importLocalLearningSnapshot(JSON.parse(await file.text()));
+    dataError.value = false;
+    dataMessage.value = result.preferencesImported
+      ? "导入完成：学习记录已合并，学习设置已恢复。请刷新进度。"
+      : "导入完成：学习记录已合并；文件未包含设置，或设置无法写入。请刷新进度。";
+  } catch {
+    dataError.value = true;
+    dataMessage.value = "文件格式、版本或内容无效，现有学习数据没有被清空。";
+  } finally {
+    input.value = "";
+    transferringData.value = false;
+  }
+}
+
+function reloadProgress() {
+  window.location.reload();
+}
 
 onMounted(async () => {
   try {
@@ -146,6 +205,57 @@ onMounted(async () => {
       <p v-if="feedbackCount" class="mt-4 text-sm leading-6 text-muted">
         当前设备已记录 {{ feedbackCount }} 条内容反馈；它们尚未发送给维护者。
       </p>
+
+      <section class="mt-8 rounded-2xl border border-line bg-surface p-5" aria-labelledby="local-data-title">
+        <p class="eyebrow">备份与迁移</p>
+        <h2 id="local-data-title" class="mt-2 text-xl font-semibold">本地学习数据</h2>
+        <p class="mt-3 text-sm leading-6 text-muted">
+          导出文件包含当前设备的学习记录、内容反馈和设置，不会上传服务器。导入时只合并记录，不会清空当前数据。
+        </p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          <button
+            class="secondary-button"
+            type="button"
+            :disabled="transferringData"
+            @click="exportLearningData"
+          >
+            <Download :size="18" aria-hidden="true" />
+            导出学习数据
+          </button>
+          <button
+            class="secondary-button"
+            type="button"
+            :disabled="transferringData"
+            @click="dataFileInput?.click()"
+          >
+            <Upload :size="18" aria-hidden="true" />
+            导入学习数据
+          </button>
+          <input
+            ref="dataFileInput"
+            class="sr-only"
+            type="file"
+            accept="application/json,.json"
+            @change="importLearningData"
+          >
+        </div>
+        <p
+          v-if="dataMessage"
+          class="mt-4 rounded-xl px-3 py-2 text-sm leading-6"
+          :class="dataError ? 'bg-error-soft text-error' : 'bg-success-soft text-success'"
+          role="status"
+        >
+          {{ dataMessage }}
+          <button
+            v-if="!dataError && dataMessage.startsWith('导入完成')"
+            class="ml-1 font-semibold underline underline-offset-4"
+            type="button"
+            @click="reloadProgress"
+          >
+            刷新
+          </button>
+        </p>
+      </section>
 
       <section v-if="loading" class="py-20" role="status">
         <p class="text-xl font-semibold">正在汇总学习进度…</p>
