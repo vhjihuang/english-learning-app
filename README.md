@@ -33,7 +33,7 @@ MVP 规划的 12 个场景内容包均已通过独立审核并接入本地演示
 
 MVP 规划的 6 篇微阅读均已通过独立审核并接入本地应用，覆盖全部 12 个场景；均支持逐段中英阅读、理解、填空、复述和本地进度恢复。
 
-当前数据结果：850 个唯一词、5 个分类数量正确、9 条释义规范化；已建立词汇例句/填空题计划、候选与 published 批次的离线校验边界。首个 5 词批次已通过全新独立六项审核并进入 published，例句和练习覆盖均为 5 / 850；其余 845 词仍缺少已发布内容，因此报告继续诚实标记为 `incomplete`。第二批 25 个操作词已有确定性计划；本地 Ollama 适配器已用 `gemma4b:latest` 完成一次 5 词分块的结构化生成烟雾测试，但该模型尚未通过语言质量审核，也尚未决定是否引入不同模型做交叉审核，因此没有创建候选或增加覆盖率。本地应用现已提供完整词库搜索、分类筛选和词条详情；只有 5 个 published 词展示例句与即时填空练习，其他词明确显示内容准备中。
+当前数据结果：850 个唯一词、5 个分类数量正确、9 条释义规范化；已建立词汇例句/填空题计划、候选与 published 批次的离线校验边界。首个 5 词批次已通过全新独立六项审核并进入 published，例句和练习覆盖均为 5 / 850；其余 845 词仍缺少已发布内容，因此报告继续诚实标记为 `incomplete`。第二批 25 个操作词已生成确定性计划；供应商无关的生成结果物化和独立审核结果应用命令已经就绪，但尚未选择模型、生成候选或增加覆盖率。本地应用现已提供完整词库搜索、分类筛选和词条详情；只有 5 个 published 词展示例句与即时填空练习，其他词明确显示内容准备中。
 
 ## 当前开发命令
 
@@ -41,8 +41,6 @@ MVP 规划的 6 篇微阅读均已通过独立审核并接入本地应用，覆�
 pnpm install
 pnpm dev
 pnpm content:plan --id operations-003 --category operations --levels L0,L1 --limit 25
-pnpm content:model --task generate --plan operations-002 --model MODEL --output /tmp/generation.json
-pnpm content:model --task review --batch operations-002 --model REVIEW_MODEL --output /tmp/review.json
 pnpm content:materialize --plan operations-002 --input /path/to/generation.json
 pnpm content:review --batch operations-002 --input /path/to/review.json
 pnpm content:build
@@ -51,7 +49,6 @@ pnpm build
 ```
 
 - `content:plan`：按词库稳定顺序排除已有计划、候选和 published 词，生成最多 25 词的下一批内容计划；
-- `content:model`：只调用本机 Ollama，以默认 5 词分块生成或执行单独的结构化审核调用；模型身份与不同提示词版本均被记录，结果通过 Zod 和确定性规则后才写入指定文件；
 - `content:materialize`：校验模型返回的语言内容，并由程序生成稳定 ID、填空题和 SHA-256 指纹后写入 draft 候选；
 - `content:review`：将独立审核结果应用到 draft 候选，只提升为 `ai_reviewed`，不会自动 published；
 - `content:build`：校验词汇内容计划、候选/published 批次，并从不可修改的原始词库生成规范化词库、应用使用的 published 词汇清单和覆盖率报告；

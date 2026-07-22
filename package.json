@@ -14,7 +14,6 @@
     "content:build": "node --experimental-strip-types scripts/build-words.ts",
     "content:check": "node --experimental-strip-types scripts/build-words.ts --check",
     "content:plan": "node --experimental-strip-types scripts/plan-word-content.ts",
-    "content:model": "node --experimental-strip-types scripts/run-word-content-model.ts",
     "content:materialize": "node --experimental-strip-types scripts/materialize-word-content.ts",
     "content:review": "node --experimental-strip-types scripts/apply-word-content-review.ts",
     "pwa:check": "node --experimental-strip-types scripts/check-pwa.ts",
