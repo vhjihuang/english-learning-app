@@ -13,6 +13,8 @@ import { listExerciseAttempts } from "../learning/exercise-attempts.ts";
 import {
   exportLocalLearningSnapshot,
   importLocalLearningSnapshot,
+  MAX_LOCAL_SNAPSHOT_BYTES,
+  parseLocalLearningSnapshotFile,
 } from "../learning/local-data.ts";
 import {
   buildLearningSummary,
@@ -87,10 +89,16 @@ async function importLearningData(event: Event) {
   const input = event.target as HTMLInputElement;
   const file = input.files?.[0];
   if (!file || transferringData.value) return;
+  if (file.size > MAX_LOCAL_SNAPSHOT_BYTES) {
+    dataError.value = true;
+    dataMessage.value = "文件超过 5 MB，未开始导入；现有学习数据没有被修改。";
+    input.value = "";
+    return;
+  }
   transferringData.value = true;
   dataMessage.value = "";
   try {
-    const result = await importLocalLearningSnapshot(JSON.parse(await file.text()));
+    const result = await importLocalLearningSnapshot(await parseLocalLearningSnapshotFile(file));
     dataError.value = false;
     dataMessage.value = result.preferencesImported
       ? "导入完成：学习记录已合并，学习设置已恢复。请刷新进度。"

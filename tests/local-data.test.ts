@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import {
   localLearningSnapshotSchema,
+  MAX_LOCAL_RECORDS_PER_COLLECTION,
+  MAX_LOCAL_SNAPSHOT_BYTES,
   mergeLocalLearningData,
+  parseLocalLearningSnapshotFile,
   type LocalLearningData,
 } from "../src/learning/local-data.ts";
 
@@ -34,6 +37,38 @@ describe("local learning data transfer", () => {
         scenarioProgress: [{ scenarioId: "dining" }],
       },
     }).success).toBe(false);
+  });
+
+  it("rejects oversized files before reading and oversized record collections", async () => {
+    let read = false;
+    await expect(parseLocalLearningSnapshotFile({
+      size: MAX_LOCAL_SNAPSHOT_BYTES + 1,
+      text: async () => {
+        read = true;
+        return "{}";
+      },
+    })).rejects.toThrow("exceeds 5 MB");
+    expect(read).toBe(false);
+
+    const snapshot = {
+      schemaVersion: 1,
+      exportedAt: "2026-07-22T03:00:00.000Z",
+      data: {
+        ...emptyData(),
+        reviewLogs: Array.from({ length: MAX_LOCAL_RECORDS_PER_COLLECTION + 1 }, (_, index) => ({
+          id: `log-${index}`,
+          reviewCardId: "dining:one",
+          grade: "good",
+          reviewedAt: "2026-07-22T02:00:00.000Z",
+          previousBox: 1,
+          nextBox: 2,
+          previousNextReviewDate: "2026-07-22",
+          nextReviewDate: "2026-07-25",
+        })),
+      },
+    };
+
+    expect(localLearningSnapshotSchema.safeParse(snapshot).success).toBe(false);
   });
 
   it("merges progress without losing completion and keeps the conservative review state", () => {

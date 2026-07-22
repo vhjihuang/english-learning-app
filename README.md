@@ -25,7 +25,7 @@
 
 本地进度页会汇总连续学习天数、完成天数、场景与微阅读进度、到期复习和仍在五盒第 1–2 盒的近期巩固表达；该列表不冒充能力诊断。
 
-进度页也可将设置和全部本地学习记录导出为版本化 JSON 文件，并在另一浏览器中校验后合并导入。该流程只使用浏览器本地能力，不上传服务器，也不会在导入前清空当前记录。
+进度页也可将设置和全部本地学习记录导出为版本化 JSON 文件，并在另一浏览器中校验后合并导入。该流程只使用浏览器本地能力，不上传服务器，也不会在导入前清空当前记录。导入文件上限为 5 MB，每类记录最多 10,000 条；超限文件会在读取或写入前拒绝。
 
 生产构建现通过 Node 标准库为实际产物生成资源指纹和 PWA 缓存，预缓存应用壳、清单、图标和现有静态语音；首次缓存完成后会提示可离线学习。新版本准备好时由用户主动刷新，避免在学习过程中强制重载；开发服务不注册 Service Worker。
 
@@ -44,6 +44,7 @@ pnpm content:plan --id operations-003 --category operations --levels L0,L1 --lim
 pnpm content:materialize --plan operations-002 --input /path/to/generation.json
 pnpm content:review --batch operations-002 --input /path/to/review.json
 pnpm content:build
+pnpm test:e2e
 pnpm check
 pnpm build
 ```
@@ -53,6 +54,7 @@ pnpm build
 - `content:review`：将独立审核结果应用到 draft 候选，只提升为 `ai_reviewed`，不会自动 published；
 - `content:build`：校验词汇内容计划、候选/published 批次，并从不可修改的原始词库生成规范化词库、应用使用的 published 词汇清单和覆盖率报告；
 - `pwa:check`：在生产构建后检查清单、应用壳、更新清理和静态语音是否进入版本化缓存；
+- `test:e2e`：由 Playwright 临时启动本地服务，验证首次设置、每日任务、场景练习和刷新恢复；
 - `dev`：启动本地学习原型；
 - `check`：确认生成文件未过期，并运行类型检查、测试和生产构建；
 - `build`：生成可部署的静态文件。

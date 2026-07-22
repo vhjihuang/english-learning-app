@@ -24,14 +24,17 @@ import { readingProgressSchema, type ReadingProgress } from "./reading-progress.
 import { scenarioProgressSchema, type ScenarioProgress } from "./progress.ts";
 import { reviewCardSchema, reviewLogSchema } from "./review-store.ts";
 
+export const MAX_LOCAL_SNAPSHOT_BYTES = 5 * 1024 * 1024;
+export const MAX_LOCAL_RECORDS_PER_COLLECTION = 10_000;
+
 const localLearningDataSchema = z.object({
-  scenarioProgress: z.array(scenarioProgressSchema),
-  readingProgress: z.array(readingProgressSchema),
-  reviewCards: z.array(reviewCardSchema),
-  reviewLogs: z.array(reviewLogSchema),
-  dailySessions: z.array(dailySessionSchema),
-  contentFeedback: z.array(contentFeedbackSchema),
-  exerciseAttempts: z.array(exerciseAttemptSchema),
+  scenarioProgress: z.array(scenarioProgressSchema).max(MAX_LOCAL_RECORDS_PER_COLLECTION),
+  readingProgress: z.array(readingProgressSchema).max(MAX_LOCAL_RECORDS_PER_COLLECTION),
+  reviewCards: z.array(reviewCardSchema).max(MAX_LOCAL_RECORDS_PER_COLLECTION),
+  reviewLogs: z.array(reviewLogSchema).max(MAX_LOCAL_RECORDS_PER_COLLECTION),
+  dailySessions: z.array(dailySessionSchema).max(MAX_LOCAL_RECORDS_PER_COLLECTION),
+  contentFeedback: z.array(contentFeedbackSchema).max(MAX_LOCAL_RECORDS_PER_COLLECTION),
+  exerciseAttempts: z.array(exerciseAttemptSchema).max(MAX_LOCAL_RECORDS_PER_COLLECTION),
 });
 
 export const localLearningSnapshotSchema = z.object({
@@ -43,6 +46,15 @@ export const localLearningSnapshotSchema = z.object({
 
 export type LocalLearningData = z.infer<typeof localLearningDataSchema>;
 export type LocalLearningSnapshot = z.infer<typeof localLearningSnapshotSchema>;
+
+export async function parseLocalLearningSnapshotFile(
+  file: Pick<File, "size" | "text">,
+): Promise<LocalLearningSnapshot> {
+  if (file.size > MAX_LOCAL_SNAPSHOT_BYTES) {
+    throw new Error("Learning data file exceeds 5 MB");
+  }
+  return localLearningSnapshotSchema.parse(JSON.parse(await file.text()));
+}
 
 function later<T>(first: T, second: T, date: (value: T) => string): T {
   return Date.parse(date(second)) > Date.parse(date(first)) ? second : first;

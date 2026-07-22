@@ -19,7 +19,8 @@
     "pwa:check": "node --experimental-strip-types scripts/check-pwa.ts",
     "typecheck": "tsc --noEmit && vue-tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run",
-    "check": "node --experimental-strip-types scripts/build-words.ts --check && pnpm typecheck && vitest run && pnpm build && pnpm pwa:check"
+    "test:e2e": "playwright test",
+    "check": "node --experimental-strip-types scripts/build-words.ts --check && pnpm typecheck && vitest run && pnpm test:e2e && pnpm build && pnpm pwa:check"
   },
   "dependencies": {
     "@lucide/vue": "^1.24.0",
@@ -27,9 +28,11 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.1.1",
     "@vitejs/plugin-vue": "^6.0.8",
+    "fake-indexeddb": "^6.2.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "vite": "^8.1.5",
