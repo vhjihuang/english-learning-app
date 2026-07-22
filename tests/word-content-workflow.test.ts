@@ -104,6 +104,16 @@ describe("word content generation and review workflow", () => {
 
   it("applies review in a separate step without publishing the batch", () => {
     const candidate = materializeWordContentCandidate(plan, generationResult());
+    const validReview = reviewResult();
+    const unexplainedReview = {
+      ...validReview,
+      items: validReview.items.map((item, index) => index === 0
+        ? { ...item, checks: { ...item.checks, grammar: "uncertain" as const } }
+        : item),
+    };
+    expect(() => applyWordContentReview(candidate, unexplainedReview)).toThrow(
+      "Uncertain or failed review checks require a specific issue",
+    );
     const reviewed = applyWordContentReview(candidate, reviewResult());
 
     expect(reviewed.reviewStatus).toBe("ai_reviewed");

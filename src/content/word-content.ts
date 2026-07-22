@@ -184,6 +184,16 @@ export const wordContentReviewResultSchema = z.object({
     checks: wordContentReviewChecksSchema,
     issues: z.array(nonEmptyTextSchema),
   })).min(1).max(25),
+}).superRefine((result, context) => {
+  result.items.forEach((item, index) => {
+    if (Object.values(item.checks).some((verdict) => verdict !== "pass") && item.issues.length === 0) {
+      context.addIssue({
+        code: "custom",
+        message: "Uncertain or failed review checks require a specific issue",
+        path: ["items", index, "issues"],
+      });
+    }
+  });
 });
 
 export type WordContentReviewResult = z.infer<typeof wordContentReviewResultSchema>;
