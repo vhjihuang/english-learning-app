@@ -34,6 +34,7 @@ import {
   buildDailySession,
   completeDailySessionItems,
   getOrCreateDailySession,
+  prioritizeDueReviewCards,
   selectCompletedDailySessionItemIds,
   selectNewSessionItems,
   selectReadingSessionItem,
@@ -51,6 +52,7 @@ import {
   createInitialReviewCards,
   ensureReviewCards,
   listDueReviewCards,
+  listReviewLogs,
   recordReview,
   type ReviewCard,
 } from "./learning/review-store.ts";
@@ -110,9 +112,14 @@ const dailyCompletedCount = computed(() =>
 const dailyTaskCount = computed(() => dailySession.value?.items.length ?? 0);
 const dailySessionCompleted = computed(() => Boolean(dailySession.value?.completedAt));
 const dailySessionEmpty = computed(() => dailyTaskCount.value === 0);
-const remainingReviewCards = computed(() => dueReviewCards.value.filter(({ id }) =>
-  dailyReviewCardIds.value.has(id),
-));
+const remainingReviewCards = computed(() => {
+  const cardById = new Map(dueReviewCards.value.map((card) => [card.id, card]));
+  return dailySession.value?.items.flatMap((item) => {
+    if (item.kind !== "review" || item.completedAt) return [];
+    const card = cardById.get(item.id.slice("review:".length));
+    return card ? [card] : [];
+  }) ?? [];
+});
 const dailyNewItems = computed(() =>
   dailySession.value?.items.flatMap((item) => item.kind === "new" ? [item] : []) ?? [],
 );
@@ -214,8 +221,15 @@ onMounted(async () => {
     }
     const now = new Date();
     const localDate = localDateForInstant(now, preferences.timeZone);
-    dueReviewCards.value = (await listDueReviewCards(localDate)).filter((card) =>
-      !isExpressionReported(card.scenarioId, card.contentVersion, card.expressionId),
+    const [listedDueCards, reviewLogs] = await Promise.all([
+      listDueReviewCards(localDate, 100),
+      listReviewLogs(),
+    ]);
+    dueReviewCards.value = prioritizeDueReviewCards(
+      listedDueCards.filter((card) =>
+        !isExpressionReported(card.scenarioId, card.contentVersion, card.expressionId),
+      ),
+      reviewLogs,
     );
     const session = await getOrCreateDailySession(buildDailySession({
       localDate,
@@ -810,6 +824,9 @@ function choiceClasses(option: string) {
               <p class="mt-2 text-sm leading-6 text-muted">
                 {{ scheduledReviewCount }} 张到期复习 ·
                 {{ dailyReading ? "1 篇微阅读" : `${dailyNewItems.length} 条新表达` }}；今天重新打开时任务不变。
+              </p>
+              <p v-if="scheduledReviewCount" class="mt-2 text-sm leading-6 text-muted">
+                到期卡中如有近期仍未解决的困难，会优先安排。
               </p>
               <p class="mt-2 text-sm leading-6 text-muted">
                 {{

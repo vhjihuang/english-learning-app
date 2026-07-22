@@ -10,7 +10,7 @@ import type { Scenario } from "../content/course.ts";
 import type { Reading } from "../content/reading.ts";
 import type { ReadingProgress } from "./reading-progress.ts";
 import type { ScenarioProgress } from "./progress.ts";
-import type { ReviewCard } from "./review-store.ts";
+import type { ReviewCard, ReviewLog } from "./review-store.ts";
 
 const localDateSchema = z.iso.date();
 const completedAtSchema = z.string().datetime({ offset: true }).optional();
@@ -65,6 +65,39 @@ type NewSessionScenario = Pick<Scenario, "id" | "contentVersion"> & {
 };
 type SessionScenario = Pick<Scenario, "id" | "contentVersion">;
 type SessionReading = Pick<Reading, "id" | "contentVersion" | "linkedScenarioIds">;
+
+export function prioritizeDueReviewCards(
+  cards: ReviewCard[],
+  logs: ReviewLog[],
+): ReviewCard[] {
+  const difficultyByCard = new Map<string, { count: number; latestAt: string }>();
+  const latestGoodByCard = new Map<string, string>();
+
+  for (const log of logs) {
+    if (log.grade !== "good") continue;
+    const latest = latestGoodByCard.get(log.reviewCardId) ?? "";
+    if (log.reviewedAt > latest) latestGoodByCard.set(log.reviewCardId, log.reviewedAt);
+  }
+  for (const log of logs) {
+    if (log.grade === "good" || log.reviewedAt <= (latestGoodByCard.get(log.reviewCardId) ?? "")) {
+      continue;
+    }
+    const current = difficultyByCard.get(log.reviewCardId) ?? { count: 0, latestAt: "" };
+    difficultyByCard.set(log.reviewCardId, {
+      count: current.count + 1,
+      latestAt: log.reviewedAt > current.latestAt ? log.reviewedAt : current.latestAt,
+    });
+  }
+
+  return [...cards].sort((a, b) => {
+    const aDifficulty = difficultyByCard.get(a.id) ?? { count: 0, latestAt: "" };
+    const bDifficulty = difficultyByCard.get(b.id) ?? { count: 0, latestAt: "" };
+    return bDifficulty.count - aDifficulty.count
+      || bDifficulty.latestAt.localeCompare(aDifficulty.latestAt)
+      || a.nextReviewDate.localeCompare(b.nextReviewDate)
+      || a.id.localeCompare(b.id);
+  });
+}
 
 export function buildDailySession(input: {
   localDate: string;

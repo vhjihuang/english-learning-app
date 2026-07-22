@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildDailySession,
   dailySessionSchema,
+  prioritizeDueReviewCards,
   selectCompletedDailySessionItemIds,
   selectNewSessionItems,
   selectReadingSessionItem,
@@ -20,7 +21,38 @@ const card = (id: string, scenarioId = "dining") => ({
   createdAt: "2026-07-18T05:00:00.000Z",
 });
 
+const reviewLog = (
+  reviewCardId: string,
+  grade: "again" | "hard" | "good",
+  reviewedAt: string,
+) => ({
+  id: `${reviewCardId}:${reviewedAt}`,
+  reviewCardId,
+  grade,
+  reviewedAt,
+  previousBox: 1 as const,
+  nextBox: 1 as const,
+  previousNextReviewDate: "2026-07-18",
+  nextReviewDate: "2026-07-19",
+});
+
 describe("daily session planning", () => {
+  it("prioritizes unresolved review difficulties without changing the due set", () => {
+    const cards = [card("steady"), card("recent"), card("recovered")];
+    const logs = [
+      reviewLog("recent", "hard", "2026-07-18T03:00:00.000Z"),
+      reviewLog("recent", "again", "2026-07-18T04:00:00.000Z"),
+      reviewLog("recovered", "again", "2026-07-18T05:00:00.000Z"),
+      reviewLog("recovered", "good", "2026-07-18T06:00:00.000Z"),
+    ];
+
+    expect(prioritizeDueReviewCards(cards, logs).map(({ id }) => id)).toEqual([
+      "recent",
+      "recovered",
+      "steady",
+    ]);
+  });
+
   it("keeps persisted expression-only sessions compatible", () => {
     expect(dailySessionSchema.parse({
       localDate: "2026-07-19",
