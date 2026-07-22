@@ -15,6 +15,7 @@ import ReadingView from "./components/ReadingView.vue";
 import ProgressView from "./components/ProgressView.vue";
 import OnboardingView from "./components/OnboardingView.vue";
 import ContentFeedback from "./components/ContentFeedback.vue";
+import WordLibraryView from "./components/WordLibraryView.vue";
 
 import type { Exercise } from "./content/course.ts";
 import {
@@ -23,6 +24,7 @@ import {
   scenarioById,
 } from "./content/scenarios.ts";
 import { publishedReadings, readingById } from "./content/readings.ts";
+import { wordById } from "./content/word-library.ts";
 import { answersMatch } from "./learning/answers.ts";
 import {
   contentFeedbackKey,
@@ -66,6 +68,8 @@ const needsOnboarding = !storedPreferences;
 const scenario = scenarioById(searchParams.get("scenario"));
 const selectedReading = readingById(searchParams.get("reading"));
 const selectedProgress = searchParams.get("view") === "progress";
+const selectedWord = wordById(searchParams.get("word"));
+const selectedWords = searchParams.get("view") === "words" || searchParams.has("word");
 const expressionById = new Map(scenario.expressions.map((expression) => [expression.id, expression]));
 const totalItems = 1 + scenario.exercises.length;
 const targetWordsLabel = scenario.targetWords.map((word) => (word === "i" ? "I" : word)).join(" · ");
@@ -191,7 +195,13 @@ const canAdvance = computed(() => {
 });
 
 onMounted(async () => {
-  if (needsOnboarding || selectedSettings || selectedReading || selectedProgress) return;
+  if (
+    needsOnboarding
+    || selectedSettings
+    || selectedReading
+    || selectedProgress
+    || selectedWords
+  ) return;
   try {
     const [savedProgress, savedReadingProgress, savedFeedback] = await Promise.all([
       Promise.all(publishedScenarios.map((item) =>
@@ -600,6 +610,7 @@ function choiceClasses(option: string) {
   />
   <ProgressView v-else-if="selectedProgress" />
   <ReadingView v-else-if="selectedReading" :reading="selectedReading" />
+  <WordLibraryView v-else-if="selectedWords" :word="selectedWord" />
   <main v-else class="min-h-svh bg-paper px-4 py-5 sm:px-6 sm:py-8">
     <div class="mx-auto flex min-h-[calc(100svh-2.5rem)] max-w-2xl flex-col sm:min-h-[calc(100svh-4rem)]">
       <section
@@ -907,6 +918,9 @@ function choiceClasses(option: string) {
             </button>
             <a class="secondary-button mt-3 sm:max-w-xs" href="?view=progress">
               查看学习进度
+            </a>
+            <a class="secondary-button mt-3 sm:max-w-xs" href="?view=words">
+              浏览基础词库
             </a>
           </div>
         </section>

@@ -13,6 +13,7 @@ const rawPath = resolve(root, "data/raw/basic-english-850.json");
 const outputs = {
   [resolve(root, "data/words/basic-english-850.json")]: "library",
   [resolve(root, "data/reports/coverage-report.json")]: "report",
+  [resolve(root, "data/examples/published-word-content.json")]: "publishedWordContent",
 } as const;
 
 const rawText = await readFile(rawPath, "utf8");
@@ -73,10 +74,18 @@ const [candidateBatches, publishedBatches] = await Promise.all([
 const publishedWordIds = publishedBatches.flatMap(({ items }) =>
   items.map(({ wordId }) => wordId),
 );
-const data = buildWordData(rawInput, sourceSha256, {
+const wordData = buildWordData(rawInput, sourceSha256, {
   exampleWordIds: publishedWordIds,
   exerciseWordIds: publishedWordIds,
 });
+const data = {
+  ...wordData,
+  publishedWordContent: {
+    schemaVersion: 1,
+    wordLibraryVersion: wordData.library.contentVersion,
+    items: publishedBatches.flatMap(({ items }) => items),
+  },
+};
 const checkOnly = process.argv.includes("--check");
 
 for (const [path, key] of Object.entries(outputs)) {
@@ -91,9 +100,9 @@ for (const [path, key] of Object.entries(outputs)) {
 }
 
 console.log(
-  `${checkOnly ? "Validated" : "Built"} ${data.library.words.length} words; ` +
-    `${data.report.dataQuality.cleanedDefinitions.length} definitions cleaned; ` +
+  `${checkOnly ? "Validated" : "Built"} ${wordData.library.words.length} words; ` +
+    `${wordData.report.dataQuality.cleanedDefinitions.length} definitions cleaned; ` +
     `${candidateBatches.flatMap(({ items }) => items).length} candidate items; ` +
     `${publishedWordIds.length} published items; ` +
-    `${data.report.learningCoverage.examples.missing} published examples still missing.`,
+    `${wordData.report.learningCoverage.examples.missing} published examples still missing.`,
 );

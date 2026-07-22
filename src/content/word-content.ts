@@ -186,6 +186,7 @@ export const wordContentBatchSchema = z.object({
 });
 
 export type WordContentBatch = z.infer<typeof wordContentBatchSchema>;
+export type WordContentItem = WordContentBatch["items"][number];
 
 export function validateWordContentBatch(
   input: unknown,
