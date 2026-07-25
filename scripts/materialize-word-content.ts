@@ -10,6 +10,7 @@ const { values } = parseArgs({
   options: {
     plan: { type: "string" },
     input: { type: "string" },
+    check: { type: "boolean", default: false },
   },
   strict: true,
 });
@@ -27,12 +28,18 @@ const candidate = materializeWordContentCandidate(
   plan,
   JSON.parse(await readFile(resolve(values.input), "utf8")),
 );
-const outputPath = resolve(root, "data/examples/candidates", `${candidate.id}.json`);
-await mkdir(resolve(outputPath, ".."), { recursive: true });
-await writeFile(outputPath, `${JSON.stringify(candidate, null, 2)}\n`, { flag: "wx" }).catch(
-  (error: NodeJS.ErrnoException) => {
-    if (error.code === "EEXIST") throw new Error(`Candidate already exists: ${outputPath}`);
-    throw error;
-  },
-);
-console.log(`Materialized ${candidate.items.length} draft items in ${outputPath}`);
+if (values.check) {
+  console.log(
+    `Validated ${candidate.items.length} draft items for ${candidate.id} without writing a candidate`,
+  );
+} else {
+  const outputPath = resolve(root, "data/examples/candidates", `${candidate.id}.json`);
+  await mkdir(resolve(outputPath, ".."), { recursive: true });
+  await writeFile(outputPath, `${JSON.stringify(candidate, null, 2)}\n`, { flag: "wx" }).catch(
+    (error: NodeJS.ErrnoException) => {
+      if (error.code === "EEXIST") throw new Error(`Candidate already exists: ${outputPath}`);
+      throw error;
+    },
+  );
+  console.log(`Materialized ${candidate.items.length} draft items in ${outputPath}`);
+}

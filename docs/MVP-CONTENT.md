@@ -106,6 +106,10 @@ AI 可以生成草稿，但 `sourceType` 必须是 `ai_candidate`。只有通过
 ```text
 data/
 ├── words/basic-english-850.json
+├── examples/prompts/word-content-v1.md
+├── examples/prompts/word-review-v1.md
+├── examples/prompts/word-review-v2.md
+├── examples/prompts/word-review-v3.md
 ├── examples/plans/batch-001.json
 ├── examples/candidates/batch-001.json
 ├── examples/published/batch-001.json
@@ -118,7 +122,11 @@ data/
 
 词汇例句按最多 25 词的小批次生产。调用模型前，`content:plan` 从指定分类按规范词库顺序选择尚未进入计划、候选或 published 的词，并固定 L0/L1 范围和生成提示词版本。计划保存在 `data/examples/plans/`，其词条元数据必须与当前规范词库一致。`data/examples/candidates/` 可保存 `draft`、`ai_reviewed` 或 `rejected` 批次；生成和独立审核必须记录不同的提示词版本。只有逐项六项审核全为 `pass`、问题列表为空且例句状态为 `published` 的批次才能移动到 `data/examples/published/`。覆盖率只读取 published 目录。
 
-生成模型只返回计划 ID、模型与提示词版本，以及逐词的英文、中文、L0/L1、句型和难度依据。`content:materialize` 必须确认返回词与计划数量、顺序和难度范围完全一致，再由程序生成稳定内容 ID、单空位填空题与 SHA-256 指纹；不要求模型计算哈希或复制固定元数据。独立审核使用另一份结构化结果，逐词返回六项 verdict 和问题列表；`content:review` 只把合法 draft 更新为 `ai_reviewed`，不得合并生成与审核调用，也不得自动发布。
+生成与独立审核的完整提示词正文保存在 `data/examples/prompts/`，文件名中的版本必须分别匹配计划、生成结果和审核结果记录的 `promptVersion`；修改提示词正文时必须创建新版本，不得静默覆盖已使用版本。生成模型只返回计划 ID、模型与提示词版本，以及逐词的英文、中文、L0/L1、句型和难度依据。`content:materialize` 必须确认返回词与计划数量、顺序和难度范围完全一致，再由程序生成稳定内容 ID、单空位填空题与 SHA-256 指纹；不要求模型计算哈希或复制固定元数据。传入 `--check` 时同样完成全部校验和派生，但不得创建或修改候选文件。独立审核使用另一份结构化结果，逐词返回六项 verdict 和问题列表；`content:review` 只把合法 draft 更新为 `ai_reviewed`，不得合并生成与审核调用，也不得自动发布。
+
+`word-review-v1` 和 `word-review-v2` 保留已经使用过的审核契约以便追溯；当前 `word-review-v3` 按真实题型检查单一指定目标词、单一空位和不区分句首大小写的原句还原，不把题目误判为没有目标词提示的开放填空。
+
+每个新批次调用模型前，先确认生成和审核的模型/版本、提示词版本、审核输入边界、本批费用上限和人工处理时间上限。审核调用不得获得生成提示词、生成阶段评分或推荐结论；批次只有在全部项目通过结构校验与六项审核、实际费用和人工处理时间未超过确认上限后才可进入 published。未通过时只修订当前批次或暂停，不自动创建下一批或新增通用适配器。
 
 每个词汇项复用统一表达和填空题 Schema，并要求：例句只声明一个目标词；目标词在例句中恰好出现一次；填空题只含一个空位；填入答案后可还原例句；例句来源、生成模型、提示词版本和批次 ID 一致。词性适配、自然度、译文和难度由独立审核判断，不用简单字符串规则冒充语言审核。
 
