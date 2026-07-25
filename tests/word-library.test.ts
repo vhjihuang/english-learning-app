@@ -7,7 +7,7 @@ import {
 } from "../src/content/word-library.ts";
 
 describe("local word library", () => {
-  it("exposes all 850 words and the five published learning items", () => {
+  it("exposes all 850 words and the 30 published learning items", () => {
     expect(words).toHaveLength(850);
     expect([...publishedWordContentById.keys()]).toEqual([
       "come",
@@ -15,6 +15,31 @@ describe("local word library", () => {
       "give",
       "go",
       "keep",
+      "let",
+      "make",
+      "put",
+      "seem",
+      "take",
+      "be",
+      "do",
+      "have",
+      "say",
+      "see",
+      "send",
+      "may",
+      "will",
+      "about",
+      "across",
+      "after",
+      "against",
+      "among",
+      "at",
+      "before",
+      "between",
+      "by",
+      "down",
+      "from",
+      "in",
     ]);
     expect([...publishedWordContentById.values()].every(
       ({ example, review }) => example.reviewStatus === "published"

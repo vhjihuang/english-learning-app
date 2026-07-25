@@ -243,6 +243,1261 @@
         },
         "issues": []
       }
+    },
+    {
+      "wordId": "let",
+      "example": {
+        "id": "word-let-example",
+        "text": "Let the dog run outside.",
+        "textZh": "让狗到外面跑。",
+        "level": "L0",
+        "targetWords": [
+          "let"
+        ],
+        "grammarPoints": [
+          "let + object + verb"
+        ],
+        "levelReason": "A five-word imperative with high-frequency vocabulary and the basic let + object + verb pattern.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-let-fill",
+        "fingerprint": "e577720e3f52219e6381fcc210e93685b9e2c93cc3c342c398a9485c73bc19d8",
+        "prompt": "Complete the sentence with 'let'.",
+        "promptZh": "使用 let 补全句子。",
+        "targetWords": [
+          "let"
+        ],
+        "type": "fill_blank",
+        "text": "___ the dog run outside.",
+        "correctAnswer": "let"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "make",
+      "example": {
+        "id": "word-make-example",
+        "text": "I make tea every morning.",
+        "textZh": "我每天早上泡茶。",
+        "level": "L0",
+        "targetWords": [
+          "make"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A five-word simple-present sentence using familiar daily-life vocabulary and a basic subject-verb-object structure.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-make-fill",
+        "fingerprint": "087dcaf1a9b60b2493e7eb3cb7e4a7af595db8a1f7d2372d5314d18b24635fe0",
+        "prompt": "Complete the sentence with 'make'.",
+        "promptZh": "使用 make 补全句子。",
+        "targetWords": [
+          "make"
+        ],
+        "type": "fill_blank",
+        "text": "I ___ tea every morning.",
+        "correctAnswer": "make"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "put",
+      "example": {
+        "id": "word-put-example",
+        "text": "Put your bag here.",
+        "textZh": "把你的包放在这里。",
+        "level": "L0",
+        "targetWords": [
+          "put"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A four-word imperative with common vocabulary and a direct verb-object-place structure.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-put-fill",
+        "fingerprint": "9db50ca97f4fdba850a9cc2b7725376713bb8c27b99d262eb8ccdef4a4e6e140",
+        "prompt": "Complete the sentence with 'put'.",
+        "promptZh": "使用 put 补全句子。",
+        "targetWords": [
+          "put"
+        ],
+        "type": "fill_blank",
+        "text": "___ your bag here.",
+        "correctAnswer": "put"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "seem",
+      "example": {
+        "id": "word-seem-example",
+        "text": "You seem tired today.",
+        "textZh": "你今天看起来很累。",
+        "level": "L0",
+        "targetWords": [
+          "seem"
+        ],
+        "grammarPoints": [
+          "seem + adjective"
+        ],
+        "levelReason": "A four-word present-tense sentence with common vocabulary and one simple linking-verb pattern.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-seem-fill",
+        "fingerprint": "48f2878d66909e8636741cf1095e837b50f598091ffddca978451768edf2ea9c",
+        "prompt": "Complete the sentence with 'seem'.",
+        "promptZh": "使用 seem 补全句子。",
+        "targetWords": [
+          "seem"
+        ],
+        "type": "fill_blank",
+        "text": "You ___ tired today.",
+        "correctAnswer": "seem"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "take",
+      "example": {
+        "id": "word-take-example",
+        "text": "Take this book to school.",
+        "textZh": "把这本书带到学校。",
+        "level": "L0",
+        "targetWords": [
+          "take"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A five-word imperative using familiar vocabulary and a simple verb-object-direction structure.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-take-fill",
+        "fingerprint": "1f64c23eeeb4a2ed89be1562026df8c9a78dfb0f77f88a0678d95c8cd9aabaea",
+        "prompt": "Complete the sentence with 'take'.",
+        "promptZh": "使用 take 补全句子。",
+        "targetWords": [
+          "take"
+        ],
+        "type": "fill_blank",
+        "text": "___ this book to school.",
+        "correctAnswer": "take"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "be",
+      "example": {
+        "id": "word-be-example",
+        "text": "I want to be a pilot.",
+        "textZh": "我想成为一名飞行员。",
+        "level": "L1",
+        "targetWords": [
+          "be"
+        ],
+        "grammarPoints": [
+          "want to + verb"
+        ],
+        "levelReason": "A six-word sentence with common vocabulary and the basic want to + verb pattern.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-be-fill",
+        "fingerprint": "241ccb7ac569f3509803530ad71dd7ef8fedba7c4bfef0dadaea445a8a1ef794",
+        "prompt": "Complete the sentence with 'be'.",
+        "promptZh": "使用 be 补全句子。",
+        "targetWords": [
+          "be"
+        ],
+        "type": "fill_blank",
+        "text": "I want to ___ a pilot.",
+        "correctAnswer": "be"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "do",
+      "example": {
+        "id": "word-do-example",
+        "text": "Do your homework now.",
+        "textZh": "现在就做作业。",
+        "level": "L0",
+        "targetWords": [
+          "do"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A four-word imperative using high-frequency vocabulary and a direct verb-object structure.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-do-fill",
+        "fingerprint": "a7ccf3e694a02c57e4a30bfcc37cd9eac13fa639be7bc55d935eb1373ef5f314",
+        "prompt": "Complete the sentence with 'do'.",
+        "promptZh": "使用 do 补全句子。",
+        "targetWords": [
+          "do"
+        ],
+        "type": "fill_blank",
+        "text": "___ your homework now.",
+        "correctAnswer": "do"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "have",
+      "example": {
+        "id": "word-have-example",
+        "text": "We have lunch at noon.",
+        "textZh": "我们中午吃午饭。",
+        "level": "L0",
+        "targetWords": [
+          "have"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A five-word simple-present sentence with familiar daily vocabulary and a basic time phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-have-fill",
+        "fingerprint": "29706984a3524802ad4f30965b2a4b705d2ff0a6cccf22c652ae69d2f6b82fa4",
+        "prompt": "Complete the sentence with 'have'.",
+        "promptZh": "使用 have 补全句子。",
+        "targetWords": [
+          "have"
+        ],
+        "type": "fill_blank",
+        "text": "We ___ lunch at noon.",
+        "correctAnswer": "have"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "say",
+      "example": {
+        "id": "word-say-example",
+        "text": "Please say your name.",
+        "textZh": "请说出你的名字。",
+        "level": "L0",
+        "targetWords": [
+          "say"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A four-word polite request using high-frequency vocabulary and a simple verb-object structure.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-say-fill",
+        "fingerprint": "fa897dd56c8f17d42a8092eb4c727994ae4a9683424663f0bb4df6cd87efd8d0",
+        "prompt": "Complete the sentence with 'say'.",
+        "promptZh": "使用 say 补全句子。",
+        "targetWords": [
+          "say"
+        ],
+        "type": "fill_blank",
+        "text": "Please ___ your name.",
+        "correctAnswer": "say"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "see",
+      "example": {
+        "id": "word-see-example",
+        "text": "I can see the moon.",
+        "textZh": "我能看见月亮。",
+        "level": "L0",
+        "targetWords": [
+          "see"
+        ],
+        "grammarPoints": [
+          "can + verb"
+        ],
+        "levelReason": "A five-word sentence with familiar vocabulary and the basic modal can + verb pattern.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-see-fill",
+        "fingerprint": "8a76419e7df5e58dce5fedcddabd28968e841e9848f3389767e48c9e23dd23b4",
+        "prompt": "Complete the sentence with 'see'.",
+        "promptZh": "使用 see 补全句子。",
+        "targetWords": [
+          "see"
+        ],
+        "type": "fill_blank",
+        "text": "I can ___ the moon.",
+        "correctAnswer": "see"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "send",
+      "example": {
+        "id": "word-send-example",
+        "text": "Please send me the photo.",
+        "textZh": "请把照片发给我。",
+        "level": "L0",
+        "targetWords": [
+          "send"
+        ],
+        "grammarPoints": [
+          "send + person + thing"
+        ],
+        "levelReason": "A five-word request using common vocabulary and a basic double-object verb pattern.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-send-fill",
+        "fingerprint": "9de543b76d08baf54e9510a4605f8b921c05e585c527f2a85cc3778c0ff13bc2",
+        "prompt": "Complete the sentence with 'send'.",
+        "promptZh": "使用 send 补全句子。",
+        "targetWords": [
+          "send"
+        ],
+        "type": "fill_blank",
+        "text": "Please ___ me the photo.",
+        "correctAnswer": "send"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "may",
+      "example": {
+        "id": "word-may-example",
+        "text": "May I use your pen?",
+        "textZh": "我可以用一下你的笔吗？",
+        "level": "L1",
+        "targetWords": [
+          "may"
+        ],
+        "grammarPoints": [
+          "May I + verb?"
+        ],
+        "levelReason": "A five-word polite question with high-frequency vocabulary and one basic modal-question structure.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-may-fill",
+        "fingerprint": "de45232aaa6f214df41762d099761392f7c563fc6c85c4195eb75c6fe614f22b",
+        "prompt": "Complete the sentence with 'may'.",
+        "promptZh": "使用 may 补全句子。",
+        "targetWords": [
+          "may"
+        ],
+        "type": "fill_blank",
+        "text": "___ I use your pen?",
+        "correctAnswer": "may"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "will",
+      "example": {
+        "id": "word-will-example",
+        "text": "I will call you tonight.",
+        "textZh": "我今晚会给你打电话。",
+        "level": "L1",
+        "targetWords": [
+          "will"
+        ],
+        "grammarPoints": [
+          "will + verb"
+        ],
+        "levelReason": "A five-word future statement using common vocabulary and the basic will + verb pattern.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-will-fill",
+        "fingerprint": "f3a6fdafb3a4ad75bc00bc360d0bfb5ffe1b141c0b260d9127c697a8c577c25d",
+        "prompt": "Complete the sentence with 'will'.",
+        "promptZh": "使用 will 补全句子。",
+        "targetWords": [
+          "will"
+        ],
+        "type": "fill_blank",
+        "text": "I ___ call you tonight.",
+        "correctAnswer": "will"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "about",
+      "example": {
+        "id": "word-about-example",
+        "text": "This book is about birds.",
+        "textZh": "这本书是关于鸟的。",
+        "level": "L0",
+        "targetWords": [
+          "about"
+        ],
+        "grammarPoints": [
+          "be about + noun"
+        ],
+        "levelReason": "A five-word present-tense sentence with familiar vocabulary and a simple be about + noun pattern.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-about-fill",
+        "fingerprint": "07db61270c089bea2fd78c847f1eafce66046cfe81c647b0a45bb720314cb7e0",
+        "prompt": "Complete the sentence with 'about'.",
+        "promptZh": "使用 about 补全句子。",
+        "targetWords": [
+          "about"
+        ],
+        "type": "fill_blank",
+        "text": "This book is ___ birds.",
+        "correctAnswer": "about"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "across",
+      "example": {
+        "id": "word-across-example",
+        "text": "The bank is across the road.",
+        "textZh": "银行在马路对面。",
+        "level": "L1",
+        "targetWords": [
+          "across"
+        ],
+        "grammarPoints": [
+          "across the + place"
+        ],
+        "levelReason": "A six-word location sentence using common place vocabulary and a basic be + place phrase structure.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-across-fill",
+        "fingerprint": "ec3f1d1061f043708f1571a8c79eeb8b2ce9decbf548a006aa5b010c02161330",
+        "prompt": "Complete the sentence with 'across'.",
+        "promptZh": "使用 across 补全句子。",
+        "targetWords": [
+          "across"
+        ],
+        "type": "fill_blank",
+        "text": "The bank is ___ the road.",
+        "correctAnswer": "across"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "after",
+      "example": {
+        "id": "word-after-example",
+        "text": "Come home after class.",
+        "textZh": "下课后回家。",
+        "level": "L0",
+        "targetWords": [
+          "after"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A four-word imperative with high-frequency vocabulary and a simple time phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-after-fill",
+        "fingerprint": "dc654a521e4f6799d579fe3faa95fd3a163b6f4dbeb754deec7acd63b6af2121",
+        "prompt": "Complete the sentence with 'after'.",
+        "promptZh": "使用 after 补全句子。",
+        "targetWords": [
+          "after"
+        ],
+        "type": "fill_blank",
+        "text": "Come home ___ class.",
+        "correctAnswer": "after"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "against",
+      "example": {
+        "id": "word-against-example",
+        "text": "The bike is against the wall.",
+        "textZh": "自行车靠着墙。",
+        "level": "L1",
+        "targetWords": [
+          "against"
+        ],
+        "grammarPoints": [
+          "be against + noun"
+        ],
+        "levelReason": "A six-word location sentence with familiar concrete nouns and a basic prepositional phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-against-fill",
+        "fingerprint": "50346b7933b7aa6f579b3d2964597aba45a0653b421652337784b0b862e38506",
+        "prompt": "Complete the sentence with 'against'.",
+        "promptZh": "使用 against 补全句子。",
+        "targetWords": [
+          "against"
+        ],
+        "type": "fill_blank",
+        "text": "The bike is ___ the wall.",
+        "correctAnswer": "against"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "among",
+      "example": {
+        "id": "word-among-example",
+        "text": "She is among her friends.",
+        "textZh": "她在朋友们中间。",
+        "level": "L1",
+        "targetWords": [
+          "among"
+        ],
+        "grammarPoints": [
+          "be among + plural noun"
+        ],
+        "levelReason": "A five-word present-tense sentence using common vocabulary and a simple prepositional phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-among-fill",
+        "fingerprint": "3253b52964f3bcfc233e3893abf102e57149d668c177cd5eac622e2e2ca125ad",
+        "prompt": "Complete the sentence with 'among'.",
+        "promptZh": "使用 among 补全句子。",
+        "targetWords": [
+          "among"
+        ],
+        "type": "fill_blank",
+        "text": "She is ___ her friends.",
+        "correctAnswer": "among"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "at",
+      "example": {
+        "id": "word-at-example",
+        "text": "Meet me at the gate.",
+        "textZh": "在大门口跟我见面。",
+        "level": "L0",
+        "targetWords": [
+          "at"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A five-word imperative using familiar vocabulary and a basic place phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-at-fill",
+        "fingerprint": "450c4e939d3996c9f789ca0ce3d26bdef8f1ab5285b93965a82010431b2d3aab",
+        "prompt": "Complete the sentence with 'at'.",
+        "promptZh": "使用 at 补全句子。",
+        "targetWords": [
+          "at"
+        ],
+        "type": "fill_blank",
+        "text": "Meet me ___ the gate.",
+        "correctAnswer": "at"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "before",
+      "example": {
+        "id": "word-before-example",
+        "text": "Wash your hands before dinner.",
+        "textZh": "晚饭前洗手。",
+        "level": "L1",
+        "targetWords": [
+          "before"
+        ],
+        "grammarPoints": [
+          "verb + before + noun"
+        ],
+        "levelReason": "A five-word imperative with common daily vocabulary and one simple time relationship.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-before-fill",
+        "fingerprint": "1235e428a424ef4ff64ce158e18de8aa50244ea58acbc1a9668a2807223693eb",
+        "prompt": "Complete the sentence with 'before'.",
+        "promptZh": "使用 before 补全句子。",
+        "targetWords": [
+          "before"
+        ],
+        "type": "fill_blank",
+        "text": "Wash your hands ___ dinner.",
+        "correctAnswer": "before"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "between",
+      "example": {
+        "id": "word-between-example",
+        "text": "The park is between two shops.",
+        "textZh": "公园在两家商店之间。",
+        "level": "L1",
+        "targetWords": [
+          "between"
+        ],
+        "grammarPoints": [
+          "be between + plural noun"
+        ],
+        "levelReason": "A six-word location sentence with familiar vocabulary and a basic prepositional phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-between-fill",
+        "fingerprint": "b17dcec066d2cd2dc9ddd4eb7b24cd562e2550dcc55a297a4780242451dfc311",
+        "prompt": "Complete the sentence with 'between'.",
+        "promptZh": "使用 between 补全句子。",
+        "targetWords": [
+          "between"
+        ],
+        "type": "fill_blank",
+        "text": "The park is ___ two shops.",
+        "correctAnswer": "between"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "by",
+      "example": {
+        "id": "word-by-example",
+        "text": "Sit by the window.",
+        "textZh": "坐在窗边。",
+        "level": "L0",
+        "targetWords": [
+          "by"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A four-word imperative using high-frequency vocabulary and a simple place phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-by-fill",
+        "fingerprint": "193ba623a7bc7c4d353db9fb8451f6299ca21aa9ac9e68d0140b3b4f33a0eb33",
+        "prompt": "Complete the sentence with 'by'.",
+        "promptZh": "使用 by 补全句子。",
+        "targetWords": [
+          "by"
+        ],
+        "type": "fill_blank",
+        "text": "Sit ___ the window.",
+        "correctAnswer": "by"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "down",
+      "example": {
+        "id": "word-down-example",
+        "text": "Walk down this street.",
+        "textZh": "沿着这条街走。",
+        "level": "L0",
+        "targetWords": [
+          "down"
+        ],
+        "grammarPoints": [],
+        "levelReason": "A four-word imperative with familiar vocabulary and a simple direction phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-down-fill",
+        "fingerprint": "58d72df40ad6bdceb55ad42471e508a2356a94f7a30841e7dfb8a64cae3abef4",
+        "prompt": "Complete the sentence with 'down'.",
+        "promptZh": "使用 down 补全句子。",
+        "targetWords": [
+          "down"
+        ],
+        "type": "fill_blank",
+        "text": "Walk ___ this street.",
+        "correctAnswer": "down"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "from",
+      "example": {
+        "id": "word-from-example",
+        "text": "This letter is from my aunt.",
+        "textZh": "这封信是我姨妈寄来的。",
+        "level": "L1",
+        "targetWords": [
+          "from"
+        ],
+        "grammarPoints": [
+          "be from + person"
+        ],
+        "levelReason": "A six-word present-tense sentence using common family vocabulary and a basic source phrase.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-from-fill",
+        "fingerprint": "f4a00c1321c9c06a1526874d130bdc310cf83c1507e19357febc80b6470f3f42",
+        "prompt": "Complete the sentence with 'from'.",
+        "promptZh": "使用 from 补全句子。",
+        "targetWords": [
+          "from"
+        ],
+        "type": "fill_blank",
+        "text": "This letter is ___ my aunt.",
+        "correctAnswer": "from"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
+    },
+    {
+      "wordId": "in",
+      "example": {
+        "id": "word-in-example",
+        "text": "Your keys are in the box.",
+        "textZh": "你的钥匙在盒子里。",
+        "level": "L0",
+        "targetWords": [
+          "in"
+        ],
+        "grammarPoints": [
+          "be in + place"
+        ],
+        "levelReason": "A six-word location sentence with familiar concrete nouns and a basic be + place structure.",
+        "sourceType": "ai_candidate",
+        "sourceRef": "operations-002",
+        "generation": {
+          "model": "gpt-5.6-terra",
+          "promptVersion": "word-content-v1"
+        },
+        "rightsStatus": "verified",
+        "reviewStatus": "published",
+        "reviewMethod": "rules_and_ai"
+      },
+      "exercise": {
+        "id": "word-in-fill",
+        "fingerprint": "326f4ba4dd3e2a78afc4c31ca9d47929331979f7e62dbc5dafb969e59a8df2de",
+        "prompt": "Complete the sentence with 'in'.",
+        "promptZh": "使用 in 补全句子。",
+        "targetWords": [
+          "in"
+        ],
+        "type": "fill_blank",
+        "text": "Your keys are ___ the box.",
+        "correctAnswer": "in"
+      },
+      "review": {
+        "reviewModel": "gpt-5.6-sol",
+        "promptVersion": "word-review-v3",
+        "reviewedAt": "2026-07-24T20:57:59+08:00",
+        "checks": {
+          "grammar": "pass",
+          "naturalness": "pass",
+          "translation": "pass",
+          "difficulty": "pass",
+          "targetUse": "pass",
+          "answerUniqueness": "pass"
+        },
+        "issues": []
+      }
     }
   ]
 }

@@ -33,12 +33,12 @@ MVP 规划的 12 个场景内容包均已通过独立审核并接入本地演示
 
 MVP 规划的 6 篇微阅读均已通过独立审核并接入本地应用，覆盖全部 12 个场景；均支持逐段中英阅读、理解、填空、复述和本地进度恢复。
 
-当前数据结果：850 个唯一词、5 个分类数量正确、9 条释义规范化；已建立词汇例句/填空题计划、候选与 published 批次的离线校验边界。首个 5 词批次已通过全新独立六项审核并进入 published，例句和练习覆盖均为 5 / 850；其余 845 词仍缺少已发布内容，因此报告继续诚实标记为 `incomplete`。第二批 25 个操作词已生成确定性计划；供应商无关的生成结果物化和独立审核结果应用命令已经就绪，但尚未选择模型、生成候选或增加覆盖率。本地应用现已提供完整词库搜索、分类筛选和词条详情；只有 5 个 published 词展示例句与即时填空练习，其他词明确显示内容准备中。
+当前数据结果：850 个唯一词、5 个分类数量正确、9 条释义规范化；已建立词汇例句/填空题计划、候选与 published 批次的离线校验边界。首个 5 词批次和第二批 25 个操作词均已通过结构校验与全新独立六项审核并进入 published，例句和练习覆盖均为 30 / 850；其余 820 词仍缺少已发布内容，因此报告继续诚实标记为 `incomplete`。本地应用现已提供完整词库搜索、分类筛选和词条详情；30 个 published 词展示例句与即时填空练习，其他词明确显示内容准备中。
 
 ## 当前执行焦点
 
-- **现在做**：只确定现有 25 词计划的候选生成与独立审核方式；未经明确确认，不调用模型、不开发供应商适配器。
-- **确认后做**：完成该 25 词批次的生成、规则校验、独立审核、修订和 published 接入；完成后累计覆盖应为 30 / 850。
+- **现在做**：复盘 `operations-002` 的质量、时间和成本，并继续完成 14 日开发者自用验收。
+- **进入下一批前**：根据自用结果明确选择继续内容试验、先修复阻塞问题或暂停课程扩张；不得自动创建下一批。
 - **暂不做**：新产品功能、运行时 AI、后端、账号、PDF、UI 大改、公开部署和下一内容批次。
 - **最终目标不变**：完整 MVP 仍要求 850 词全部拥有已审核基础例句和模板练习。
 
@@ -50,6 +50,7 @@ MVP 规划的 6 篇微阅读均已通过独立审核并接入本地应用，覆�
 pnpm install
 pnpm dev
 pnpm content:plan --id operations-003 --category operations --levels L0,L1 --limit 25
+pnpm content:materialize --plan operations-002 --input /path/to/generation.json --check
 pnpm content:materialize --plan operations-002 --input /path/to/generation.json
 pnpm content:review --batch operations-002 --input /path/to/review.json
 pnpm content:build
@@ -59,7 +60,7 @@ pnpm build
 ```
 
 - `content:plan`：按词库稳定顺序排除已有计划、候选和 published 词，生成最多 25 词的下一批内容计划；
-- `content:materialize`：校验模型返回的语言内容，并由程序生成稳定 ID、填空题和 SHA-256 指纹后写入 draft 候选；
+- `content:materialize`：校验模型返回的语言内容，并由程序生成稳定 ID、填空题和 SHA-256 指纹；传入 `--check` 时只在内存中预检且不修改候选文件，否则写入 draft 候选；
 - `content:review`：将独立审核结果应用到 draft 候选，只提升为 `ai_reviewed`，不会自动 published；
 - `content:build`：校验词汇内容计划、候选/published 批次，并从不可修改的原始词库生成规范化词库、应用使用的 published 词汇清单和覆盖率报告；
 - `pwa:check`：在生产构建后检查清单、应用壳、更新清理和静态语音是否进入版本化缓存；
